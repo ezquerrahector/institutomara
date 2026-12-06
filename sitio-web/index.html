@@ -453,7 +453,7 @@ footer a:hover{color:#fff}
           <li>Tu gente estudia desde el celular, sin descuidar el trabajo</li>
           <li>Ves el avance en un panel y cada quien recibe su constancia, con tu logo</li>
         </ul>
-        <div class="pu-precio">Un solo plan para todo el equipo, desde <b id="hero-emp-precio">$1,490 al mes</b> para hasta 5 personas</div>
+        <div class="pu-precio">Un solo plan para todo el equipo, desde <b id="hero-emp-precio">$890 al mes</b> para hasta <span id="hero-emp-hasta">3</span> personas</div>
         <div class="hero-cta">
           <a href="empresas.html" class="btn btn-blanco">Ver planes y precios →</a>
           <button type="button" class="btn btn-linea-claro" onclick="abrirPruebaEmp()">Prueba 15 días sin costo</button>
@@ -1370,8 +1370,7 @@ html,body{overflow-x:hidden}
       <table class="emp-tabla" aria-label="Precios del plan para empresas">
         <thead><tr><th>Personas</th><th>Al mes, IVA incluido</th></tr></thead>
         <tbody id="emp-precios">
-          <tr><td>Hasta 5</td><td>$1,490</td></tr><tr><td>6 a 10</td><td>$2,490</td></tr><tr><td>11 a 25</td><td>$4,990</td></tr>
-          <tr><td>26 a 50</td><td>$8,490</td></tr><tr><td>51 a 100</td><td>$13,990</td></tr><tr><td>Más de 100</td><td>Pide tu cotización</td></tr>
+          <tr><td>Hasta 3</td><td>$890</td></tr><tr><td>4 a 5</td><td>$1,490</td></tr><tr><td>6 a 10</td><td>$2,490</td></tr><tr><td>11 a 15</td><td>$3,290</td></tr><tr><td>16 a 25</td><td>$4,990</td></tr><tr><td>26 a 35</td><td>$6,490</td></tr><tr><td>36 a 50</td><td>$8,490</td></tr><tr><td>51 a 75</td><td>$11,490</td></tr><tr><td>76 a 100</td><td>$13,990</td></tr><tr><td>Más de 100</td><td>Pide tu cotización</td></tr>
         </tbody>
       </table>
       <div>
@@ -1896,7 +1895,7 @@ menu.querySelectorAll('a').forEach(function(a){
     }catch(x){}
   })();
   /* Precio del plan para empresas en la puerta de la portada, igual al de la tabla */
-  function precioEmp(){ var td = document.querySelector('#emp-precios tr td:nth-child(2)'), el = document.getElementById('hero-emp-precio'); if(td && el && /\$/.test(td.textContent)) el.textContent = td.textContent.trim() + ' al mes'; }
+  function precioEmp(){ var td = document.querySelector('#emp-precios tr td:nth-child(2)'), el = document.getElementById('hero-emp-precio'); if(td && el && /\$/.test(td.textContent)) el.textContent = td.textContent.trim() + ' al mes'; var h = document.querySelector('#emp-precios tr td'), hh = document.getElementById('hero-emp-hasta'), m = h && /(\d+)/.exec(h.textContent); if(hh && m && /^Hasta/.test(h.textContent)) hh.textContent = m[1]; }
   precioEmp(); setTimeout(precioEmp, 2500);
 })();
 </script>
