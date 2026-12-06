@@ -90,7 +90,7 @@ function crCotizar(id, modo){
         (q.sin_cobro ? 'No hay diferencia que pagar hoy porque su periodo está por terminar.'
                      : 'Hoy pagan solo la diferencia por los '+q.dias_restantes+' días que faltan de su periodo: <b>'+dinero(q.diferencia)+'</b>, IVA incluido.')+
         '<br>Desde su siguiente cobro, el '+plnFecha(q.fin_periodo)+': <b>'+dinero(q.monto_siguiente)+' '+cada+'</b>'+(Number(q.descuento_pct) > 0 ? ' (con su descuento de '+Number(q.descuento_pct)+' % mientras dure)' : '')+'.'+
-        (staff && !q.sin_cobro ? '<br><small>Comisión aproximada: '+dinero(Math.round(plnComisionAprox(q.diferencia, 35)))+' de la diferencia, y después tu % mensual sobre el precio nuevo.</small>' : '')+
+        (staff && !q.sin_cobro && !(typeof esAgenteCC === 'function' && esAgenteCC()) ? '<br><small>Comisión aproximada: '+dinero(Math.round(plnComisionAprox(q.diferencia, 35)))+' de la diferencia, y después tu 35 % mensual sobre el precio nuevo.</small>' : '')+
         '</div>';
       if(staff && !q.sin_cobro){
         var e = plnEmpresaDatos(id);

@@ -123,12 +123,14 @@ function ccGrabacion(g){
 /* El agente del callcenter no ve montos de comisión (se los paga su callcenter). */
 var _supCargarMiosCC = supCargarMios;
 supCargarMios = function(){
+  /* Al entrar, el registro del operador puede no haber llegado: se espera para no mostrarle montos al agente. */
+  if(esOperador() && !ccOp()) return ccAsegurarOp().then(function(){ supCargarMios(); }).catch(function(){});
   if(!esAgenteCC()) return _supCargarMiosCC();
   Promise.all([ Nube.empresaRpc('operador_metricas', {}), Nube.tabla('callcenter_metas?select=*&operador_id=eq.' + ccOp().id).catch(function(){ return []; }) ]).then(function(r){
     var m = (r[0] || [])[0], meta = (r[1] || [])[0] || {}, c = $('ll-mios'); if(!m || !c) return;
     var conMeta = function(v, mt){ return mt ? 'meta: ' + mt + ccPctBarra(v, mt) : null; };
     c.innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-      supCifra('Te tocan hoy', m.toca_hoy)+
+      /* «Toca hoy» va en las tarjetas de abajo, con la misma cuenta que la lista. */
       supCifra('Atrasadas', m.atrasadas, m.atrasadas ? '#B45309' : '#065F46')+
       supCifra('Llamadas hoy', m.llamadas_hoy, null, conMeta(m.llamadas_hoy, meta.llamadas_dia) || (m.llamadas_semana + ' en la semana'))+
       supCifra('Conversaciones del mes', m.conversaciones_mes, null, meta.conversaciones_semana ? 'meta: ' + meta.conversaciones_semana + ' a la semana' : null)+

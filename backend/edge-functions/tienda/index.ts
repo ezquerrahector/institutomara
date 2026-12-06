@@ -819,7 +819,8 @@ async function crearLigaPlan(u: any, b: any) {
   if (p.estado !== "pendiente_pago") return json({ error: "Este plan ya no está esperando pago." }, 409);
   const emp = (await db(`empresas?id=eq.${p.empresa_id}&select=*`))[0] || {};
   const correoMP = String(b.correoMP || p.admin_correo || emp.contacto_correo || "").trim().toLowerCase();
-  const titulo = `Plan ${p.periodo} Instituto Mara — ${emp.nombre} (${p.rango_texto})`;
+  // Mercado Pago rechaza un «reason» de más de 60 caracteres (6 dic 2026).
+  const titulo = motivoMP(`Plan ${p.periodo} Instituto Mara — ${emp.nombre} (${p.rango_texto})`);
   let liga = "", cambios: any = {};
   if (p.periodo === "mensual") {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correoMP)) return json({ error: "Escribe el correo de la cuenta de Mercado Pago con la que pagará la empresa." }, 400);
@@ -1238,8 +1239,8 @@ async function avisosCambioAplicado(c: any, comision: number | null) {
   if (op && op.correo && c.quien !== "admin") await correo(op.correo, op.nombre, `🎉 ${emp.nombre} subió a ${c.rango_texto}`,
     plantilla(`Hola, ${e(String(op.nombre).split(" ")[0])}`,
       `<p style="font-size:15px;line-height:1.6"><b>${e(emp.nombre)}</b> pasó de ${e(c.rango_antes)} a <b>${e(c.rango_texto)}</b> ${pagoTxt}.</p>` +
-      (comision ? `<p style="font-size:15px;line-height:1.6">Tu comisión: <b>${dinero(comision)}</b> (35 % sin IVA ni comisión de Mercado Pago).</p>` : "") +
-      `<p style="font-size:15px;line-height:1.6">Desde el siguiente cobro ganas tu 25 % sobre ${dinero(sig)}.</p>`, { texto: "Ver mis comisiones", url: urlComisiones }));
+      (comision ? `<p style="font-size:15px;line-height:1.6">Tu comisión: <b>${dinero(comision)}</b> (35 % sin IVA).</p>` : "") +
+      `<p style="font-size:15px;line-height:1.6">Desde el siguiente cobro ganas tu 35 % sobre ${dinero(sig)}.</p>`, { texto: "Ver mis comisiones", url: urlComisiones }));
   await avisarAdmins(`⬆️ ${emp.nombre} subió a ${c.rango_texto}${Number(c.diferencia) > 0 ? ` (${dinero(c.diferencia)})` : ""}`,
     plantilla("Cambio de plan", `<p style="font-size:15px;line-height:1.6"><b>${e(emp.nombre)}</b>: ${e(c.rango_antes)} → <b>${e(c.rango_texto)}</b> ${pagoTxt}.<br>Siguiente cobro: ${dinero(sig)} ${cadaCuando(p)}.` +
       (op ? `<br>Operador: ${e(op.nombre)}${comision ? ` · comisión ${dinero(comision)}` : ""}` : "") + `</p>`, { texto: "Ver planes", url: urlPlanes }));
@@ -1339,13 +1340,18 @@ function faseCobro(p: any) {
   if (!rechazo && Date.now() < acceso - 2 * 864e5) return null;
   return acceso < Date.now() ? "tarjeta_vencido" : "tarjeta";
 }
+/* Mercado Pago acepta máximo 60 caracteres en «reason»: se recorta el nombre de la empresa. */
+function motivoMP(t: string) {
+  const s = String(t || "").replace(/\s+/g, " ").trim();
+  return s.length <= 60 ? s : s.slice(0, 59).trimEnd() + "…";
+}
 /* Liga para registrar otra tarjeta: una suscripción nueva por el mismo plan (se reutiliza mientras sirva). */
 async function ligaTarjeta(p: any, emp: any) {
   const monto = await montoSiguiente(p);
   if (p.tarjeta_pre && p.tarjeta_liga && Number(p.tarjeta_monto) === monto) return p.tarjeta_liga;
   if (p.tarjeta_pre) await mp(`/preapproval/${p.tarjeta_pre}`, "PUT", { status: "cancelled" }).catch(() => null);
   const pre = await mp("/preapproval", "POST", {
-    reason: `Plan mensual Instituto Mara — ${emp.nombre} (${p.rango_texto})`, external_reference: `plan::${p.id}`,
+    reason: motivoMP(`Plan mensual Instituto Mara — ${emp.nombre} (${p.rango_texto})`), external_reference: `plan::${p.id}`,
     payer_email: String(p.admin_correo || emp.contacto_correo || "").trim().toLowerCase(),
     auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: monto, currency_id: "MXN" },
     back_url: `${AULA}?plan=exito`, status: "pending",

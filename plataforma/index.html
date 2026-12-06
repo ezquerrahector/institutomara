@@ -2132,7 +2132,7 @@ function verPrograma(cid){
   h += '<div id="ficha-resenas"></div>';
   h += '<div class="ficha-precio"><div><b>'+dinero(c.precio)+'</b><small>Pago único · acceso 12 meses · a tu ritmo</small></div></div>';
   h += avisoMembresiaFicha(c);
-  if(!ruta(cid) && sesion.rol === 'alumno') h += '<p style="font-size:.9rem;color:var(--gris);margin-top:10px">¿Para tu equipo? De 5 a 50 lugares con hasta '+pctEmpresa(25)+'% de descuento. <a href="#" onclick="cerrarModal();ir(\'empresas\');return false">Ver paquetes para empresas</a></p>';
+  if(!ruta(cid) && sesion.rol === 'alumno') h += '<p style="font-size:.9rem;color:var(--gris);margin-top:10px">¿Para tu equipo? Con el plan para empresas, todo tu equipo entra a todos los cursos y diplomados por una cuota mensual. <a href="#" onclick="cerrarModal();ir(\'empresas\');return false">Ver el plan para empresas</a></p>';
   setTimeout(function(){ pintarResenasFicha(cid); }, 0);
   abrirModal(c.nombre, h,
     '<a class="btn btn-fantasma" href="index.html?muestra='+encodeURIComponent(c.id)+'" target="_blank" rel="noopener">Probar una lección gratis</a>'+
@@ -5489,22 +5489,22 @@ avisoEnlaceCorreo();
 <script src="empresas.js?v=20261020r"></script>
 <script src="prospectos.js?v=20261116a"></script>
 <script src="campanas.js?v=20261116a"></script>
-<script src="planes.js?v=20261116a"></script>
+<script src="planes.js?v=20261206a"></script>
 <script src="llamadas.js?v=20261116a"></script>
 <script src="operador.js?v=20261020r"></script>
-<script src="comisiones.js?v=20261116a"></script>
+<script src="comisiones.js?v=20261206a"></script>
 <script src="prueba.js?v=20261020r"></script>
-<script src="supervision.js?v=20261020r"></script>
-<script src="empresas-plan.js?v=20261026a"></script>
+<script src="supervision.js?v=20261206a"></script>
+<script src="empresas-plan.js?v=20261206a"></script>
 <script src="renovaciones.js?v=20261019b"></script>
-<script src="cambio-rango.js?v=20261019b"></script>
-<script src="acceso-intencion.js?v=20261019a"></script>
+<script src="cambio-rango.js?v=20261206a"></script>
+<script src="acceso-intencion.js?v=20261206a"></script>
 <script src="constancia-logo.js?v=20261020a"></script>
 <script src="prospectos-alumnos.js?v=20261116a"></script>
-<script src="embajadores.js?v=20261116b"></script>
-<script src="callcenter.js?v=20261116a"></script>
+<script src="embajadores.js?v=20261206a"></script>
+<script src="callcenter.js?v=20261206a"></script>
 <script src="callcenter-alumnos.js?v=20261116c"></script>
-<script src="pendiente.js?v=20261116a"></script>
+<script src="pendiente.js?v=20261206a"></script>
 <script src="reparto.js?v=20261116a"></script>
 </body>
 </html>

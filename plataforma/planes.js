@@ -30,11 +30,9 @@ function plnRangoTxt(r){ return r.hasta == null ? 'Más de ' + (r.desde - 1) + '
 function plnMesesAnual(){ return Number(ajuste('plan_meses_anual', 10)) || 10; }
 function plnDescMax(){ return Number(ajuste('plan_desc_max_operador', 10)); }
 function plnDescMeses(){ return Number(ajuste('plan_desc_meses', 3)) || 3; }
-/* Comisión aproximada: supone que Mercado Pago retiene alrededor de 4 %. La real
-   se calcula con lo que deposita Mercado Pago en cada pago. */
+/* Comisión: porcentaje sobre lo cobrado sin IVA (6 dic 2026: ya no se descuenta lo que retiene Mercado Pago). */
 function plnComisionAprox(monto, pct){
-  var neto = monto * 0.96, iva = monto * 0.16 / 1.16;
-  return Math.max(0, neto - iva) * pct / 100;
+  return Math.max(0, monto / 1.16) * pct / 100;
 }
 function plnPrecioTxt(p){
   if(Number(p.descuento_pct) > 0){
@@ -123,7 +121,7 @@ function plnPintarRangos(){
         '<td><input id="pr-cr-'+i+'" type="number" min="0" max="100" value="'+r.comision_recurrente_pct+'" style="width:64px">%<br><small>≈ '+dinero(Math.round(cr))+' al mes</small></td>'+
         '<td><input id="pr-a-'+i+'" type="checkbox"'+(r.activo?' checked':'')+'></td></tr>';
     }).join('')+'</tbody></table></div></div>'+
-    '<p style="color:var(--gris);font-size:.85rem;margin:8px 0 12px">Las comisiones en pesos son aproximadas (suponen que Mercado Pago retiene cerca de 4 %). '+
+    '<p style="color:var(--gris);font-size:.85rem;margin:8px 0 12px">Las comisiones en pesos se calculan sobre el precio sin IVA. '+
       'En el plan anual el operador recibe el % del 1.er pago sobre cada pago anual. Los planes ya contratados conservan el precio y la comisión con que se vendieron.</p>'+
     '<div id="pr-aviso"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="pr-btn" class="btn btn-mor" onclick="plnGuardarRangos()">Guardar tabla</button>'+
     '<button class="btn btn-linea" onclick="plnAgregarRango()">+ Agregar rango</button></div>';
@@ -383,10 +381,13 @@ function plnResumen(id){
     ? (per === 'mensual' ? '<b>'+dinero(inicial)+' al mes</b> los primeros '+meses+' meses y después <b>'+dinero(lista)+' al mes</b>' : '<b>'+dinero(inicial)+'</b> por 12 meses (lista '+dinero(lista)+')')
     : (per === 'mensual' ? '<b>'+dinero(lista)+' al mes</b>' : '<b>'+dinero(lista)+'</b> por 12 meses ('+dinero(Math.round(lista/12))+' al mes)');
   var com = per === 'mensual'
-    ? 'Comisión aproximada: '+dinero(Math.round(plnComisionAprox(inicial, r.comision_inicial_pct)))+' del primer pago y '+dinero(Math.round(plnComisionAprox(lista, r.comision_recurrente_pct)))+' de cada mes siguiente.'
-    : 'Comisión aproximada: '+dinero(Math.round(plnComisionAprox(inicial, r.comision_inicial_pct)))+' del pago anual.';
+    ? 'Comisión: '+dinero(Math.round(plnComisionAprox(inicial, r.comision_inicial_pct)))+' del primer pago y '+dinero(Math.round(plnComisionAprox(lista, r.comision_recurrente_pct)))+' de cada mes siguiente.'
+    : 'Comisión: '+dinero(Math.round(plnComisionAprox(inicial, r.comision_inicial_pct)))+' del pago anual.';
+  // El agente de un callcenter no ve montos de comisión (se los paga su titular).
+  if(typeof esAgenteCC === 'function' && esAgenteCC()) com = '';
+  else com += ' Solo se gana cuando la empresa paga.';
   caja.innerHTML = '<div class="aviso aviso-info" style="margin-bottom:12px'+(aprobar ? ';border-left:4px solid #F59E0B' : '')+'">Plan de <b>'+esc(plnRangoTxt(r))+'</b>: '+precio+', IVA incluido. '+
-    (r.hasta ? 'Hasta '+r.hasta+' personas registradas a la vez.' : 'Sin límite de personas.')+'<br><small>'+com+' Solo se gana cuando la empresa paga.</small>'+
+    (r.hasta ? 'Hasta '+r.hasta+' personas registradas a la vez.' : 'Sin límite de personas.')+(com ? '<br><small>'+com+'</small>' : '')+
     (inicial < 30 ? '<br><b>Mercado Pago no acepta cobros menores a $30.</b>' : '')+
     (aprobar ? '<br><b>Este descuento necesita aprobación de administración</b> ('+(per === 'anual' ? 'el plan anual ya trae descuento' : 'tu límite es '+limite+'%')+'). La liga de pago se genera en cuanto lo aprueben.' : '')+
     '</div>';

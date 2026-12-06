@@ -45,6 +45,14 @@ function intDescribir(){
     return { ante:'Estás por inscribirte a', titulo:c.nombre, precio:c.precio ? dinero(c.precio) + ' · pago único' : '',
       pasos:pasos('Crea tu cuenta (1 minuto)', 'Paga con Mercado Pago: tarjeta, OXXO o transferencia', 'Empiezas hoy, a tu ritmo, y al terminar obtienes tu constancia con folio y QR verificable'), det:{ curso:cid } };
   }
+  // Liga personal que manda el asesor (pendiente.js): primera lección gratis y paga después.
+  var pend = !cid && !irA && typeof PEND !== 'undefined' && PEND.llego && PEND.llego.programa && typeof curso === 'function' ? curso(PEND.llego.programa) : null;
+  if(pend){
+    return { ante:'Tu asesor te recomendó', titulo:pend.nombre, precio:pend.precio ? dinero(pend.precio) + ' · pago único · la primera lección es gratis' : '',
+      pasos:pasos('Crea tu cuenta (1 minuto)', 'Toma la primera lección gratis', 'Cuando quieras continuar, pagas con tarjeta, OXXO o transferencia y se abre todo el programa'), det:{ curso:pend.id },
+      extra:'<p class="int-extra"><a href="index.html?muestra=' + encodeURIComponent(pend.id) + '">Ver la lección gratis sin crear cuenta →</a>' +
+        '<a class="int-bajar" href="#formCrear" onclick="var f=$(\'formCrear\');if(f){f.scrollIntoView({behavior:\'smooth\'});}return false">Crear mi cuenta ↓</a></p>' };
+  }
   if(irA === 'membresia'){
     return { ante:'Estás por suscribirte a la', titulo:'Membresía Instituto Mara', precio:typeof precioPlan === 'function' ? 'Desde ' + dinero(precioPlan('esencial')) + ' al mes' : '',
       pasos:pasos('Crea tu cuenta (1 minuto)', 'Elige tu membresía y paga con Mercado Pago', 'Entras a los programas que quieras desde hoy; cancelas cuando quieras'), det:{ membresia:true } };
@@ -159,6 +167,8 @@ function intPintar(){
     '.int-pasos span{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}' +
     '.int-extra{margin-top:20px;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:#EDE9FE !important;max-width:none !important}' +
     '.int-extra a{color:#fff;font-weight:700}' +
+    '.int-bajar{display:none}' +
+    '@media(max-width:900px){.int-bajar{display:block;margin-top:12px;text-align:center;background:#fff;color:var(--morado) !important;border-radius:999px;padding:11px 16px}}' +
     '.int-lista{margin-top:22px}' +
     '.int-det{margin:14px 0 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;max-width:560px}' +
     '.int-det summary{cursor:pointer;padding:11px 14px;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}' +
@@ -184,7 +194,7 @@ function intPintar(){
   setTimeout(intPintar, 1500);
   // El temario es el mismo que muestra el sitio.
   var qp = new URLSearchParams(location.search);
-  if(qp.get('curso') || qp.get('ir') === 'membresia' || qp.get('ir') === 'regalos')
+  if(qp.get('curso') || qp.get('programa') || qp.get('ir') === 'membresia' || qp.get('ir') === 'regalos')
     fetch('../sitio-web/temarios.json').then(function(r){ return r.ok ? r.json() : false; })
       .then(function(t){ INT.temarios = t || false; intPintar(); }).catch(function(){ INT.temarios = false; intPintar(); });
   // El precio del plan se lee de la tabla pública de precios (no requiere sesión).
