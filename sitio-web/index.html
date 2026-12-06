@@ -315,6 +315,11 @@ footer a:hover{color:#fff}
 .area b{color:var(--tinta);font-size:16px;line-height:1.25}
 .area span{color:var(--gris);font-size:13.5px}
 .fila-area{margin-bottom:34px}
+.nv-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-2px 0 12px;padding-bottom:2px}
+.nv-chips::-webkit-scrollbar{display:none}
+.nv-chips button{flex:none;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nv-chips button small{opacity:.65;font-weight:500;margin-left:3px}
+.nv-chips button[aria-selected=true]{background:var(--morado);border-color:var(--morado);color:#fff}
 .fila-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
 .fila-cab h3{font-size:1.3rem;color:var(--tinta);letter-spacing:-.01em}
 .fila-cab button{border:0;background:none;color:var(--morado);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -884,7 +889,16 @@ html,body{overflow-x:hidden}
   function esNuevo(c){ return DESTACADOS.some(function(d){ return d.id === c.id && d.nuevo; }); }
   /* f: área (o «Diplomados»), q: texto, t: tema */
   function verPestana(){ /* sin pestañas desde el 16 nov 2026: solo cursos y diplomados */ }
+  /* Interés del visitante: el área que exploró la última vez (o «empresa» si llega desde la página de empresas). */
+  var EMPRESA_AREAS = ['Liderazgo y RH','Ventas y marketing','Administración y finanzas','Comunicación e influencia','Tecnología e IA'];
+  function interes(){
+    var v = ''; try{ v = localStorage.getItem('im_interes') || ''; }catch(e){}
+    if(!v && (/[?&]para=empresa/.test(location.search) || /empresas\.html/.test(document.referrer))) v = 'empresa';
+    return v;
+  }
+  function guardarInteres(a){ try{ if(a && a !== 'Todos' && a !== 'Diplomados') localStorage.setItem('im_interes', a); }catch(e){} }
   function irAExplorador(f, q, t){
+    guardarInteres(f);
     verPestana('prog');
     tipo = ''; tema = t || ''; dur = ''; nivel = '';
     if(f === 'Diplomados'){ tipo = 'diplomado'; f = 'Todos'; }
@@ -932,7 +946,35 @@ html,body{overflow-x:hidden}
       l.sort(function(a, b){ return (b.f === 'Diplomados') - (a.f === 'Diplomados') || (esNuevo(b) - esNuevo(a)); });
       return '<div class="fila-area"><div class="fila-cab"><h3>' + esc(f[0]) + '</h3><button type="button" data-k="' + esc(f[2]) + '">Ver todos (' + l.length + ') ›</button></div><div class="fila">' + l.slice(0, 12).map(mini).join('') + '</div></div>';
     }).join('');
-    document.getElementById('filas-area').onclick = function(e){ var b = e.target.closest('.fila-cab button'); if(b) irAExplorador(b.getAttribute('data-k')); };
+    document.getElementById('filas-area').onclick = function(e){
+      var c = e.target.closest('[data-nv]'); if(c){ pintarNuevos(c.getAttribute('data-nv')); return; }
+      var b = e.target.closest('.fila-cab button'); if(b) irAExplorador(b.getAttribute('data-k')); };
+    pintarNuevos(null);
+  }
+  /* Diplomados nuevos: chips por área para que cada quien vea lo suyo.
+     Sin área elegida se mezclan las áreas (una de cada una) y va primero lo que le interesa al visitante. */
+  function pintarNuevos(sel){
+    var caja = document.querySelector('#filas-area .fila-area'); if(!caja) return;
+    var dips = OFERTA.filter(function(c){ return c.f === 'Diplomados'; }), nuevos = dips.filter(esNuevo);
+    if(!nuevos.length) return;
+    var grupos = {}, areas = [];
+    nuevos.forEach(function(c){ var a = areaDe(c); if(!grupos[a]){ grupos[a] = []; areas.push(a); } grupos[a].push(c); });
+    areas.sort(function(a, b){ return grupos[b].length - grupos[a].length; });
+    var l, fav = interes();
+    if(sel){
+      l = nuevos.filter(function(c){ return areaDe(c) === sel; });
+      if(l.length < 4) l = l.concat(dips.filter(function(c){ return areaDe(c) === sel && !esNuevo(c); }));
+    } else {
+      var primero = fav === 'empresa' ? EMPRESA_AREAS : (fav ? [fav] : []);
+      var orden = primero.filter(function(a){ return grupos[a]; }).concat(areas.filter(function(a){ return primero.indexOf(a) < 0; }));
+      l = [];
+      for(var k = 0; l.length < nuevos.length; k++) orden.forEach(function(a){ if(grupos[a][k]) l.push(grupos[a][k]); });
+    }
+    var chips = '<div class="nv-chips" role="tablist" aria-label="Filtrar diplomados nuevos por área">' +
+      '<button type="button" data-nv="" aria-selected="' + !sel + '">Para ti</button>' +
+      areas.map(function(a){ return '<button type="button" data-nv="' + esc(a) + '" aria-selected="' + (sel === a) + '">' + esc(a) + ' <small>' + grupos[a].length + '</small></button>'; }).join('') + '</div>';
+    caja.innerHTML = '<div class="fila-cab"><h3>Diplomados nuevos</h3><button type="button" data-k="' + esc(sel || 'Diplomados') + '">Ver todos ›</button></div>' + chips +
+      '<div class="fila">' + l.slice(0, 12).map(mini).join('') + '</div>';
   }
   var PLANES = { esencial:249, total:449, anual:3990, dias:60 };
   function pintarPlanes(){
