@@ -233,7 +233,7 @@ function llDatosGuion(p){
     n: llTotalProgramas(),
     trato: p.contacto_nombre || '(nombre de la persona)',
     dia: llUltimaConversacion(p) || '(día de la llamada anterior)',
-    desde: r0 ? dinero(r0.precio_mensual).replace(/\.00$/, '') : '$1,490',
+    desde: r0 ? dinero(r0.precio_mensual).replace(/\.00$/, '') : '$890',
     hasta: r0 && r0.hasta ? r0.hasta : 5,
     meses: plnMesesAnual(), desc: lim, descMeses: plnDescMeses()
   };
