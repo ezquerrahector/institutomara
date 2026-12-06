@@ -348,6 +348,15 @@ tbody tr:hover{background:var(--nube)}
 .modal-cab h3{font-size:1.18rem;font-weight:800;color:var(--tinta);letter-spacing:-.4px}
 .modal-cuerpo{padding:26px;overflow-y:auto;flex:1}
 .modal-pie{padding:18px 26px;border-top:1px solid var(--linea);display:flex;justify-content:flex-end;gap:10px}
+/* Celular: el modal no se sale de la pantalla y sus botones se acomodan uno debajo de otro (6 dic 2026). */
+.modal-fondo{grid-template-columns:minmax(0,1fr)}
+.modal-pie{flex-wrap:wrap}
+@media(max-width:600px){
+  .modal-fondo{padding:12px}
+  .modal-cab{padding:16px 18px}.modal-cuerpo{padding:18px}
+  .modal-pie{padding:14px 18px;flex-direction:column-reverse;align-items:stretch}
+  .modal-pie>.btn,.modal-pie>a.btn,.modal-pie>button{width:100%;justify-content:center;text-align:center}
+}
 .cerrar{border:0;background:var(--nube);width:34px;height:34px;border-radius:50%;cursor:pointer;
   color:var(--gris);display:grid;place-items:center;flex:none;font-size:1.1rem}
 .cerrar:hover{background:var(--lavanda);color:var(--morado)}
@@ -2132,7 +2141,7 @@ function verPrograma(cid){
   h += '<div id="ficha-resenas"></div>';
   h += '<div class="ficha-precio"><div><b>'+dinero(c.precio)+'</b><small>Pago único · acceso 12 meses · a tu ritmo</small></div></div>';
   h += avisoMembresiaFicha(c);
-  if(!ruta(cid) && sesion.rol === 'alumno') h += '<p style="font-size:.9rem;color:var(--gris);margin-top:10px">¿Para tu equipo? De 5 a 50 lugares con hasta '+pctEmpresa(25)+'% de descuento. <a href="#" onclick="cerrarModal();ir(\'empresas\');return false">Ver paquetes para empresas</a></p>';
+  if(!ruta(cid) && sesion.rol === 'alumno') h += '<p style="font-size:.9rem;color:var(--gris);margin-top:10px">¿Para tu equipo? Con el plan para empresas, todo tu equipo entra a todos los cursos y diplomados por una cuota mensual. <a href="#" onclick="cerrarModal();ir(\'empresas\');return false">Ver el plan para empresas</a></p>';
   setTimeout(function(){ pintarResenasFicha(cid); }, 0);
   abrirModal(c.nombre, h,
     '<a class="btn btn-fantasma" href="index.html?muestra='+encodeURIComponent(c.id)+'" target="_blank" rel="noopener">Probar una lección gratis</a>'+
@@ -2376,11 +2385,11 @@ function abrirPago(cid){
 
   /* Si llegó con un cupón en el enlace, se escribe y se aplica solo. */
   var pend = cuponPendiente();
-  if(pend && $('pg-cupon')){ $('pg-cupon').value = pend; aplicarCupon(cid); }
+  if(pend && $('pg-cupon')){ $('pg-cupon').value = pend; aplicarCupon(cid, true); }
 }
 
 /* El descuento lo calcula el servidor: aquí solo se muestra el resultado. */
-function aplicarCupon(cid){
+function aplicarCupon(cid, automatico){
   var campo = $('pg-cupon'), av = $('pg-aviso');
   var codigo = (campo.value || '').trim();
   if(!codigo){ campo.focus(); return; }
@@ -2390,6 +2399,11 @@ function aplicarCupon(cid){
     var c = programa(cid);
     if(!r || !r.valido){
       cuponPago = null;
+      /* Un cupón guardado de antes (p. ej., de una campaña que ya terminó) no debe estorbar: se quita sin mostrar error. */
+      if(automatico && !esCodigoRegalo(codigo)){
+        campo.value = ''; av.innerHTML = ''; olvidarCuponPendiente();
+        $('pg-precio').textContent = dinero(programa(cid).precio); return;
+      }
       $('pg-precio').textContent = dinero(c.precio);
       var b0 = $('pg-btn'); if(b0) b0.textContent = 'Continuar al pago seguro';
       var mot = (r && r.motivo) || 'Ese cupón no se pudo aplicar.';
@@ -5486,25 +5500,25 @@ avisoEnlaceCorreo();
   }
 })();
 </script>
-<script src="empresas.js?v=20261020r"></script>
+<script src="empresas.js?v=20261206a"></script>
 <script src="prospectos.js?v=20261116a"></script>
 <script src="campanas.js?v=20261116a"></script>
-<script src="planes.js?v=20261116a"></script>
+<script src="planes.js?v=20261206a"></script>
 <script src="llamadas.js?v=20261116a"></script>
 <script src="operador.js?v=20261020r"></script>
-<script src="comisiones.js?v=20261116a"></script>
+<script src="comisiones.js?v=20261206a"></script>
 <script src="prueba.js?v=20261020r"></script>
-<script src="supervision.js?v=20261020r"></script>
-<script src="empresas-plan.js?v=20261026a"></script>
+<script src="supervision.js?v=20261206a"></script>
+<script src="empresas-plan.js?v=20261206a"></script>
 <script src="renovaciones.js?v=20261019b"></script>
-<script src="cambio-rango.js?v=20261019b"></script>
-<script src="acceso-intencion.js?v=20261019a"></script>
+<script src="cambio-rango.js?v=20261206a"></script>
+<script src="acceso-intencion.js?v=20261206a"></script>
 <script src="constancia-logo.js?v=20261020a"></script>
 <script src="prospectos-alumnos.js?v=20261116a"></script>
-<script src="embajadores.js?v=20261116b"></script>
-<script src="callcenter.js?v=20261116a"></script>
+<script src="embajadores.js?v=20261206a"></script>
+<script src="callcenter.js?v=20261206a"></script>
 <script src="callcenter-alumnos.js?v=20261116c"></script>
-<script src="pendiente.js?v=20261116a"></script>
+<script src="pendiente.js?v=20261206a"></script>
 <script src="reparto.js?v=20261116a"></script>
 </body>
 </html>

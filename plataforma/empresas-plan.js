@@ -146,7 +146,7 @@ llGuardar = function(id, siguiente){
   var v = (document.querySelector('input[name=lr-res]:checked')||{}).value;
   if(!v){ av.innerHTML = '<div class="aviso aviso-error">Elige el resultado de la llamada.</div>'; return; }
   var cuando = $('lr-cuando').value ? new Date($('lr-cuando').value).toISOString() : null;
-  if(v === 'piloto' && !$('lr-cor').value.trim()){ av.innerHTML = '<div class="aviso aviso-error">Escribe el correo de quien administrará la plataforma: a ese correo le llega su acceso.</div>'; return; }
+  if((v === 'piloto' || v === 'contratar') && !$('lr-cor').value.trim()){ av.innerHTML = '<div class="aviso aviso-error">Escribe el correo de quien administrará la plataforma: a ese correo le llega su acceso.</div>'; return; }
   b.disabled = true;
   var infoEnviada = null;
   Nube.empresaRpc('registrar_llamada', { p_prospecto:id, p_resultado:v, p_contacto_nombre:$('lr-nom').value.trim() || null,
@@ -165,6 +165,7 @@ llGuardar = function(id, siguiente){
     })
     .then(function(){
       if(v === 'piloto') return llPiloto(id);
+      if(v === 'contratar' && typeof llContratar === 'function') return llContratar(id);   // «Quiere contratar ya»: registrar su plan
       var c = LL.cola || [], i = c.indexOf(id);
       if(siguiente && i >= 0 && c[i + 1]) llAbrir(c[i + 1]);
       else if(siguiente){ estado.llamadaId = null; pintar(); }

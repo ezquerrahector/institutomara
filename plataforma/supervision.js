@@ -79,7 +79,7 @@ function supCargarMios(){
   Nube.empresaRpc('operador_metricas', {}).then(function(r){
     var m = (r || [])[0], c = $('ll-mios'); if(!m || !c) return;
     c.innerHTML = '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-      supCifra('Te tocan hoy', m.toca_hoy)+
+      /* «Toca hoy» va en las tarjetas de abajo, con la misma cuenta que la lista. */
       supCifra('Atrasadas', m.atrasadas, m.atrasadas ? '#B45309' : '#065F46')+
       supCifra('Llamadas hoy', m.llamadas_hoy, null, m.llamadas_semana+' en la semana')+
       supCifra('Pruebas activas', m.pruebas_activas)+

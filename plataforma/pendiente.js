@@ -22,12 +22,9 @@ var PEND_LLAVE = 'institutoMara.pendiente';
   var c = PEND.llego && PEND.llego.programa && typeof curso === 'function' ? curso(PEND.llego.programa) : null;
   var form = document.getElementById('formEntrar');
   if(c && form && !(window.sesion)){
-    var d = document.createElement('div');
-    d.className = 'aviso aviso-info'; d.style.margin = '0 0 14px';
-    d.innerHTML = '<b>Te recomendaron: ' + esc(c.nombre) + '</b><br>Crea tu cuenta (1 minuto) para entrar. La primera lección es gratis; ' +
-      'cuando quieras continuar, pagas desde ahí.';
-    form.parentNode.insertBefore(d, form.parentNode.firstChild);
-    var tab = document.getElementById('tabCrear'); if(tab && tab.onclick) setTimeout(function(){ tab.onclick(); }, 0);
+    /* El lado izquierdo (acceso-intencion.js) muestra el programa, el precio y los pasos. */
+    if(typeof intPintar === 'function') intPintar();
+    var tab = document.getElementById('tabCrear'); if(tab && !tab.classList.contains('activa')) setTimeout(function(){ tab.click(); }, 0);
   }
 })();
 
@@ -87,6 +84,9 @@ var _vistaMisCursosPend = vistaMisCursos;
 vistaMisCursos = function(){
   var h = _vistaMisCursosPend.apply(this, arguments), extra = pendHtml();
   if(!extra) return h;
+  /* Con un programa pendiente, el aviso de «no tienes ningún programa» confunde: se cambia. */
+  h = h.replace('Todavía no tienes ningún programa. Explora el catálogo: puedes probar una lección gratis antes de decidir.',
+    '¿Quieres ver más opciones? Explora el catálogo: puedes probar una lección gratis de cualquier programa.');
   var marca = 'Explorar el catálogo</button></div>', i = h.indexOf(marca);   /* después del encabezado «Hola, …» */
   return i >= 0 ? h.slice(0, i + marca.length) + extra + h.slice(i + marca.length) : extra + h;
 };
