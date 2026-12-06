@@ -33,3 +33,14 @@ begin
     '''concepto'', coalesce(c.nota, (select ''Plan · '' || e.nombre from empresas_planes p join empresas e on e.id = p.empresa_id where p.id = c.plan_id)),');
   execute def;
 end $$;
+
+-- 5. Rangos nuevos (6 dic 2026, aprobados por Héctor): ningún precio sube; se parten rangos para que
+--    por persona siempre convenga más que comprar individual. Respaldo: planes_rangos_respaldo_20261206.
+create table if not exists planes_rangos_respaldo_20261206 as select * from planes_rangos;
+alter table planes_rangos_respaldo_20261206 enable row level security;
+update planes_rangos set desde = 4  where id = 1;   -- 4 a 5    $1,490
+update planes_rangos set desde = 16 where id = 3;   -- 16 a 25  $4,990
+update planes_rangos set desde = 36 where id = 4;   -- 36 a 50  $8,490
+update planes_rangos set desde = 76 where id = 5;   -- 76 a 100 $13,990
+insert into planes_rangos (desde, hasta, precio_mensual, comision_inicial_pct, comision_recurrente_pct, activo) values
+  (1, 3, 890, 35, 35, true), (11, 15, 3290, 35, 35, true), (26, 35, 6490, 35, 35, true), (51, 75, 11490, 35, 35, true);

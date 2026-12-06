@@ -63,7 +63,7 @@ function intDescribir(){
   }
   if(irA === 'empresas'){
     var r1 = (INT.rangos || []).filter(function(x){ return x.activo !== false; }).sort(function(a, b){ return a.desde - b.desde; })[0];
-    var desde = r1 ? 'Desde ' + dinero(r1.precio_mensual) + ' al mes para hasta ' + r1.hasta + ' personas' : 'Desde $1,490 al mes para hasta 5 personas';
+    var desde = r1 ? 'Desde ' + dinero(r1.precio_mensual) + ' al mes para hasta ' + r1.hasta + ' personas' : 'Desde $890 al mes para hasta 3 personas';
     return { ante:'Estás por contratar el', titulo:'Plan para tu equipo', precio:desde,
       pasos:pasos('Crea tu cuenta de administrador (1 minuto)', 'Elige cuántas personas y paga con Mercado Pago', 'Registra a tu equipo y ve su avance y sus constancias'),
       det:{ empresas:true },
