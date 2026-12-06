@@ -84,6 +84,9 @@ var _vistaMisCursosPend = vistaMisCursos;
 vistaMisCursos = function(){
   var h = _vistaMisCursosPend.apply(this, arguments), extra = pendHtml();
   if(!extra) return h;
+  /* Con un programa pendiente, el aviso de «no tienes ningún programa» confunde: se cambia. */
+  h = h.replace('Todavía no tienes ningún programa. Explora el catálogo: puedes probar una lección gratis antes de decidir.',
+    '¿Quieres ver más opciones? Explora el catálogo: puedes probar una lección gratis de cualquier programa.');
   var marca = 'Explorar el catálogo</button></div>', i = h.indexOf(marca);   /* después del encabezado «Hola, …» */
   return i >= 0 ? h.slice(0, i + marca.length) + extra + h.slice(i + marca.length) : extra + h;
 };

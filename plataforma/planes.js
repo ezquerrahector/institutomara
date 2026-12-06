@@ -326,6 +326,10 @@ function plnPintarEmpresa(id, modo){
       (staff && p.admin_correo ? '<br><small>Administrador de la empresa: '+esc(p.admin_correo)+'</small>' : '')+
       '</div>';
     var acciones = [];
+    /* La empresa ve cómo pagar desde su panel (6 dic 2026). */
+    if(!staff && p.estado === 'pendiente_pago')
+      acciones.push(p.liga_pago ? '<a class="btn btn-mor" href="'+esc(p.liga_pago)+'" target="_blank" rel="noopener">Pagar ahora con Mercado Pago</a>'
+                                : '<p style="color:var(--gris);margin:0">Tu asesor te enviará la liga de pago. ¿Dudas? <a href="https://wa.me/528120282120" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>');
     if(staff && p.estado === 'pendiente_pago') acciones.push('<button class="btn btn-mor" onclick="plnLiga(\''+id+'\',\''+p.id+'\')">'+(p.liga_pago ? 'Ver o enviar la liga de pago' : 'Generar liga de pago')+'</button>');
     if(modo === 'admin' && p.estado === 'por_aprobar') acciones.push('<button class="btn btn-mor" onclick="plnAprobarFicha(\''+id+'\',\''+p.id+'\',true)">Aprobar descuento</button>',
       '<button class="btn btn-fantasma" onclick="plnAprobarFicha(\''+id+'\',\''+p.id+'\',false)">Rechazar</button>');
