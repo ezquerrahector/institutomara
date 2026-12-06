@@ -183,8 +183,25 @@ var PR_FILTROS = {
     ['resp','Respondió', function(p){ return p.estado !== 'no_interesa' && (!!prResumen(p).respondio || ['respondio','demo','piloto','cliente'].indexOf(p.estado) >= 0); }],
     ['nada','Sin respuesta', function(p){ return !prResumen(p).respondio && ['contactado'].indexOf(p.estado) >= 0; }],
     ['nuevo','Sin contactar', function(p){ return p.estado === 'nuevo'; }],
-    ['nointeresa','No le interesó', function(p){ return p.estado === 'no_interesa'; }] ] }
+    ['nointeresa','No le interesó', function(p){ return p.estado === 'no_interesa'; }] ] },
+  /* 6 dic 2026: los prospectos ya no regresan solos del call center. Este filtro muestra los
+     asignados (a un operador o a un call center) que llevan más de 30 días sin ningún contacto,
+     para que el administrador decida si los reasigna. */
+  sc: { rot:'Sin contacto', ops:[
+    ['30','Asignados, más de 30 días sin contacto', function(p){ return prSinContacto30(p); }] ] }
 };
+function prUltimaGestion(p){
+  var t = 0, h = prContactos(p.id);
+  h.forEach(function(c){ var x = Date.parse(c.fecha); if(x > t) t = x; });
+  [p.ultima_llamada, p.callcenter_en, p.asignado_en].forEach(function(f){ var x = f ? Date.parse(f) : 0; if(x > t) t = x; });
+  return t;
+}
+function prSinContacto30(p){
+  if(!p || !(p.asignado_a || p.callcenter_id)) return false;
+  if(['no_interesa','descartado','baja','cliente'].indexOf(p.estado) >= 0) return false;
+  var t = prUltimaGestion(p);
+  return !!t && (Date.now() - t) > 30 * 864e5;
+}
 /* Ciudad (10 nov 2026): opciones según las ciudades que ya hay en la base. Sirve para
    trabajar o asignar lotes por ciudad (selecciona con el filtro y asigna). */
 PR_FILTROS.ciudad = { rot:'Ciudad', ops:[] };
@@ -217,10 +234,10 @@ function prFiltrados(omitir){
   });
 }
 function prFiltro(g, v){ PR.f[g] = PR.f[g] === v ? '' : v; prPintarFiltros(); prPintarTabla(); }
-function prLimpiarFiltros(){ PR.f.ciudad = PR.f.correo = PR.f.wa = PR.f.sw = PR.f.ot = PR.f.sg = PR.f.estado = PR.f.seg = PR.f.q = ''; prPintarLista(); }
+function prLimpiarFiltros(){ PR.f.ciudad = PR.f.correo = PR.f.wa = PR.f.sw = PR.f.ot = PR.f.sg = PR.f.sc = PR.f.estado = PR.f.seg = PR.f.q = ''; prPintarLista(); }
 function prPintarFiltros(){
   var caja = $('pr-filtros'); if(!caja) return;
-  var activos = ['ciudad','correo','wa','sw','ot','sg'].filter(function(g){ return PR.f[g]; }).length;
+  var activos = ['ciudad','correo','wa','sw','ot','sg','sc'].filter(function(g){ return PR.f[g]; }).length;
   /* Cada renglón es independiente: si no eliges nada en él, no filtra.
      Un clic elige la opción; otro clic en la misma la quita. */
   caja.innerHTML = '<p style="color:var(--gris);font-size:.85rem;margin:0 0 8px">Elige solo lo que te interese; los renglones que dejes sin elegir no filtran. Lo que elijas se combina.</p>'+
