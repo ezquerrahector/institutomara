@@ -100,8 +100,19 @@ var AP_FILTROS = {
     ['no','No quiere promociones', function(p){ return !!p.sin_promociones; }],
     ['correo','Con correo', function(p){ return !!p.correo; }],
     ['tel','Con WhatsApp', function(p){ return !!apNumWa(p); }],
-    ['sintel','Sin teléfono', function(p){ return !apNumWa(p); }] ] }
+    ['sintel','Sin teléfono', function(p){ return !apNumWa(p); }] ] },
+  /* 6 dic 2026: sin regreso automático; ver asignados con más de 30 días sin contacto para reasignar. */
+  sc: { rot:'Sin contacto', ops:[
+    ['30','Asignados, más de 30 días sin contacto', function(p){ return apSinContacto30(p); }] ] }
 };
+function apSinContacto30(p){
+  if(!p || !(p.asignado_a || p.callcenter_id)) return false;
+  if(['inscrito','no_interesa'].indexOf(p.estado) >= 0 || p.baja_en) return false;
+  var t = 0;
+  apContactos(p.id).forEach(function(c){ var x = Date.parse(c.fecha); if(x > t) t = x; });
+  [p.ultima_llamada, p.callcenter_en, p.asignado_en].forEach(function(f){ var x = f ? Date.parse(f) : 0; if(x > t) t = x; });
+  return !!t && (Date.now() - t) > 30 * 864e5;
+}
 function apPasa(p, g, v){
   if(!v) return true;
   var op = AP_FILTROS[g].ops.filter(function(o){ return o[0] === v; })[0];
@@ -116,7 +127,7 @@ function apFiltrados(omitir){
   });
 }
 function apFiltro(g, v){ AP.f[g] = AP.f[g] === v ? '' : v; apPintarFiltros(); apPintarTabla(); }
-function apLimpiar(){ AP.f = { q:'', tipo:'', origen:'', estado:'', promo:'', prog:'' }; apPintarLista(); }
+function apLimpiar(){ AP.f = { q:'', tipo:'', origen:'', estado:'', promo:'', prog:'', sc:'' }; apPintarLista(); }
 var _apBuscarT = null;
 function apBuscar(v){ AP.f.q = v; clearTimeout(_apBuscarT); _apBuscarT = setTimeout(function(){ apPintarFiltros(); apPintarTabla(); }, 150); }
 
@@ -139,7 +150,7 @@ function apPintarLista(){
 }
 function apPintarFiltros(){
   var caja = $('ap-filtros'); if(!caja) return;
-  var activos = ['tipo','estado','origen','promo'].filter(function(g){ return AP.f[g]; }).length;
+  var activos = ['tipo','estado','origen','promo','sc'].filter(function(g){ return AP.f[g]; }).length;
   caja.innerHTML = '<p style="color:var(--gris);font-size:.85rem;margin:0 0 8px">Elige solo lo que te interese; los renglones que dejes sin elegir no filtran. Lo que elijas se combina.</p>'+
     '<div style="display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:6px 12px;align-items:start">'+
     Object.keys(AP_FILTROS).map(function(g){

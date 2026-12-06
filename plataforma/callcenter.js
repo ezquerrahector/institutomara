@@ -2,7 +2,7 @@
    Se carga al final (después de embajadores.js). Requiere backend/callcenter-20261110.sql.
 
    · Administración → «Planes y operadores» → Callcenters: alta del callcenter con su
-     titular, cifras de cada uno, su gente, auditoría de llamadas y días de caducidad.
+     titular, cifras de cada uno, su gente y auditoría de llamadas.
      En Prospectos se puede mandar un lote a la bolsa de un callcenter.
    · Titular → «Mi equipo»: bolsa por repartir (a mano o parejo), agentes (alta,
      baja, descuento máximo, metas), cifras del equipo y evaluación de llamadas.
@@ -205,7 +205,7 @@ function ccPintarCifras(){
   var tot = function(k){ return d.met.reduce(function(a, m){ return a + Number(m[k] || 0); }, 0); };
   var cons = function(op){ return d.cons.filter(function(c){ return c.operador_id === op; }).length; };
   caja.innerHTML = '<div class="tarjeta"><div class="encabezado-fila" style="margin-bottom:10px"><h3 style="color:var(--tinta);margin:0">'+esc(d.cc.nombre || 'Callcenter')+'</h3>'+
-      '<small style="color:var(--gris)">Si un prospecto pasa '+Number(ajuste('callcenter_dias_caducidad', 15))+' días sin ningún intento, regresa solo a Instituto Mara.</small></div>'+
+      '</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">'+
       supCifra('Por repartir', bolsa, bolsa ? '#B45309' : null)+
       supCifra('Abiertos', abiertos)+
@@ -486,9 +486,8 @@ supPintarAdmin = function(){
 };
 function ccAdmPintar(){
   var caja = $('pln-cc'); if(!caja) return;
-  var dias = Number(ajuste('callcenter_dias_caducidad', 15));
   caja.innerHTML = '<p style="color:var(--gris);font-size:.92rem;margin-bottom:12px">Empresas externas que llaman a tu base. Tú les mandas lotes desde <b>Prospectos</b> (selecciona → «Asignar a…» → el callcenter) y su titular los reparte entre sus agentes. Sus prospectos no los ve nadie más. '+
-      'Si un prospecto pasa <b>'+dias+' días</b> sin ningún intento, regresa solo a ti.</p>'+
+      'Los prospectos <b>no regresan solos</b>: en <b>Prospectos</b> usa el filtro «Sin contacto → Asignados, más de 30 días sin contacto» para ver cuáles reasignar.</p>'+
     (ccResumenVisible().length ? ccResumenVisible().map(function(k){
       return '<div style="border:1px solid var(--linea);border-radius:14px;padding:14px 16px;margin-bottom:12px">'+
         '<div class="encabezado-fila" style="margin-bottom:10px"><div><b style="font-size:1.05rem">'+esc(k.nombre)+'</b>'+(k.activo ? '' : ' <span class="etiqueta gris">Inactivo</span>')+
@@ -503,7 +502,6 @@ function ccAdmPintar(){
           supCifra('Llamadas hoy', k.llamadas_hoy, null, k.llamadas_semana + ' semana · ' + k.llamadas_mes + ' mes')+
           supCifra('Pruebas · planes', k.pruebas_mes + ' · ' + k.planes_activos, null, 'pruebas del mes · planes activos')+
           supCifra('Calificación', k.calificacion_mes == null ? '—' : Number(k.calificacion_mes).toFixed(1), null, k.evaluadas_mes + ' evaluadas en el mes')+
-          supCifra('Regresaron', k.regresados_30d, k.regresados_30d ? '#B45309' : null, 'por caducidad, 30 días')+
           supCifra('Fichas abiertas hoy', k.fichas_hoy)+
           supCifra('Comisión por pagar', dinero(k.comision_por_pagar))+
         '</div><div id="cc-adm-'+k.callcenter_id+'"></div></div>';
@@ -513,9 +511,7 @@ function ccAdmPintar(){
       '<div class="campo"><label for="cn-tnom">Nombre del titular *</label><input id="cn-tnom" maxlength="120"></div></div>'+
     '<div class="fila"><div class="campo"><label for="cn-tcor">Correo del titular *</label><input id="cn-tcor" type="email"></div>'+
       '<div class="campo"><label for="cn-ttel">Teléfono del titular</label><input id="cn-ttel" type="tel" maxlength="20"></div></div>'+
-    '<div id="cn-aviso"></div><button class="btn btn-mor" onclick="ccAdmAlta()">Dar de alta</button>'+
-    '<div class="campo" style="max-width:340px;margin-top:18px"><label for="cn-dias">Días sin gestión para que un prospecto regrese a ti</label>'+
-      '<div style="display:flex;gap:8px"><input id="cn-dias" type="number" min="1" max="120" value="'+dias+'"><button class="btn btn-linea btn-sm" onclick="ccAdmDias()">Guardar</button></div><div id="cn-daviso"></div></div>';
+    '<div id="cn-aviso"></div><button class="btn btn-mor" onclick="ccAdmAlta()">Dar de alta</button>';
   if(CC.abierto) ccAdmAbrir(CC.abierto);
 }
 /* Callcenters archivados (eliminados con historial de comisiones) ya no se muestran. */
