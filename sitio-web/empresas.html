@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitación para empresas en línea · Instituto Mara</title>
+<meta name="description" content="Somos el área de capacitación de tu empresa: armamos el plan, tu personal estudia desde el celular y tú ves el avance en un panel. Un solo plan mensual con todo el catálogo y constancia verificable para cada persona.">
+<meta property="og:title" content="Instituto Mara · Capacitación para tu empresa">
+<meta property="og:description" content="Un solo plan mensual para todo tu equipo: más de 100 cursos y diplomados, panel de avance y constancia con el logo de tu empresa.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M25 95 L25 35 C25 26 34 23 39 30 L60 56 L81 30 C86 23 95 26 95 35 L95 95' fill='none' stroke='%236D28D9' stroke-width='17' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--morado:#6D28D9;--morado-osc:#5B21B6;--tinta:#2E1065;--lavanda:#EDE9FE;--lila:#D9D6F7;--turquesa:#14B8A6;--turquesa-osc:#0D9488;--nube:#F8F7FE;--texto:#1F2937;--gris:#6B7280;--linea:#E9E6F7;--verde:#059669;--rojo:#DC2626;--sombra:0 4px 24px rgba(109,40,217,.07);--sombra-alta:0 12px 40px rgba(109,40,217,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--texto);background:#fff;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--morado);text-decoration:none}
+h1,h2,h3{color:var(--tinta);line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--morado);margin-bottom:10px}
+.sub{color:var(--gris);font-size:18px;max-width:680px;margin-top:10px}
+.centro{text-align:center}.centro .sub{margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:999px;padding:14px 26px;cursor:pointer;border:0;transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:hover{transform:translateY(-1px)}
+.btn-mor{background:var(--morado);color:#fff;box-shadow:0 8px 22px rgba(109,40,217,.28)}
+.btn-linea{background:#fff;color:var(--morado);box-shadow:inset 0 0 0 1.5px var(--lila)}
+.btn-blanco{background:#fff;color:var(--morado)}
+.btn-wa{background:#25D366;color:#fff}
+/* barra */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.barra{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--tinta);font-size:19px}
+.marca svg{width:30px;height:30px}
+.barra nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.barra nav a{color:var(--texto);font-weight:500}
+.barra nav a.btn{color:#fff;padding:10px 20px;font-weight:700}
+@media(max-width:820px){.barra nav a:not(.btn){display:none}}
+/* hero */
+.hero{background:linear-gradient(160deg,#2E1065 0%,#5B21B6 70%,#6D28D9 100%);color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{color:#fff}
+.hero .eyebrow{color:#C4B5FD}
+.hero p.lead{color:#DDD6FE;font-size:19px;margin:16px 0 26px;max-width:560px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-ctas .btn-linea{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.hero-sello{margin-top:22px;font-size:14.5px;color:#C4B5FD}
+.hero-panel{background:#fff;color:var(--texto);border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.hp-tit{font-size:13px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.hp-fila{display:grid;grid-template-columns:1fr 90px 40px;gap:10px;align-items:center;font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--linea)}
+.hp-fila:last-of-type{border-bottom:0}
+.hp-barra{height:8px;border-radius:9px;background:var(--lavanda);overflow:hidden}
+.hp-barra i{display:block;height:100%;background:var(--turquesa)}
+.hp-fila small{color:var(--gris);text-align:right}
+.hp-pie{margin-top:12px;font-size:13px;color:var(--gris)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding:44px 0 52px}}
+/* problema */
+.dolores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.dolor{background:var(--nube);border-radius:20px;padding:24px}
+.dolor b{display:block;color:var(--tinta);font-size:18px;margin-bottom:6px}
+.dolor p{color:var(--gris);font-size:15.5px}
+.dolor .ic{font-size:28px;margin-bottom:10px}
+@media(max-width:820px){.dolores{grid-template-columns:1fr}}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px;counter-reset:p}
+.paso{border:1.5px solid var(--linea);border-radius:20px;padding:22px;background:#fff}
+.paso .n{width:36px;height:36px;border-radius:50%;background:var(--morado);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.paso p{color:var(--gris);font-size:15px;margin-top:6px}
+@media(max-width:900px){.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pasos{grid-template-columns:1fr}}
+/* catálogo */
+.gris{background:var(--nube)}
+.temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.tema{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--sombra)}
+.tema h3{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.tema ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--texto)}
+.tema li:before{content:"✓ ";color:var(--turquesa-osc);font-weight:800}
+.mas-cat{margin-top:22px;text-align:center}
+@media(max-width:900px){.temas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.temas{grid-template-columns:1fr}}
+/* precios */
+.precios{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:32px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sombra);font-size:16.5px}
+th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--linea)}
+th{background:var(--tinta);color:#fff;font-size:14px;font-weight:700}
+td:last-child{font-weight:800;color:var(--tinta)}
+tr:last-child td{border-bottom:0}
+.anual{margin-top:12px;font-weight:700;color:var(--verde)}
+.incluye{list-style:none;display:flex;flex-direction:column;gap:12px}
+.incluye li{display:flex;gap:12px;align-items:flex-start}
+.incluye li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:#CCFBF1;color:var(--turquesa-osc);font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.precio-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:820px){.precios{grid-template-columns:1fr}}
+/* constancia */
+.const{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.const-muestra{border:10px solid var(--lavanda);border-radius:18px;background:#fff;padding:28px;text-align:center;box-shadow:var(--sombra-alta)}
+.cm-logos{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gris);margin-bottom:16px}
+.cm-logo-emp{border:1.5px dashed var(--lila);border-radius:10px;padding:8px 12px}
+.const-muestra .cm-t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.const-muestra .cm-n{font-size:24px;font-weight:800;color:var(--tinta);margin:6px 0}
+.const-muestra .cm-p{font-size:15px;color:var(--texto)}
+.cm-pie{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font-size:12px;color:var(--gris);text-align:left}
+.cm-qr{width:58px;height:58px;background:repeating-linear-gradient(45deg,var(--tinta) 0 4px,#fff 4px 8px);border-radius:6px}
+@media(max-width:820px){.const{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:800px;margin:30px auto 0}
+details{border-bottom:1px solid var(--linea);padding:18px 4px}
+summary{cursor:pointer;font-weight:700;color:var(--tinta);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--morado);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--gris);margin-top:10px;font-size:16px}
+/* cierre */
+.cierre{background:linear-gradient(140deg,#2E1065,#5B21B6);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center}
+.cierre h2{color:#fff}.cierre p{color:#DDD6FE;margin-top:10px}
+.cierre-ctas{display:flex;flex-direction:column;gap:12px}
+@media(max-width:820px){.cierre{grid-template-columns:1fr;padding:30px 22px}}
+/* modal prueba */
+.modal{position:fixed;inset:0;background:rgba(17,7,40,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.modal-caja{background:#fff;border-radius:24px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:28px;position:relative}
+.cerrar{position:absolute;top:12px;right:14px;border:0;background:none;font-size:30px;line-height:1;color:var(--gris);cursor:pointer}
+.modal-caja p{color:var(--gris);font-size:15.5px;margin:6px 0 16px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--tinta)}
+form input{font:inherit;font-size:16px;border:1.5px solid var(--lila);border-radius:12px;padding:10px 12px}
+form input:focus{outline:2px solid var(--morado);border-color:transparent}
+.ancho{grid-column:1/-1}
+.trampa{position:absolute;left:-9999px}
+.ok{background:#DCFCE7;color:#166534;border-radius:12px;padding:12px}
+.err{background:#FEE2E2;color:#991B1B;border-radius:12px;padding:12px}
+.priv{font-size:12.5px!important;margin:0!important}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+footer{padding:40px 0;color:var(--gris);font-size:14px;border-top:1px solid var(--linea)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:var(--gris);text-decoration:underline}
+.wa-flot{position:fixed;right:16px;bottom:16px;z-index:30;background:#25D366;color:#fff;font-weight:700;border-radius:999px;padding:12px 18px;box-shadow:0 8px 22px rgba(0,0,0,.2);font-size:15px}
+</style>
+<script src="meta-pixel.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap barra">
+    <a class="marca" href="index.html" aria-label="Instituto Mara, inicio">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M25 95 L25 35 C25 26 34 23 39 30 L60 56 L81 30 C86 23 95 26 95 35 L95 95" fill="none" stroke="#6D28D9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Instituto Mara
+    </a>
+    <nav>
+      <a href="#como">Cómo funciona</a>
+      <a href="#programas">Programas</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="btn btn-mor" href="#precios">Ver planes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Capacitación para empresas · 100% en línea</div>
+      <h1>Somos el área de capacitación de tu empresa</h1>
+      <p class="lead">Si no tienes quién arme el plan de capacitación ni le dé seguimiento, lo hacemos nosotros. Tu gente estudia desde el celular, sin descuidar el trabajo, y tú ves en un panel quién avanza y quién ya terminó.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-blanco" href="#precios">Ver planes y precios</a>
+        <button type="button" class="btn btn-linea" onclick="abrirPrueba()">Quiero mi prueba sin costo</button>
+      </div>
+      <div class="hero-sello">Un solo plan mensual para todo el equipo, desde <b id="desde">$1,490 al mes</b> con IVA incluido.</div>
+    </div>
+    <div class="hero-panel" aria-label="Ejemplo del panel de avance de la empresa">
+      <div class="hp-tit">Tu panel · avance del equipo</div>
+      <div class="hp-fila"><span>Ana · Atención al cliente</span><div class="hp-barra"><i style="width:100%"></i></div><small>✓</small></div>
+      <div class="hp-fila"><span>Luis · Excel intermedio</span><div class="hp-barra"><i style="width:72%"></i></div><small>72%</small></div>
+      <div class="hp-fila"><span>Carmen · NOM-035</span><div class="hp-barra"><i style="width:45%"></i></div><small>45%</small></div>
+      <div class="hp-fila"><span>Jorge · Liderazgo</span><div class="hp-barra"><i style="width:20%"></i></div><small>20%</small></div>
+      <div class="hp-pie">Ejemplo ilustrativo. Descargas el reporte en Excel o PDF cuando lo necesites.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="centro">
+      <div class="eyebrow">Tu aliado en capacitación</div>
+      <h2>Capacitar a tu equipo no debería ser otro pendiente</h2>
+      <p class="sub">La mayoría de las empresas sabe que necesita capacitar, pero no tiene a alguien que lo organice. Por eso nos encargamos de todo.</p>
+    </div>
+    <div class="dolores">
+      <div class="dolor"><div class="ic">🗂️</div><b>No tienes un plan de capacitación</b><p>Te proponemos sin costo qué debe tomar cada grupo de tu personal, según tu giro y sus puestos.</p></div>
+      <div class="dolor"><div class="ic">⏱️</div><b>No puedes sacar a la gente de su trabajo</b><p>Estudian desde el celular, a su ritmo, en sus tiempos libres o en la hora que tú les asignes.</p></div>
+      <div class="dolor"><div class="ic">📊</div><b>No sabes si realmente aprendieron</b><p>Cada bloque tiene examen. En tu panel ves quién empezó, cuánto lleva y quién ya obtuvo su constancia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como" class="gris">
+  <div class="wrap">
+    <div class="centro">
+      <div class="eyebrow">Cómo funciona</div>
+      <h2>Tu equipo capacitado en cuatro pasos</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><div class="n">1</div><h3>Elige tu plan</h3><p>Según cuántas personas vas a capacitar. Un solo pago mensual para todo el equipo, con todo el catálogo.</p></div>
+      <div class="paso"><div class="n">2</div><h3>Te armamos el plan</h3><p>Te proponemos los programas para cada área o puesto. Tú decides y puedes cambiarlo cuando quieras.</p></div>
+      <div class="paso"><div class="n">3</div><h3>Tu gente estudia</h3><p>Cada persona entra con su correo y estudia desde su celular, con lecciones, actividades y exámenes.</p></div>
+      <div class="paso"><div class="n">4</div><h3>Ves resultados</h3><p>Sigues el avance en tu panel y cada quien recibe su constancia con folio, QR verificable y el logo de tu empresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="programas">
+  <div class="wrap">
+    <div class="centro">
+      <div class="eyebrow">Programas</div>
+      <h2>Más de 100 cursos y diplomados incluidos en el plan</h2>
+      <p class="sub">Todo el catálogo está incluido. Estos son los más pedidos por las empresas.</p>
+    </div>
+    <div class="temas">
+      <div class="tema"><h3>👥 Personal y normatividad</h3><ul><li>NOM-035: factores de riesgo psicosocial</li><li>Seguridad e higiene en el trabajo</li><li>Recursos humanos, nómina y LFT</li><li>Manejo higiénico de alimentos (NOM-251)</li></ul></div>
+      <div class="tema"><h3>🧭 Liderazgo y equipos</h3><ul><li>Liderazgo para mandos medios</li><li>Conversaciones difíciles</li><li>Calidad y mejora continua (Lean, ISO 9001)</li><li>Inteligencia emocional y manejo del estrés</li></ul></div>
+      <div class="tema"><h3>🤝 Ventas y servicio</h3><ul><li>Atención al cliente y ventas</li><li>Ventas profesionales y experiencia del cliente</li><li>Negociación</li><li>Marketing digital y redes para negocios</li></ul></div>
+      <div class="tema"><h3>💻 Oficina y productividad</h3><ul><li>Excel intermedio y avanzado</li><li>Computación y Office</li><li>Asistente administrativo y recepción</li><li>Contabilidad básica y facturación CFDI 4.0</li></ul></div>
+      <div class="tema"><h3>🤖 Inteligencia artificial</h3><ul><li>IA aplicada al trabajo</li><li>IA para recursos humanos, ventas, oficina y más profesiones</li></ul></div>
+      <div class="tema"><h3>🌎 Idiomas y comunicación</h3><ul><li>Inglés de A1 a B2 y otros idiomas</li><li>Oratoria: hablar en público</li><li>Comunicación no verbal</li></ul></div>
+    </div>
+    <div class="mas-cat"><a class="btn btn-linea" href="index.html#explorar">Ver el catálogo completo →</a></div>
+  </div>
+</section>
+
+<section id="precios" class="gris">
+  <div class="wrap">
+    <div class="centro">
+      <div class="eyebrow">Precios</div>
+      <h2>Un solo plan para todo tu equipo</h2>
+      <p class="sub">Pagas según cuántas personas capacitas. Precios mensuales con IVA incluido.</p>
+    </div>
+    <div class="precios">
+      <div>
+        <table aria-label="Precios del plan para empresas">
+          <thead><tr><th>Personas</th><th>Al mes, IVA incluido</th></tr></thead>
+          <tbody id="emp-precios">
+            <tr><td>Hasta 5</td><td>$1,490</td></tr><tr><td>6 a 10</td><td>$2,490</td></tr><tr><td>11 a 25</td><td>$4,990</td></tr>
+            <tr><td>26 a 50</td><td>$8,490</td></tr><tr><td>51 a 100</td><td>$13,990</td></tr><tr><td>Más de 100</td><td>Pide tu cotización</td></tr>
+          </tbody>
+        </table>
+        <p class="anual" id="emp-anual">Paga el año y llévate 2 meses gratis.</p>
+      </div>
+      <div>
+        <ul class="incluye">
+          <li>Todo el catálogo: más de 100 cursos y diplomados, y los nuevos que vayamos sumando</li>
+          <li>Plan de capacitación sin costo, armado para tu giro</li>
+          <li>Panel con el avance de cada persona y reporte en Excel o PDF</li>
+          <li>Constancia con folio y QR verificable para cada quien, con el logo de tu empresa</li>
+          <li>Pago con tarjeta y cobro automático cada mes, o pago anual con tarjeta, OXXO o transferencia</li>
+          <li>Factura disponible</li>
+        </ul>
+        <div class="precio-ctas">
+          <a class="btn btn-mor" href="../plataforma/index.html?ir=empresas">Contratar el plan →</a>
+          <button type="button" class="btn btn-linea" onclick="abrirPrueba()">Probar 15 días sin costo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap const">
+    <div>
+      <div class="eyebrow">Constancias</div>
+      <h2>Cada persona recibe su constancia, con el logo de tu empresa</h2>
+      <p class="sub" style="margin-top:12px">Al aprobar cada programa se genera sola una constancia con folio y código QR. Cualquiera puede verificarla en línea, en cualquier momento, y queda guardada en la cuenta de cada colaborador.</p>
+      <p style="margin-top:18px"><a href="../verificar.html">Así se verifica una constancia →</a></p>
+    </div>
+    <div class="const-muestra" aria-label="Ejemplo de constancia">
+      <div class="cm-logos"><b style="color:var(--morado)">Instituto Mara</b><span class="cm-logo-emp">Logo de tu empresa</span></div>
+      <div class="cm-t">Constancia de capacitación</div>
+      <div class="cm-n">Nombre del colaborador</div>
+      <div class="cm-p">Acredita haber aprobado el programa<br><b>Atención al cliente y ventas</b></div>
+      <div class="cm-pie"><span>Folio único<br>Horas y fecha de término</span><span class="cm-qr" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" class="gris">
+  <div class="wrap">
+    <div class="centro">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que nos preguntan las empresas</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Cómo funciona la prueba sin costo?</summary><p>Es opcional. Activamos 5 lugares durante 15 días con todo el catálogo para que tu equipo pruebe la plataforma. Las constancias se liberan cuando contratas el plan. Si ya lo decidiste, puedes contratar directo.</p></details>
+      <details><summary>¿Puedo cambiar a una persona por otra?</summary><p>Sí. El cambio aplica a partir del siguiente mes pagado, para que nadie pierda lo que ya avanzó en el mes en curso.</p></details>
+      <details><summary>¿Cuándo recibe cada persona su constancia?</summary><p>En los cursos, al aprobar el programa. En los diplomados, a partir del segundo mes pagado del plan. Todas llevan folio, código QR verificable y el logo de tu empresa.</p></details>
+      <details><summary>¿Las constancias son DC-3?</summary><p>No. Instituto Mara no está registrado como agente capacitador ante la STPS, así que no emitimos formatos DC-3. Nuestras constancias acreditan la capacitación y las horas cursadas, con folio y QR que cualquiera puede verificar, y sirven como respaldo del plan de capacitación de tu empresa.</p></details>
+      <details><summary>¿Dan factura?</summary><p>Sí. Envía tus datos fiscales a <a href="mailto:contacto@institutomara.com">contacto@institutomara.com</a> y te enviamos la factura de cada pago.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Mensual con tarjeta y cobro automático a través de Mercado Pago, o el año completo con tarjeta, OXXO o transferencia, con meses gratis.</p></details>
+      <details><summary>¿Mi personal necesita computadora?</summary><p>No. Todo está pensado para estudiarse desde el celular. Solo el curso de Office se aprovecha mejor con computadora.</p></details>
+      <details><summary>¿Tienen validez oficial de la SEP?</summary><p>No. Son cursos libres de capacitación para el trabajo y lo decimos con claridad. No equivalen a un certificado, título o grado académico.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cierre">
+      <div>
+        <h2>Empieza a capacitar a tu equipo esta semana</h2>
+        <p>Te llamamos, armamos el plan para tu giro y activamos los accesos el mismo día.</p>
+      </div>
+      <div class="cierre-ctas">
+        <a class="btn btn-blanco" href="../plataforma/index.html?ir=empresas">Contratar el plan →</a>
+        <button type="button" class="btn btn-linea" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)" onclick="abrirPrueba()">Quiero mi prueba sin costo</button>
+        <a class="btn btn-wa" href="https://wa.me/528120282120?text=Hola,%20quiero%20informes%20del%20plan%20de%20capacitaci%C3%B3n%20para%20empresas" target="_blank" rel="noopener">💬 Hablar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--tinta)">Instituto Mara</b> · Educación en línea<br>WhatsApp: 81 2028 2120 · <a href="mailto:contacto@institutomara.com">contacto@institutomara.com</a><br>Atención: lunes a sábado, 9:00 a 20:00 h</div>
+    <div><a href="index.html">Cursos para personas</a> · <a href="legal/privacidad.html">Aviso de privacidad</a> · <a href="legal/terminos.html">Términos y condiciones</a> · <a href="legal/reembolsos.html">Política de reembolsos</a></div>
+  </div>
+</footer>
+
+<a class="wa-flot" href="https://wa.me/528120282120?text=Hola,%20quiero%20informes%20del%20plan%20de%20capacitaci%C3%B3n%20para%20empresas" target="_blank" rel="noopener">💬 Escríbenos</a>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="m-t">
+    <button type="button" class="cerrar" onclick="cerrarPrueba()" aria-label="Cerrar">&times;</button>
+    <h3 id="m-t">Prueba sin costo para tu equipo</h3>
+    <p>5 personas, 15 días, con todo el catálogo. Déjanos tus datos y te llamamos hoy para activarla.</p>
+    <form id="f" onsubmit="enviarPrueba(event)">
+      <label>Empresa<input name="empresa" required maxlength="160"></label>
+      <label>¿Cuántas personas son?<input name="personas" type="number" min="1"></label>
+      <label>Tu nombre<input name="nombre" required maxlength="120"></label>
+      <label>Puesto<input name="puesto" maxlength="80" placeholder="Ej. Recursos Humanos"></label>
+      <label>Correo<input name="correo" type="email" required maxlength="160"></label>
+      <label>Teléfono<input name="telefono" type="tel" required placeholder="10 dígitos" maxlength="20"></label>
+      <label class="ancho">¿Qué les interesa? (opcional)<input name="mensaje" maxlength="300" placeholder="Ej. NOM-035 y Excel para 12 personas"></label>
+      <input name="web" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true">
+      <div id="av" class="ancho"></div>
+      <button type="submit" class="btn btn-mor ancho" id="m-btn">Quiero mi prueba sin costo</button>
+      <p class="ancho priv">Usaremos tus datos solo para contactarte por teléfono, correo o WhatsApp sobre tu prueba y el plan para tu empresa. Consulta nuestro <a href="legal/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SUPA = 'https://xvihjhfvwjgpesxpdtnl.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2aWhqaGZ2d2pncGVzeHBkdG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2OTgyMTYsImV4cCI6MjEwNTI3NDIxNn0.NfEKKq0lStlH43B0AqdFc3CDsHOuCWWlORoqNevRMG0';
+  var H = { apikey:ANON, Authorization:'Bearer '+ANON };
+  function dinero(n){ return '$' + Number(n).toLocaleString('es-MX'); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  /* Precios: los mismos rangos activos que usa la plataforma (tabla planes_rangos). */
+  fetch(SUPA + '/rest/v1/planes_rangos?activo=eq.true&select=desde,hasta,precio_mensual&order=desde', { headers:H })
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(f){
+      var l = (f || []).filter(function(x){ return x.hasta != null && x.desde <= 100; }); if(!l.length) return;
+      document.getElementById('emp-precios').innerHTML = l.map(function(x, i){ return '<tr><td>' + (i === 0 ? 'Hasta ' + x.hasta : x.desde + ' a ' + x.hasta) + '</td><td>' + dinero(x.precio_mensual) + '</td></tr>'; }).join('') +
+        '<tr><td>Más de 100</td><td>Pide tu cotización</td></tr>';
+      document.getElementById('desde').textContent = dinero(l[0].precio_mensual) + ' al mes';
+    }).catch(function(){});
+  fetch(SUPA + '/rest/v1/ajustes?id=eq.true&select=plan_meses_anual', { headers:H })
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(f){ if(!f || !f[0]) return; var gratis = 12 - (Number(f[0].plan_meses_anual) || 10), el = document.getElementById('emp-anual');
+      el.textContent = gratis > 0 ? 'Paga el año y llévate ' + gratis + (gratis === 1 ? ' mes gratis.' : ' meses gratis.') : ''; })
+    .catch(function(){});
+
+  window.abrirPrueba = function(){ var m = document.getElementById('modal'); m.hidden = false; m.querySelector('input').focus(); };
+  window.cerrarPrueba = function(){ document.getElementById('modal').hidden = true; };
+  document.getElementById('modal').addEventListener('click', function(e){ if(e.target === this) cerrarPrueba(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') cerrarPrueba(); });
+  if(location.hash === '#prueba') setTimeout(abrirPrueba, 300);
+
+  window.enviarPrueba = function(ev){
+    ev.preventDefault();
+    var f = ev.target, av = document.getElementById('av'), b = document.getElementById('m-btn'), d = {};
+    ['empresa','personas','nombre','puesto','correo','telefono','mensaje','web'].forEach(function(k){ d[k] = (f.elements[k].value || '').trim(); });
+    if(String(d.telefono).replace(/\D/g,'').length < 10){ av.innerHTML = '<div class="err">Escribe un teléfono de 10 dígitos.</div>'; return; }
+    d.accion = 'solicitud'; b.disabled = true; b.textContent = 'Enviando…'; av.innerHTML = '';
+    fetch(SUPA + '/functions/v1/prospectos', { method:'POST', headers:{ 'Content-Type':'application/json', apikey:ANON, Authorization:'Bearer '+ANON }, body:JSON.stringify(d) })
+      .then(function(r){ return r.json().then(function(j){ if(!r.ok || j.error) throw new Error(j.error || 'No se pudo enviar.'); return j; }); })
+      .catch(function(x){ if(x instanceof TypeError) throw new Error('No hay conexión. Revisa tu internet e intenta de nuevo.'); throw x; })
+      .then(function(){ if(window.pixel) pixel('SubmitApplication', { content_name:'Prueba empresas', content_category:'empresas' }); f.reset(); b.textContent = 'Enviado ✓'; av.innerHTML = '<div class="ok">¡Listo! Te llamamos hoy para activar tu prueba.</div>'; })
+      .catch(function(e){ b.disabled = false; b.textContent = 'Quiero mi prueba sin costo'; av.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; });
+  };
+})();
+</script>
+</body>
+</html>
