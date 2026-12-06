@@ -315,6 +315,11 @@ footer a:hover{color:#fff}
 .area b{color:var(--tinta);font-size:16px;line-height:1.25}
 .area span{color:var(--gris);font-size:13.5px}
 .fila-area{margin-bottom:34px}
+.nv-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-2px 0 12px;padding-bottom:2px}
+.nv-chips::-webkit-scrollbar{display:none}
+.nv-chips button{flex:none;border:1.5px solid var(--linea);background:#fff;color:var(--tinta);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.nv-chips button small{opacity:.65;font-weight:500;margin-left:3px}
+.nv-chips button[aria-selected=true]{background:var(--morado);border-color:var(--morado);color:#fff}
 .fila-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
 .fila-cab h3{font-size:1.3rem;color:var(--tinta);letter-spacing:-.01em}
 .fila-cab button{border:0;background:none;color:var(--morado);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -406,7 +411,7 @@ footer a:hover{color:#fff}
     <nav class="menu" id="menu">
       <a href="#explorar" class="menu-explorar">Programas</a>
       <a href="#membresia">Membresía</a>
-      <a href="#empresas">Para empresas</a>
+      <a href="empresas.html">Para empresas</a>
       <a href="#emprende">Emprende</a>
       <a href="#regalar" onclick="abrirRegalo();return false">Regalar</a>
       <a href="#preguntas">Preguntas</a>
@@ -427,9 +432,9 @@ footer a:hover{color:#fff}
       <article class="puerta puerta-ti" aria-labelledby="pt-ti">
         <div class="pu-tag">Para ti</div>
         <h2 id="pt-ti">Aprende algo nuevo esta semana</h2>
-        <p><span id="hero-n">92</span> cursos y diplomados en 11 áreas. Pagas una vez y tienes 12 meses para terminar.</p>
+        <p><span id="hero-n">103</span> cursos y diplomados en <span id="hero-areas">13</span> áreas. Pagas una vez y tienes 12 meses para terminar.</p>
         <form class="hero-busca" id="hero-busca" role="search" onsubmit="return false">
-          <input type="search" id="hero-q" placeholder="¿Qué quieres aprender?" aria-label="Buscar un curso o diplomado" autocomplete="off">
+          <input type="search" id="hero-q" placeholder="Ej. Excel o inglés" aria-label="Buscar un curso o diplomado" autocomplete="off">
           <button type="submit" class="btn btn-mor">Buscar</button>
         </form>
         <div class="hero-pop-tit">Explora por área</div>
@@ -448,10 +453,10 @@ footer a:hover{color:#fff}
           <li>Tu gente estudia desde el celular, sin descuidar el trabajo</li>
           <li>Ves el avance en un panel y cada quien recibe su constancia, con tu logo</li>
         </ul>
-        <div class="pu-precio">Un solo plan para todo el equipo, desde <b id="hero-emp-precio">$1,490 al mes</b> para hasta 5 personas</div>
+        <div class="pu-precio">Un solo plan para todo el equipo, desde <b id="hero-emp-precio">$890 al mes</b> para hasta <span id="hero-emp-hasta">3</span> personas</div>
         <div class="hero-cta">
-          <button type="button" class="btn btn-blanco" onclick="abrirPruebaEmp()">Prueba 15 días sin costo</button>
-          <a href="#empresas" class="btn btn-linea-claro">Ver planes</a>
+          <a href="empresas.html" class="btn btn-blanco">Ver planes y precios →</a>
+          <button type="button" class="btn btn-linea-claro" onclick="abrirPruebaEmp()">Prueba 15 días sin costo</button>
         </div>
       </article>
     </div>
@@ -463,8 +468,8 @@ footer a:hover{color:#fff}
     <div class="vitrina" id="vitrina" hidden></div>
     <div class="confianza">
       <div class="conf-grid">
-        <div class="conf"><div class="ico ico-mor">📱</div><div><b>Desde tu celular, 24/7</b><span>Lecciones cortas con ejercicios. Avanzas cuando puedes.</span></div></div>
-        <div class="conf"><div class="ico ico-tur">🎓</div><div><b>Constancia verificable</b><span>Con folio y código QR al aprobar cada programa.</span></div></div>
+        <div class="conf"><div class="ico ico-mor">📱</div><div><b>Desde tu celular, 24/7</b><span>Lecciones breves con ejercicios. Avanzas cuando puedes.</span></div></div>
+        <div class="conf"><div class="ico ico-tur">🎓</div><div><b>Constancia verificable</b><span>Con folio y código QR al aprobar cada programa. <a href="../verificar.html">Verifica una aquí</a>.</span></div></div>
         <div class="conf"><div class="ico ico-lila">🤝</div><div><b>Te atiende una persona</b><span>Por WhatsApp, de lunes a sábado. Garantía de 7 días.</span></div></div>
       </div>
     </div>
@@ -586,9 +591,9 @@ footer a:hover{color:#fff}
 .area-tx{display:flex;flex-direction:column;gap:2px}
 .area .area-n{color:var(--morado);font-size:13px;font-weight:600}
 @media(max-width:620px){
-  .area{flex-direction:row;align-items:center;gap:10px;padding:12px}
+  .area{flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
   .area .ico{font-size:22px;flex:none}
-  .area b{font-size:14px;overflow-wrap:anywhere;hyphens:auto}
+  .area b{font-size:14px;line-height:1.3;overflow-wrap:normal;word-break:normal;hyphens:manual}
   .area-tx{min-width:0}
   .area .area-d{display:none}
   .hero-pop{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-22px;padding-right:22px}
@@ -884,7 +889,16 @@ html,body{overflow-x:hidden}
   function esNuevo(c){ return DESTACADOS.some(function(d){ return d.id === c.id && d.nuevo; }); }
   /* f: área (o «Diplomados»), q: texto, t: tema */
   function verPestana(){ /* sin pestañas desde el 16 nov 2026: solo cursos y diplomados */ }
+  /* Interés del visitante: el área que exploró la última vez (o «empresa» si llega desde la página de empresas). */
+  var EMPRESA_AREAS = ['Liderazgo y RH','Ventas y marketing','Administración y finanzas','Comunicación e influencia','Tecnología e IA'];
+  function interes(){
+    var v = ''; try{ v = localStorage.getItem('im_interes') || ''; }catch(e){}
+    if(!v && (/[?&]para=empresa/.test(location.search) || /empresas\.html/.test(document.referrer))) v = 'empresa';
+    return v;
+  }
+  function guardarInteres(a){ try{ if(a && a !== 'Todos' && a !== 'Diplomados') localStorage.setItem('im_interes', a); }catch(e){} }
   function irAExplorador(f, q, t){
+    guardarInteres(f);
     verPestana('prog');
     tipo = ''; tema = t || ''; dur = ''; nivel = '';
     if(f === 'Diplomados'){ tipo = 'diplomado'; f = 'Todos'; }
@@ -912,6 +926,7 @@ html,body{overflow-x:hidden}
     document.getElementById('hero-busca').onsubmit = function(){ irAExplorador('Todos', document.getElementById('hero-q').value.trim()); return false; };
     document.getElementById('hero-ver').textContent = 'Ver los ' + OFERTA.length + ' programas →';
     var hn = document.getElementById('hero-n'); if(hn) hn.textContent = OFERTA.length;
+    var ha = document.getElementById('hero-areas'); if(ha) ha.textContent = areasOrdenadas().length;
     var nuevos = pintarPortada._v || OFERTA.filter(esNuevo); if(nuevos.length < 4) nuevos = nuevos.concat(OFERTA.filter(function(c){ return c.f === 'Diplomados' && !esNuevo(c); }));
     for(var i = nuevos.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = nuevos[i]; nuevos[i] = nuevos[j]; nuevos[j] = t; }
     pintarPortada._v = nuevos;
@@ -931,7 +946,35 @@ html,body{overflow-x:hidden}
       l.sort(function(a, b){ return (b.f === 'Diplomados') - (a.f === 'Diplomados') || (esNuevo(b) - esNuevo(a)); });
       return '<div class="fila-area"><div class="fila-cab"><h3>' + esc(f[0]) + '</h3><button type="button" data-k="' + esc(f[2]) + '">Ver todos (' + l.length + ') ›</button></div><div class="fila">' + l.slice(0, 12).map(mini).join('') + '</div></div>';
     }).join('');
-    document.getElementById('filas-area').onclick = function(e){ var b = e.target.closest('.fila-cab button'); if(b) irAExplorador(b.getAttribute('data-k')); };
+    document.getElementById('filas-area').onclick = function(e){
+      var c = e.target.closest('[data-nv]'); if(c){ pintarNuevos(c.getAttribute('data-nv')); return; }
+      var b = e.target.closest('.fila-cab button'); if(b) irAExplorador(b.getAttribute('data-k')); };
+    pintarNuevos(null);
+  }
+  /* Diplomados nuevos: chips por área para que cada quien vea lo suyo.
+     Sin área elegida se mezclan las áreas (una de cada una) y va primero lo que le interesa al visitante. */
+  function pintarNuevos(sel){
+    var caja = document.querySelector('#filas-area .fila-area'); if(!caja) return;
+    var dips = OFERTA.filter(function(c){ return c.f === 'Diplomados'; }), nuevos = dips.filter(esNuevo);
+    if(!nuevos.length) return;
+    var grupos = {}, areas = [];
+    nuevos.forEach(function(c){ var a = areaDe(c); if(!grupos[a]){ grupos[a] = []; areas.push(a); } grupos[a].push(c); });
+    areas.sort(function(a, b){ return grupos[b].length - grupos[a].length; });
+    var l, fav = interes();
+    if(sel){
+      l = nuevos.filter(function(c){ return areaDe(c) === sel; });
+      if(l.length < 4) l = l.concat(dips.filter(function(c){ return areaDe(c) === sel && !esNuevo(c); }));
+    } else {
+      var primero = fav === 'empresa' ? EMPRESA_AREAS : (fav ? [fav] : []);
+      var orden = primero.filter(function(a){ return grupos[a]; }).concat(areas.filter(function(a){ return primero.indexOf(a) < 0; }));
+      l = [];
+      for(var k = 0; l.length < nuevos.length; k++) orden.forEach(function(a){ if(grupos[a][k]) l.push(grupos[a][k]); });
+    }
+    var chips = '<div class="nv-chips" role="tablist" aria-label="Filtrar diplomados nuevos por área">' +
+      '<button type="button" data-nv="" aria-selected="' + !sel + '">Para ti</button>' +
+      areas.map(function(a){ return '<button type="button" data-nv="' + esc(a) + '" aria-selected="' + (sel === a) + '">' + esc(a) + ' <small>' + grupos[a].length + '</small></button>'; }).join('') + '</div>';
+    caja.innerHTML = '<div class="fila-cab"><h3>Diplomados nuevos</h3><button type="button" data-k="' + esc(sel || 'Diplomados') + '">Ver todos ›</button></div>' + chips +
+      '<div class="fila">' + l.slice(0, 12).map(mini).join('') + '</div>';
   }
   var PLANES = { esencial:249, total:449, anual:3990, dias:60 };
   function pintarPlanes(){
@@ -1063,7 +1106,7 @@ html,body{overflow-x:hidden}
       }).join('') + '</div>' +
         '<div id="fi-resenas"></div>' +
         '<h3>Qué incluye</h3><ul class="fi-incluye">' +
-          '<li><b>Lecciones cortas e interactivas:</b> ejercicios que se califican al momento, no solo lectura.</li>' +
+          '<li><b>Lecciones breves e interactivas:</b> ejercicios que se califican al momento, no solo lectura.</li>' +
           '<li><b>Evaluación al final de cada módulo</b> para comprobar lo que aprendiste.</li>' +
           '<li><b>Constancia con folio verificable</b> de Instituto Mara al terminar.</li>' +
           '<li><b>Dudas con el instructor</b> desde el aula.</li>' +
@@ -1239,7 +1282,7 @@ html,body{overflow-x:hidden}
     </div>
     <div class="pasos">
       <div class="paso"><div class="n">1</div><h3>Eliges tu curso y pagas</h3><p>Creas tu cuenta con tu correo y pagas con tarjeta, meses sin intereses u OXXO. Con tarjeta entras en segundos.</p></div>
-      <div class="paso"><div class="n">2</div><h3>Estudias por bloques</h3><p>Lecciones cortas, un archivo descargable, una actividad y un examen por bloque. Desde el celular, a tu ritmo.</p></div>
+      <div class="paso"><div class="n">2</div><h3>Estudias por bloques</h3><p>Lecciones breves, un archivo descargable, una actividad y un examen por bloque. Desde el celular, a tu ritmo.</p></div>
       <div class="paso"><div class="n">3</div><h3>Obtienes tu constancia</h3><p>Al aprobar, tu constancia con folio, sello y código QR se genera sola. La descargas o la agregas a LinkedIn.</p></div>
     </div>
     <div class="ins-cta" style="margin-top:30px">
@@ -1249,174 +1292,6 @@ html,body{overflow-x:hidden}
     </div>
   </div>
 </section>
-
-<!-- ============ MEMBRESÍA ============ -->
-<section id="membresia" class="mem-sec">
-  <div class="wrap">
-    <div class="sec-head centro">
-      <div class="eyebrow">Membresía</div>
-      <h2>Estudia todo lo que quieras por un pago mensual</h2>
-      <p>Acceso a todo el catálogo incluido en tu plan, constancia en cada programa que termines y cancelas cuando quieras.</p>
-    </div>
-    <div class="planes" id="planes"></div>
-    <p class="mem-nota">El cobro mensual es automático con Mercado Pago y se cancela desde tu cuenta. La constancia de un diplomado tomado con membresía se libera a los <span id="mem-dias">60</span> días de membresía.</p>
-  </div>
-</section>
-
-<!-- ============ REGALAR ============ -->
-<section id="regalar" class="regalo-sec">
-  <div class="wrap regalo-caja">
-    <div>
-      <div class="eyebrow">Regala aprendizaje</div>
-      <h2>Regala un curso o diplomado</h2>
-      <p>Sin crear cuenta: eliges el programa, escribes para quién es y su correo o su WhatsApp, y pagas. Eliges una de 18 tarjetas de regalo (cumpleaños, Navidad, graduación y más) para descargarla o mandarla directo por WhatsApp. Si te equivocas en algo, lo cambias desde el correo que te mandamos.</p>
-      <button type="button" class="btn btn-mor btn-grande" onclick="abrirRegalo()">Regalar ahora →</button>
-    </div>
-    <div class="regalo-ico" aria-hidden="true">🎁</div>
-  </div>
-</section>
-
-
-<!-- ============ CAMPAÑA EMPRENDE (2 nov 2026) ============ -->
-<section id="emprende" class="emprende-sec">
-  <div class="wrap emprende-caja">
-    <div class="emprende-txt">
-      <div class="eyebrow">Emprende con método</div>
-      <h2>Arranca tu negocio y llévate tu diploma</h2>
-      <p>Aprende haciendo: validas tu idea, calculas tus precios, ordenas tus números y empiezas a vender. Al terminar recibes tu diploma con folio y QR verificable, que respalda lo que aprendiste ante clientes, socios o quien te financie.</p>
-      <ol class="emprende-pasos"><li><b>Elige tu programa</b> de emprendimiento.</li><li><b>Haz cada ejercicio</b> sobre tu propio negocio, desde el celular.</li><li><b>Recibe tu diploma</b> y sal a vender con un plan.</li></ol>
-      <div class="emprende-cta"><a class="btn btn-mor btn-grande" href="#emprende-programas">Ver programas para emprender →</a><button type="button" class="btn btn-linea" onclick="abrirRegalo()">Regalárselo a alguien</button></div>
-    </div>
-    <div class="emprende-ico" aria-hidden="true">🚀</div>
-  </div>
-  <div class="wrap"><div class="emprende-grid" id="emprende-programas"></div></div>
-</section>
-<style>
-.emprende-sec{padding-top:10px}
-.emprende-caja{display:flex;align-items:center;gap:30px;background:linear-gradient(135deg,#0F766E,#14B8A6);color:#fff;border-radius:28px;padding:40px}
-.emprende-caja h2{color:#fff;font-size:2rem;letter-spacing:-.02em;margin:6px 0 10px}.emprende-caja p{color:#E6FFFA;max-width:640px;line-height:1.6}
-.emprende-caja .eyebrow{color:#CCFBF1}.emprende-ico{font-size:110px;flex:none;margin-left:auto}
-.emprende-pasos{margin:14px 0 18px 20px;line-height:1.8;color:#F0FDFA}.emprende-cta{display:flex;gap:10px;flex-wrap:wrap}
-.emprende-caja .btn-mor{background:#fff;color:#0F766E}.emprende-caja .btn-linea{background:transparent;color:#fff;border-color:#fff}
-.emprende-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
-.emprende-card{border:1px solid var(--lila,#E9E6F7);border-radius:18px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px}
-.emprende-card h3{font-size:1.05rem;margin:0}.emprende-card p{font-size:.92rem;color:var(--gris,#6B7280);margin:0;line-height:1.5}
-.emprende-card .emp-meta{font-size:.85rem;font-weight:700;color:#0F766E}.emprende-card a{margin-top:auto;font-weight:700;color:#0F766E;text-decoration:none}
-@media(max-width:700px){.emprende-caja{flex-direction:column;align-items:flex-start;padding:28px}.emprende-ico{display:none}.emprende-caja h2{font-size:1.6rem}}
-</style>
-<script>
-/* Programas para emprender: se arman solos con el catálogo (los diplomados nuevos de emprendimiento aparecen aquí). */
-(function(){
-  function pintar(){
-    var caja = document.getElementById('emprende-programas');
-    var OFERTA = window.OFERTA_PUBLICA, RUTAS = window.RUTAS_PUBLICAS; if(!caja || !OFERTA) return;
-    var re = /emprend|negocio|vende en l[ií]nea|resico|freelance|fotograf[ií]a de producto/i;
-    var lista = OFERTA.filter(function(c){ return re.test(c.n); })
-      .sort(function(a, b){ return (/emprend/i.test(b.n) - /emprend/i.test(a.n)) || ((b.f === 'Diplomados') - (a.f === 'Diplomados')); }).slice(0, 9);
-    var ruta = null; /* rutas retiradas */
-    var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
-    var html = ruta ? '<div class="emprende-card" style="border-color:#14B8A6"><div class="emp-meta">Ruta completa · ' + ruta.horas + ' h · $' + Number(ruta.precio).toLocaleString('es-MX') + '</div><h3>' + esc(ruta.nombre) + '</h3><p>' + esc(ruta.para) + '</p><a href="../plataforma/index.html?curso=r-emprende">Ver la ruta →</a></div>' : '';
-    html += lista.map(function(c){ return '<div class="emprende-card"><div class="emp-meta">' + (c.f === 'Diplomados' ? 'Diplomado' : 'Curso') + ' · ' + c.h + ' h · $' + Number(c.p).toLocaleString('es-MX') + '</div><h3>' + esc(c.n) + '</h3><p>' + esc(c.d) + '</p><a href="#programa-' + encodeURIComponent(c.id) + '">Ver temario →</a></div>'; }).join('');
-    caja.innerHTML = html;
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintar); else pintar();
-})();
-</script>
-
-<!-- ============ EMPRESAS ============ -->
-<section id="empresas" class="emp-sec">
-  <div class="wrap emp-caja">
-    <div class="eyebrow">Para empresas</div>
-    <h2>Somos el área de capacitación de tu empresa</h2>
-    <p>Si no tienes quién arme el plan ni le dé seguimiento, lo hacemos nosotros. Te proponemos qué toma cada grupo de tu personal, tu gente estudia desde el celular y tú ves en tu panel quién empezó, cuánto lleva y quién terminó. Un solo plan mensual para todo el equipo, con todo el catálogo.</p>
-    <div class="emp-plan">
-      <table class="emp-tabla" aria-label="Precios del plan para empresas">
-        <thead><tr><th>Personas</th><th>Al mes, IVA incluido</th></tr></thead>
-        <tbody id="emp-precios">
-          <tr><td>Hasta 5</td><td>$1,490</td></tr><tr><td>6 a 10</td><td>$2,490</td></tr><tr><td>11 a 25</td><td>$4,990</td></tr>
-          <tr><td>26 a 50</td><td>$8,490</td></tr><tr><td>51 a 100</td><td>$13,990</td></tr><tr><td>Más de 100</td><td>Pide tu cotización</td></tr>
-        </tbody>
-      </table>
-      <div>
-        <p class="emp-anual" id="emp-anual">Paga el año y llévate 2 meses gratis.</p>
-        <ul class="emp-lista">
-          <li>Más de 100 cursos y diplomados: NOM-035, liderazgo, Excel, servicio, idiomas, IA y más</li>
-          <li>Panel con el avance de cada persona y reporte en Excel o PDF</li>
-          <li>Plan de capacitación sin costo, armado para tu giro</li>
-          <li>Constancia con folio y QR verificable para cada quien, con el logo de tu empresa</li>
-          <li>Pago con tarjeta y cobro automático, o anual con tarjeta, OXXO o transferencia</li>
-          <li>Factura disponible</li>
-        </ul>
-      </div>
-    </div>
-    <div class="emp-botones">
-      <a class="btn btn-mor btn-grande" href="../plataforma/index.html?ir=empresas">Contratar el plan →</a>
-      <button type="button" class="btn btn-linea btn-grande" onclick="abrirPruebaEmp()">Quiero mi prueba sin costo</button>
-    </div>
-    <p class="emp-nota">Prueba: 5 personas, 15 días, todo el catálogo.</p>
-  </div>
-</section>
-
-<div id="emp-modal" class="emp-modal" hidden>
-  <div class="emp-modal-caja" role="dialog" aria-modal="true" aria-labelledby="emp-m-t">
-    <button type="button" class="emp-cerrar" onclick="cerrarPruebaEmp()" aria-label="Cerrar">&times;</button>
-    <h3 id="emp-m-t">Prueba sin costo para tu equipo</h3>
-    <p>5 personas, 15 días, con todo el catálogo. Déjanos tus datos y te llamamos hoy para activarla.</p>
-    <form id="emp-form" onsubmit="enviarPruebaEmp(event)">
-      <label>Empresa<input name="empresa" required maxlength="160"></label>
-      <label>¿Cuántas personas son?<input name="personas" type="number" min="1"></label>
-      <label>Tu nombre<input name="nombre" required maxlength="120"></label>
-      <label>Puesto<input name="puesto" maxlength="80" placeholder="Ej. Recursos Humanos"></label>
-      <label>Correo<input name="correo" type="email" required maxlength="160"></label>
-      <label>Teléfono<input name="telefono" type="tel" required placeholder="10 dígitos" maxlength="20"></label>
-      <label class="emp-ancho">¿Qué les interesa? (opcional)<input name="mensaje" maxlength="300" placeholder="Ej. NOM-035 y Excel para 12 personas"></label>
-      <input name="web" tabindex="-1" autocomplete="off" class="emp-trampa" aria-hidden="true">
-      <div id="emp-m-av" class="emp-ancho"></div>
-      <button type="submit" class="btn btn-mor emp-ancho" id="emp-m-btn">Quiero mi prueba sin costo</button>
-      <p class="emp-ancho emp-priv">Usaremos tus datos solo para contactarte por teléfono, correo o WhatsApp sobre tu prueba y el plan para tu empresa. Consulta nuestro <a href="legal/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
-    </form>
-  </div>
-</div>
-
-<!-- ============ GANA DINERO: embajador (personas) y asesor comercial (empresas) ============ -->
-<section id="embajadores" class="emb-sec">
-  <div class="wrap">
-    <div class="sec-head centro" style="margin-bottom:22px">
-      <div class="eyebrow">Gana dinero con nosotros</div>
-      <h2>Dos formas de ganar, elige la tuya</h2>
-    </div>
-    <div class="emb-dos">
-      <a class="emb-c" href="embajadores.html#personas">
-        <span class="emb-tag">Para personas</span>
-        <h3>Embajador</h3>
-        <p>Recomienda cursos con tu código: tus contactos tienen 10 % de descuento y tú ganas <b>20 % de cada venta</b>.</p>
-        <span class="emb-ir">Registrarme gratis →</span>
-      </a>
-      <a class="emb-c emb-oscuro" href="embajadores.html#asesor">
-        <span class="emb-tag">Para empresas</span>
-        <h3>Asesor comercial</h3>
-        <p>Vende nuestro plan de capacitación a empresas y gana <b>35 % del primer pago y 25 % cada mes</b> mientras sigan activas.</p>
-        <span class="emb-ir">Quiero vender a empresas →</span>
-      </a>
-    </div>
-  </div>
-</section>
-<style>
-.emb-sec{padding-top:0}
-.emb-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.emb-c{display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--lila);border-radius:24px;padding:28px;background:linear-gradient(120deg,#fff 0%,#F5F3FF 100%);color:var(--texto);transition:transform .15s,box-shadow .15s}
-.emb-c:hover{transform:translateY(-2px);box-shadow:var(--sombra-alta)}
-.emb-c h3{font-size:24px;margin:2px 0}
-.emb-c p{color:var(--gris)}
-.emb-c b{color:var(--tinta)}
-.emb-tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--lavanda);color:var(--morado)}
-.emb-ir{margin-top:auto;font-weight:700;color:var(--morado)}
-.emb-oscuro{background:linear-gradient(140deg,#2E1065,#5B21B6);border-color:transparent}
-.emb-oscuro h3{color:#fff}.emb-oscuro p{color:#DDD6FE}.emb-oscuro b{color:#fff}.emb-oscuro .emb-ir{color:#fff}
-.emb-oscuro .emb-tag{background:rgba(255,255,255,.14);color:#DDD6FE}
-@media(max-width:760px){.emb-dos{grid-template-columns:1fr}.emb-c{padding:22px}}
-</style>
-
 
 <!-- ============ POR QUÉ ============ -->
 <section class="oscuro">
@@ -1472,6 +1347,170 @@ html,body{overflow-x:hidden}
 .ins-cta .nota-form{margin-top:16px}
 </style>
 
+<!-- ============ MEMBRESÍA ============ -->
+<section id="membresia" class="mem-sec">
+  <div class="wrap">
+    <div class="sec-head centro">
+      <div class="eyebrow">Membresía</div>
+      <h2>Estudia todo lo que quieras por un pago mensual</h2>
+      <p>Acceso a todo el catálogo incluido en tu plan, constancia en cada programa que termines y cancelas cuando quieras.</p>
+    </div>
+    <div class="planes" id="planes"></div>
+    <p class="mem-nota">El cobro mensual es automático con Mercado Pago y se cancela desde tu cuenta. La constancia de un diplomado tomado con membresía se libera a los <span id="mem-dias">60</span> días de membresía.</p>
+  </div>
+</section>
+
+<!-- ============ EMPRESAS ============ -->
+<section id="empresas" class="emp-sec">
+  <div class="wrap emp-caja">
+    <div class="eyebrow">Para empresas</div>
+    <h2>Somos el área de capacitación de tu empresa</h2>
+    <p>Si no tienes quién arme el plan ni le dé seguimiento, lo hacemos nosotros. Te proponemos qué toma cada grupo de tu personal, tu gente estudia desde el celular y tú ves en tu panel quién empezó, cuánto lleva y quién terminó. Un solo plan mensual para todo el equipo, con todo el catálogo.</p>
+    <div class="emp-plan">
+      <table class="emp-tabla" aria-label="Precios del plan para empresas">
+        <thead><tr><th>Personas</th><th>Al mes, IVA incluido</th></tr></thead>
+        <tbody id="emp-precios">
+          <tr><td>Hasta 3</td><td>$890</td></tr><tr><td>4 a 5</td><td>$1,490</td></tr><tr><td>6 a 10</td><td>$2,490</td></tr><tr><td>11 a 15</td><td>$3,290</td></tr><tr><td>16 a 25</td><td>$4,990</td></tr><tr><td>26 a 35</td><td>$6,490</td></tr><tr><td>36 a 50</td><td>$8,490</td></tr><tr><td>51 a 75</td><td>$11,490</td></tr><tr><td>76 a 100</td><td>$13,990</td></tr><tr><td>Más de 100</td><td>Pide tu cotización</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <p class="emp-anual" id="emp-anual">Paga el año y llévate 2 meses gratis.</p>
+        <ul class="emp-lista">
+          <li>Más de 100 cursos y diplomados: NOM-035, liderazgo, Excel, servicio, idiomas, IA y más</li>
+          <li>Panel con el avance de cada persona y reporte en Excel o PDF</li>
+          <li>Plan de capacitación sin costo, armado para tu giro</li>
+          <li>Constancia con folio y QR verificable para cada quien, con el logo de tu empresa</li>
+          <li>Pago con tarjeta y cobro automático, o anual con tarjeta, OXXO o transferencia</li>
+          <li>Factura disponible</li>
+        </ul>
+      </div>
+    </div>
+    <div class="emp-botones">
+      <a class="btn btn-mor btn-grande" href="../plataforma/index.html?ir=empresas">Contratar el plan →</a>
+      <button type="button" class="btn btn-linea btn-grande" onclick="abrirPruebaEmp()">Quiero mi prueba sin costo</button>
+    </div>
+    <p class="emp-nota">Prueba opcional: 5 personas, 15 días, todo el catálogo. <a href="empresas.html">Conoce todo el plan para empresas →</a></p>
+  </div>
+</section>
+
+<div id="emp-modal" class="emp-modal" hidden>
+  <div class="emp-modal-caja" role="dialog" aria-modal="true" aria-labelledby="emp-m-t">
+    <button type="button" class="emp-cerrar" onclick="cerrarPruebaEmp()" aria-label="Cerrar">&times;</button>
+    <h3 id="emp-m-t">Prueba sin costo para tu equipo</h3>
+    <p>5 personas, 15 días, con todo el catálogo. Déjanos tus datos y te llamamos hoy para activarla.</p>
+    <form id="emp-form" onsubmit="enviarPruebaEmp(event)">
+      <label>Empresa<input name="empresa" required maxlength="160"></label>
+      <label>¿Cuántas personas son?<input name="personas" type="number" min="1"></label>
+      <label>Tu nombre<input name="nombre" required maxlength="120"></label>
+      <label>Puesto<input name="puesto" maxlength="80" placeholder="Ej. Recursos Humanos"></label>
+      <label>Correo<input name="correo" type="email" required maxlength="160"></label>
+      <label>Teléfono<input name="telefono" type="tel" required placeholder="10 dígitos" maxlength="20"></label>
+      <label class="emp-ancho">¿Qué les interesa? (opcional)<input name="mensaje" maxlength="300" placeholder="Ej. NOM-035 y Excel para 12 personas"></label>
+      <input name="web" tabindex="-1" autocomplete="off" class="emp-trampa" aria-hidden="true">
+      <div id="emp-m-av" class="emp-ancho"></div>
+      <button type="submit" class="btn btn-mor emp-ancho" id="emp-m-btn">Quiero mi prueba sin costo</button>
+      <p class="emp-ancho emp-priv">Usaremos tus datos solo para contactarte por teléfono, correo o WhatsApp sobre tu prueba y el plan para tu empresa. Consulta nuestro <a href="legal/privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CAMPAÑA EMPRENDE (2 nov 2026) ============ -->
+<section id="emprende" class="emprende-sec">
+  <div class="wrap emprende-caja">
+    <div class="emprende-txt">
+      <div class="eyebrow">Emprende con método</div>
+      <h2>Arranca tu negocio y llévate tu diploma</h2>
+      <p>Aprende haciendo: validas tu idea, calculas tus precios, ordenas tus números y empiezas a vender. Al terminar recibes tu diploma con folio y QR verificable, que respalda lo que aprendiste ante clientes, socios o quien te financie.</p>
+      <ol class="emprende-pasos"><li><b>Elige tu programa</b> de emprendimiento.</li><li><b>Haz cada ejercicio</b> sobre tu propio negocio, desde el celular.</li><li><b>Recibe tu diploma</b> y sal a vender con un plan.</li></ol>
+      <div class="emprende-cta"><a class="btn btn-mor btn-grande" href="#emprende-programas">Ver programas para emprender →</a><button type="button" class="btn btn-linea" onclick="abrirRegalo()">Regalárselo a alguien</button></div>
+    </div>
+    <div class="emprende-ico" aria-hidden="true">🚀</div>
+  </div>
+  <div class="wrap"><div class="emprende-grid" id="emprende-programas"></div></div>
+</section>
+<style>
+.emprende-sec{padding-top:10px}
+.emprende-caja{display:flex;align-items:center;gap:30px;background:linear-gradient(135deg,#0F766E,#14B8A6);color:#fff;border-radius:28px;padding:40px}
+.emprende-caja h2{color:#fff;font-size:2rem;letter-spacing:-.02em;margin:6px 0 10px}.emprende-caja p{color:#E6FFFA;max-width:640px;line-height:1.6}
+.emprende-caja .eyebrow{color:#CCFBF1}.emprende-ico{font-size:110px;flex:none;margin-left:auto}
+.emprende-pasos{margin:14px 0 18px 20px;line-height:1.8;color:#F0FDFA}.emprende-cta{display:flex;gap:10px;flex-wrap:wrap}
+.emprende-caja .btn-mor{background:#fff;color:#0F766E}.emprende-caja .btn-linea{background:transparent;color:#fff;border-color:#fff}
+.emprende-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.emprende-card{border:1px solid var(--lila,#E9E6F7);border-radius:18px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.emprende-card h3{font-size:1.05rem;margin:0}.emprende-card p{font-size:.92rem;color:var(--gris,#6B7280);margin:0;line-height:1.5}
+.emprende-card .emp-meta{font-size:.85rem;font-weight:700;color:#0F766E}.emprende-card a{margin-top:auto;font-weight:700;color:#0F766E;text-decoration:none}
+@media(max-width:700px){.emprende-caja{flex-direction:column;align-items:flex-start;padding:28px}.emprende-ico{display:none}.emprende-caja h2{font-size:1.6rem}}
+</style>
+<script>
+/* Programas para emprender: se arman solos con el catálogo (los diplomados nuevos de emprendimiento aparecen aquí). */
+(function(){
+  function pintar(){
+    var caja = document.getElementById('emprende-programas');
+    var OFERTA = window.OFERTA_PUBLICA, RUTAS = window.RUTAS_PUBLICAS; if(!caja || !OFERTA) return;
+    var re = /emprend|negocio|vende en l[ií]nea|resico|freelance|fotograf[ií]a de producto/i;
+    var lista = OFERTA.filter(function(c){ return re.test(c.n); })
+      .sort(function(a, b){ return (/emprend/i.test(b.n) - /emprend/i.test(a.n)) || ((b.f === 'Diplomados') - (a.f === 'Diplomados')); }).slice(0, 9);
+    var ruta = null; /* rutas retiradas */
+    var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); };
+    var html = ruta ? '<div class="emprende-card" style="border-color:#14B8A6"><div class="emp-meta">Ruta completa · ' + ruta.horas + ' h · $' + Number(ruta.precio).toLocaleString('es-MX') + '</div><h3>' + esc(ruta.nombre) + '</h3><p>' + esc(ruta.para) + '</p><a href="../plataforma/index.html?curso=r-emprende">Ver la ruta →</a></div>' : '';
+    html += lista.map(function(c){ return '<div class="emprende-card"><div class="emp-meta">' + (c.f === 'Diplomados' ? 'Diplomado' : 'Curso') + ' · ' + c.h + ' h · $' + Number(c.p).toLocaleString('es-MX') + '</div><h3>' + esc(c.n) + '</h3><p>' + esc(c.d) + '</p><a href="#programa-' + encodeURIComponent(c.id) + '">Ver temario →</a></div>'; }).join('');
+    caja.innerHTML = html;
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pintar); else pintar();
+})();
+</script>
+
+<!-- ============ REGALAR ============ -->
+<section id="regalar" class="regalo-sec">
+  <div class="wrap regalo-caja">
+    <div>
+      <div class="eyebrow">Regala aprendizaje</div>
+      <h2>Regala un curso o diplomado</h2>
+      <p>Sin crear cuenta: eliges el programa, escribes para quién es y su correo o su WhatsApp, y pagas. Eliges una de 18 tarjetas de regalo (cumpleaños, Navidad, graduación y más) para descargarla o mandarla directo por WhatsApp. Si te equivocas en algo, lo cambias desde el correo que te mandamos.</p>
+      <button type="button" class="btn btn-mor btn-grande" onclick="abrirRegalo()">Regalar ahora →</button>
+    </div>
+    <div class="regalo-ico" aria-hidden="true">🎁</div>
+  </div>
+</section>
+
+
+<!-- ============ RESEÑAS (aparece sola con 3 o más reseñas aprobadas) ============ -->
+<section id="resenas" class="res-sec" hidden>
+  <div class="wrap">
+    <div class="sec-head centro" style="margin-bottom:22px">
+      <div class="eyebrow">Opiniones de alumnos</div>
+      <h2>Lo que dicen quienes ya estudian con nosotros</h2>
+    </div>
+    <div class="res-grid" id="res-grid"></div>
+  </div>
+</section>
+<style>
+.res-sec[hidden]{display:none}
+.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.res-c{background:#fff;border:1.5px solid var(--linea);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra)}
+.res-c .res-e{color:#F59E0B;letter-spacing:2px}
+.res-c p{color:var(--texto);font-size:15.5px;line-height:1.55}
+.res-c small{color:var(--gris);margin-top:auto}
+@media(max-width:860px){.res-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+  var SUPA = 'https://xvihjhfvwjgpesxpdtnl.supabase.co', ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2aWhqaGZ2d2pncGVzeHBkdG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2OTgyMTYsImV4cCI6MjEwNTI3NDIxNn0.NfEKKq0lStlH43B0AqdFc3CDsHOuCWWlORoqNevRMG0';
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  fetch(SUPA + '/rest/v1/resenas?estado=eq.aprobada&estrellas=gte.4&comentario=not.is.null&select=curso_id,estrellas,comentario,nombre_publico&order=creado_en.desc&limit=12', { headers:{ apikey:ANON, Authorization:'Bearer '+ANON } })
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(l){
+      l = (l || []).filter(function(x){ return String(x.comentario || '').trim().length >= 40; }).slice(0, 6);
+      if(l.length < 3) return;
+      var nom = {}; (window.OFERTA_PUBLICA || []).forEach(function(c){ nom[c.id] = c.n; });
+      document.getElementById('res-grid').innerHTML = l.map(function(x){
+        return '<div class="res-c"><span class="res-e">' + '★★★★★'.slice(0, Math.round(x.estrellas)) + '</span><p>«' + esc(x.comentario) + '»</p><small>' + esc(x.nombre_publico || 'Alumno') + (nom[x.curso_id] ? ' · ' + esc(nom[x.curso_id]) : '') + '</small></div>';
+      }).join('');
+      document.getElementById('resenas').hidden = false;
+    }).catch(function(){});
+})();
+</script>
+
 <!-- ============ FAQ ============ -->
 <section id="preguntas">
   <div class="wrap faq">
@@ -1524,8 +1563,53 @@ html,body{overflow-x:hidden}
       <summary>¿Dan factura?</summary>
       <div class="r">Sí. Solicítala al momento de tu inscripción con tu constancia de situación fiscal y te la emitimos junto con tu comprobante de pago.</div>
     </details>
+
+    <details>
+      <summary>¿Capacitan al personal de empresas?</summary>
+      <div class="r">Sí. Tenemos un plan mensual para todo tu equipo, con todo el catálogo, panel de avance y constancia con el logo de tu empresa. Te armamos el plan de capacitación sin costo. <a href="empresas.html">Conoce el plan para empresas</a>.</div>
+    </details>
   </div>
 </section>
+
+<!-- ============ GANA DINERO: embajador (personas) y asesor comercial (empresas) ============ -->
+<section id="embajadores" class="emb-sec">
+  <div class="wrap">
+    <div class="sec-head centro" style="margin-bottom:22px">
+      <div class="eyebrow">Gana dinero con nosotros</div>
+      <h2>Dos formas de ganar, elige la tuya</h2>
+    </div>
+    <div class="emb-dos">
+      <a class="emb-c" href="embajadores.html#personas">
+        <span class="emb-tag">Para personas</span>
+        <h3>Embajador</h3>
+        <p>Recomienda cursos con tu código: tus contactos tienen 10 % de descuento y tú ganas <b>20 % de cada venta</b>.</p>
+        <span class="emb-ir">Registrarme gratis →</span>
+      </a>
+      <a class="emb-c emb-oscuro" href="embajadores.html#asesor">
+        <span class="emb-tag">Para empresas</span>
+        <h3>Asesor comercial</h3>
+        <p>Vende nuestro plan de capacitación a empresas y gana <b>35 % de cada pago, mes con mes</b>, mientras sigan pagando.</p>
+        <span class="emb-ir">Quiero vender a empresas →</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+.emb-sec{padding-top:0}
+.emb-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.emb-c{display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--lila);border-radius:24px;padding:28px;background:linear-gradient(120deg,#fff 0%,#F5F3FF 100%);color:var(--texto);transition:transform .15s,box-shadow .15s}
+.emb-c:hover{transform:translateY(-2px);box-shadow:var(--sombra-alta)}
+.emb-c h3{font-size:24px;margin:2px 0}
+.emb-c p{color:var(--gris)}
+.emb-c b{color:var(--tinta)}
+.emb-tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--lavanda);color:var(--morado)}
+.emb-ir{margin-top:auto;font-weight:700;color:var(--morado)}
+.emb-oscuro{background:linear-gradient(140deg,#2E1065,#5B21B6);border-color:transparent}
+.emb-oscuro h3{color:#fff}.emb-oscuro p{color:#DDD6FE}.emb-oscuro b{color:#fff}.emb-oscuro .emb-ir{color:#fff}
+.emb-oscuro .emb-tag{background:rgba(255,255,255,.14);color:#DDD6FE}
+@media(max-width:760px){.emb-dos{grid-template-columns:1fr}.emb-c{padding:22px}}
+</style>
+
 
 <!-- ============ LEGAL ============ -->
 <div class="legal">
@@ -1552,7 +1636,7 @@ html,body{overflow-x:hidden}
         <ul>
           <li><a href="#explorar">Programas</a></li>
           <li><a href="#membresia">Membresía</a></li>
-          <li><a href="#empresas">Para empresas</a></li>
+          <li><a href="empresas.html">Para empresas</a></li>
           <li><a href="#regalar" onclick="abrirRegalo();return false">Regalar un curso</a></li>
           <li><a href="embajadores.html">Gana dinero: embajador o asesor</a></li>
           <li><a href="#preguntas">Preguntas frecuentes</a></li>
@@ -1811,7 +1895,7 @@ menu.querySelectorAll('a').forEach(function(a){
     }catch(x){}
   })();
   /* Precio del plan para empresas en la puerta de la portada, igual al de la tabla */
-  function precioEmp(){ var td = document.querySelector('#emp-precios tr td:nth-child(2)'), el = document.getElementById('hero-emp-precio'); if(td && el && /\$/.test(td.textContent)) el.textContent = td.textContent.trim() + ' al mes'; }
+  function precioEmp(){ var td = document.querySelector('#emp-precios tr td:nth-child(2)'), el = document.getElementById('hero-emp-precio'); if(td && el && /\$/.test(td.textContent)) el.textContent = td.textContent.trim() + ' al mes'; var h = document.querySelector('#emp-precios tr td'), hh = document.getElementById('hero-emp-hasta'), m = h && /(\d+)/.exec(h.textContent); if(hh && m && /^Hasta/.test(h.textContent)) hh.textContent = m[1]; }
   precioEmp(); setTimeout(precioEmp, 2500);
 })();
 </script>
