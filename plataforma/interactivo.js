@@ -18,6 +18,7 @@
      pasos       lista de pasos con casillas que se van palomeando
      reflexion   pregunta abierta; la respuesta se guarda para el alumno
      clave       resumen de «lo que te llevas» al final de la lección
+     sql         consultas SQL reales sobre una base de práctica (SQLite en el navegador)
    ========================================================================= */
 (function(){
 var MI = window.MI = {};
@@ -139,8 +140,8 @@ function animo(n){ return ANIMO_OK[n % ANIMO_OK.length]; }
    PINTAR — se llama desde pintarBloque() para los tipos nuevos
    ================================================================= */
 MI.tipos = ['escuchar','practica','completar','relacionar','ordenar','tarjetas','pronunciar',
-            'tabla','comparar','plantilla','pasos','reflexion','clave','excel'];
-MI.esInteractivo = function(t){ return ['practica','completar','relacionar','ordenar','tarjetas','pronunciar','excel'].indexOf(t) >= 0; };
+            'tabla','comparar','plantilla','pasos','reflexion','clave','excel','sql'];
+MI.esInteractivo = function(t){ return ['practica','completar','relacionar','ordenar','tarjetas','pronunciar','excel','sql'].indexOf(t) >= 0; };
 
 MI.pintar = function(b, pos){
   var f = P[b.tipo]; if(!f) return '';
@@ -790,6 +791,191 @@ MI.xlVer = function(id, idx){
   $i('mi-'+id+'-fb').innerHTML = bien('La fórmula es <code>'+e(reto.formula)+'</code>. Presiona <b>Revisar</b> para aplicarla y fíjate en cómo está escrita.');
 };
 
+/* ---- sql (consultas reales sobre una base de práctica, con SQLite en el navegador) ----
+   { tipo:'sql', rotulo, base:'recursos/<id>/<base>.sql', inicial:'SELECT …',
+     retos:[{ texto, solucion, pista, explica, orden:true|false, verificar:'SELECT …', requiere:'JOIN' }] }
+   · «Ejecutar» corre la consulta en una copia de la base que conserva los cambios del alumno
+     («Reiniciar datos» la deja como al principio).
+   · «Revisar» corre la consulta del alumno y la «solucion» cada una en una base nueva y compara
+     los resultados (mismas columnas y filas; el orden cuenta solo si «orden»). Si el reto modifica
+     datos, «verificar» es la consulta que se corre después para comparar cómo quedó la base.
+   · El motor (sql.js, licencia MIT) se baja solo la primera vez que aparece un bloque de este tipo. */
+var SQLM = { motor:null, bases:{} };
+function sqlCargarScript(src){
+  return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function(){ no(new Error('No se pudo cargar '+src)); }; document.head.appendChild(s); });
+}
+MI.sqlMotor = function(){
+  if(!SQLM.motor){
+    SQLM.motor = (window.initSqlJs ? Promise.resolve() : sqlCargarScript('vendor/sqljs/sql-wasm.js?v=1.17.0'))
+      .then(function(){ return window.initSqlJs({ locateFile:function(f){ return 'vendor/sqljs/'+f; } }); })
+      .catch(function(err){ SQLM.motor = null; throw err; });
+  }
+  return SQLM.motor;
+};
+function sqlBase(url){
+  if(!SQLM.bases[url]) SQLM.bases[url] = fetch(url).then(function(r){ if(!r.ok) throw new Error('base '+r.status); return r.text(); })
+    .catch(function(err){ delete SQLM.bases[url]; throw err; });
+  return SQLM.bases[url];
+}
+function sqlNueva(b){
+  return Promise.all([MI.sqlMotor(), sqlBase(b.base)]).then(function(r){ var db = new r[0].Database(); db.exec(r[1]); return db; });
+}
+/* Errores de SQLite explicados en español para alguien que empieza. */
+MI.sqlError = function(msg){
+  var m;
+  if((m = /no such table: ?([\w.]+)/i.exec(msg))) return 'No existe una tabla llamada <b>'+e(m[1])+'</b>. Revisa cómo se escribe en «Ver tablas» (sin acentos ni espacios).';
+  if((m = /no such column: ?([\w.]+)/i.exec(msg))) return 'No existe la columna <b>'+e(m[1])+'</b>. Revisa el nombre en «Ver tablas». Si querías escribir un texto, ponlo entre comillas simples: <code>\''+e(m[1])+'\'</code>.';
+  if((m = /ambiguous column name: ?([\w.]+)/i.exec(msg))) return 'La columna <b>'+e(m[1])+'</b> existe en dos tablas de tu consulta. Di de cuál la quieres: <code>tabla.'+e(m[1].split('.').pop())+'</code>.';
+  if((m = /near "([^"]*)": syntax error/i.exec(msg))) return 'Hay un error de escritura cerca de <b>'+e(m[1])+'</b>. Revisa comas, comillas y paréntesis, y el orden de las partes: SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT.';
+  if(/incomplete input/i.test(msg)) return 'La instrucción quedó incompleta: revisa que cierres comillas y paréntesis y que no falte nada después de la última palabra.';
+  if(/misuse of aggregate/i.test(msg)) return 'Usaste una función de resumen (COUNT, SUM, AVG…) en un lugar donde no se puede. Las condiciones sobre totales van en <b>HAVING</b>, no en WHERE.';
+  if(/UNIQUE constraint failed/i.test(msg)) return 'Ese valor ya existe y la columna no permite repetidos (por ejemplo, el <b>id</b>). Usa otro valor.';
+  if(/NOT NULL constraint failed: ?([\w.]+)/i.test(msg)) return 'La columna <b>'+e(/NOT NULL constraint failed: ?([\w.]+)/i.exec(msg)[1])+'</b> es obligatoria: no puede quedar vacía.';
+  if(/FOREIGN KEY constraint failed/i.test(msg)) return 'El valor no existe en la tabla relacionada (llave foránea).';
+  if(/no tables specified/i.test(msg)) return 'Falta decir de qué tabla leer: agrega <b>FROM</b> y el nombre de la tabla.';
+  if(/has no column named ([\w]+)/i.test(msg)) return 'La tabla no tiene una columna llamada <b>'+e(/has no column named ([\w]+)/i.exec(msg)[1])+'</b>.';
+  if(/values for (\d+) columns/i.test(msg) || /columns but \d+ values/i.test(msg)) return 'El número de columnas y de valores no coincide: cuenta cuántos pusiste en cada paréntesis.';
+  return 'La base de datos respondió con un error: <code>'+e(msg)+'</code>.';
+};
+function sqlTablaHtml(r, max){
+  if(!r) return '<div class="mi-sql-msg">La instrucción se ejecutó y no devuelve filas.</div>';
+  max = max || 60;
+  var h = '<div class="mi-sql-scroll"><table class="mi-sql-t"><thead><tr>';
+  for(var c=0;c<r.columns.length;c++) h += '<th>'+e(r.columns[c])+'</th>';
+  h += '</tr></thead><tbody>';
+  for(var f=0; f<Math.min(r.values.length, max); f++){
+    h += '<tr>';
+    for(var k=0;k<r.values[f].length;k++){ var v = r.values[f][k];
+      h += v === null ? '<td class="nulo">NULL</td>' : '<td'+(typeof v === 'number' ? ' class="num"' : '')+'>'+(typeof v === 'number' ? e(Math.round(v*100)/100) : e(v))+'</td>'; }
+    h += '</tr>';
+  }
+  h += '</tbody></table></div><div class="mi-sql-msg">'+r.values.length+(r.values.length === 1 ? ' fila' : ' filas')+(r.values.length > max ? ' (se muestran las primeras '+max+')' : '')+'</div>';
+  return h;
+}
+/* Ejecuta varias instrucciones y devuelve el resultado de la última que traiga filas. */
+function sqlCorrer(db, txt){
+  var res = db.exec(txt), ult = null;
+  for(var i=0;i<res.length;i++) ult = res[i];
+  return { r:ult, cambios:db.getRowsModified() };
+}
+function sqlNorm(v){ if(v === null || v === undefined) return '∅'; if(typeof v === 'number') return String(Math.round(v*100)/100); return String(v).trim(); }
+function sqlFirma(r, orden){
+  if(!r) return { cols:0, filas:[] };
+  var filas = r.values.map(function(f){ return f.map(sqlNorm).join('\u0001'); });
+  if(!orden) filas.sort();
+  return { cols:r.columns.length, filas:filas };
+}
+P.sql = function(b, id){
+  var retos = b.retos || [];
+  MI.estado[id] = { ok:{}, n:retos.length, sel:retos.length ? 0 : null, fallos:{}, db:null };
+  var h = '<div class="bloque mi mi-sql" id="mi-'+id+'">'+cab(b, retos.length ? 'Practica con SQL real' : 'Explora la base de datos', '⌗')+
+    '<div class="mi-ins" style="margin:-4px 0 12px">Escribe tu consulta y toca <b>Ejecutar</b> para ver qué devuelve. Cuando creas que responde al reto, toca <b>Revisar</b>. Es una base de práctica: no puedes descomponer nada.</div>'+
+    '<details class="mi-sql-tablas" ontoggle="if(this.open)MI.sqlTablas('+id+')"><summary>Ver tablas y columnas</summary><div id="mi-'+id+'-esq">Cargando…</div></details>';
+  if(retos.length){
+    h += '<div class="mi-xl-retos mi-sql-retos">';
+    for(var i=0;i<retos.length;i++)
+      h += '<div class="mi-xl-reto'+(i===0?' activo':'')+'" id="mi-'+id+'-r'+i+'" onclick="MI.sqlSel('+id+','+i+')"><span class="mi-n">'+(i+1)+'</span><span>'+retos[i].texto+'</span></div>';
+    h += '</div>';
+  }
+  h += '<textarea class="mi-sql-ed" id="mi-'+id+'-ed" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" '+
+    'placeholder="SELECT … FROM …;" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key===\'Enter\'){MI.sqlEjecutar('+id+')}">'+e(b.inicial||'')+'</textarea>'+
+    '<div class="mi-sql-acc"><button type="button" class="mi-rev mi-sql-run" onclick="MI.sqlEjecutar('+id+')">▶ Ejecutar</button>'+
+    (retos.length ? '<button type="button" class="mi-rev" onclick="MI.sqlRevisar('+id+')">Revisar</button>' : '')+
+    '<button type="button" class="mi-ver" onclick="MI.sqlReiniciar('+id+')">Reiniciar datos</button></div>'+
+    '<div id="mi-'+id+'-fb"></div><div id="mi-'+id+'-res" class="mi-sql-res"></div>'+
+    '<div class="mi-marcador" id="mi-'+id+'-tot"></div></div>';
+  return h;
+};
+function sqlDb(id){
+  var st = MI.estado[id];
+  if(st.db) return Promise.resolve(st.db);
+  return sqlNueva(MI.reg[id]).then(function(db){ st.db = db; return db; });
+}
+function sqlFalla(id, err){
+  var fb = $i('mi-'+id+'-fb'); if(fb) fb.innerHTML = mal('No se pudo abrir la base de práctica. Revisa tu conexión a internet y vuelve a intentarlo. ('+e(err && err.message || err)+')');
+}
+MI.sqlTablas = function(id){
+  var caja = $i('mi-'+id+'-esq'); if(!caja || caja.getAttribute('data-ok')) return;
+  sqlNueva(MI.reg[id]).then(function(db){
+    var t = db.exec("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY rowid");
+    var h = '';
+    ((t[0] && t[0].values) || []).forEach(function(f){
+      var cols = db.exec('PRAGMA table_info('+f[0]+')')[0].values.map(function(c){ return '<span'+(c[5] ? ' class="pk" title="llave primaria"' : '')+'>'+e(c[1])+'</span>'; });
+      var n = db.exec('SELECT COUNT(*) FROM '+f[0])[0].values[0][0];
+      h += '<div class="mi-sql-tabla"><b>'+e(f[0])+'</b> <small>('+n+' filas)</small><div>'+cols.join(' ')+'</div></div>';
+    });
+    db.close(); caja.innerHTML = h + '<div class="mi-sql-msg">La columna subrayada es la llave primaria (identifica cada fila).</div>'; caja.setAttribute('data-ok','1');
+  }).catch(function(err){ caja.innerHTML = 'No se pudo cargar: '+e(err.message); });
+};
+MI.sqlSel = function(id, i){
+  var st = MI.estado[id], b = MI.reg[id]; st.sel = i;
+  for(var k=0;k<b.retos.length;k++){ var el = $i('mi-'+id+'-r'+k); if(el) el.classList.toggle('activo', k === i); }
+  $i('mi-'+id+'-fb').innerHTML = ''; $i('mi-'+id+'-ed').focus();
+};
+MI.sqlEjecutar = function(id){
+  var txt = $i('mi-'+id+'-ed').value.trim(), fb = $i('mi-'+id+'-fb'), res = $i('mi-'+id+'-res');
+  if(!txt){ fb.innerHTML = mal('Escribe una consulta, por ejemplo <code>SELECT * FROM productos;</code>'); return; }
+  fb.innerHTML = '<div class="mi-sql-msg">Ejecutando…</div>';
+  sqlDb(id).then(function(db){
+    try{
+      var x = sqlCorrer(db, txt);
+      fb.innerHTML = x.r ? '' : '<div class="mi-sql-msg">Listo. Filas afectadas: <b>'+x.cambios+'</b>. Consulta la tabla con un SELECT para ver cómo quedó.</div>';
+      res.innerHTML = x.r ? sqlTablaHtml(x.r) : '';
+    }catch(err){ fb.innerHTML = mal(MI.sqlError(err.message)); res.innerHTML = ''; }
+  }).catch(function(err){ sqlFalla(id, err); });
+};
+MI.sqlReiniciar = function(id){
+  var st = MI.estado[id]; if(st.db){ try{ st.db.close(); }catch(err){} st.db = null; }
+  $i('mi-'+id+'-res').innerHTML = ''; $i('mi-'+id+'-fb').innerHTML = '<div class="mi-sql-msg">La base volvió a su estado original.</div>';
+};
+/* Compara la consulta del alumno con la solución, cada una en una base nueva. */
+MI.sqlComparar = function(b, reto, txt){
+  return Promise.all([sqlNueva(b), sqlNueva(b)]).then(function(dbs){
+    var esp, mio, err = null;
+    var x = sqlCorrer(dbs[0], reto.solucion); esp = reto.verificar ? dbs[0].exec(reto.verificar)[0] : x.r;
+    try{ var y = sqlCorrer(dbs[1], txt); }
+    catch(e2){ err = e2.message; }
+    if(!err){ if(reto.verificar){ try{ mio = dbs[1].exec(reto.verificar)[0]; }catch(e3){ err = e3.message; var verif = true; } } else mio = y.r; }
+    dbs[0].close(); dbs[1].close();
+    if(err) return { ok:false, error:err, verif:!!verif };
+    var a = sqlFirma(esp, reto.orden), m = sqlFirma(mio, reto.orden), ok = a.cols === m.cols && a.filas.join('\u0002') === m.filas.join('\u0002');
+    return { ok:ok, esp:esp, mio:mio, a:a, m:m };
+  });
+};
+MI.sqlRevisar = function(id){
+  var st = MI.estado[id], b = MI.reg[id], fb = $i('mi-'+id+'-fb'), res = $i('mi-'+id+'-res'), txt = $i('mi-'+id+'-ed').value.trim();
+  if(st.sel === null || st.sel === undefined){ fb.innerHTML = mal('Primero toca uno de los retos.'); return; }
+  var idx = st.sel, reto = b.retos[idx];
+  if(!txt){ fb.innerHTML = mal('Escribe tu consulta en el recuadro.'); return; }
+  fb.innerHTML = '<div class="mi-sql-msg">Revisando…</div>';
+  MI.sqlComparar(b, reto, txt).then(function(r){
+    var ver = function(){ return reto.solucion && st.fallos[idx] >= 2 ? ' <button type="button" class="mi-ver" onclick="MI.sqlVer('+id+','+idx+')">Ver respuesta</button>' : ''; };
+    if(r.error){ st.fallos[idx] = (st.fallos[idx]||0) + 1; fb.innerHTML = mal((r.verif ? '<b>Tu instrucción corrió, pero todavía no hace lo que pide el reto.</b> ' : '')+MI.sqlError(r.error)+ver()); res.innerHTML = ''; return; }
+    res.innerHTML = reto.verificar ? '<div class="mi-sql-msg">Así quedó la tabla después de tu instrucción:</div>'+sqlTablaHtml(r.mio) : sqlTablaHtml(r.mio);
+    if(r.ok && reto.requiere && txt.toUpperCase().replace(/\s+/g,' ').indexOf(reto.requiere.toUpperCase()) < 0){
+      fb.innerHTML = mal('El resultado coincide, pero en este reto practica con <b>'+e(reto.requiere)+'</b>. '+(reto.pista||'')); return; }
+    if(r.ok){
+      st.ok[idx] = true; var el = $i('mi-'+id+'-r'+idx); if(el) el.classList.add('ok');
+      fb.innerHTML = bien('<b>'+animo(Object.keys(st.ok).length)+'</b> '+(reto.explica||'Tu consulta devuelve exactamente lo que se pedía.'));
+      if(Object.keys(st.ok).length === st.n){ $i('mi-'+id+'-tot').innerHTML = '<div class="mi-listo">✓ Retos terminados. Esto que escribiste es SQL de verdad: funciona igual en una base de datos de una empresa.</div>'; marcarResuelto(id); }
+      else { for(var k=0;k<b.retos.length;k++) if(!st.ok[k]){ MI.sqlSel(id, k); fb.innerHTML = bien('<b>'+animo(Object.keys(st.ok).length)+'</b> '+(reto.explica||'Tu consulta devuelve exactamente lo que se pedía.')+' Sigue con el reto '+(k+1)+'.'); break; } }
+      return;
+    }
+    st.fallos[idx] = (st.fallos[idx]||0) + 1;
+    var pista;
+    if(r.a.cols !== r.m.cols) pista = 'Tu consulta devuelve <b>'+r.m.cols+(r.m.cols===1?' columna':' columnas')+'</b> y el reto pide <b>'+r.a.cols+'</b>. Revisa qué escribiste después de SELECT.';
+    else if(r.a.filas.length !== r.m.filas.length) pista = 'Tu consulta devuelve <b>'+r.m.filas.length+(r.m.filas.length===1?' fila':' filas')+'</b> y se esperaban <b>'+r.a.filas.length+'</b>. Revisa la condición del WHERE (o del HAVING).';
+    else if(reto.orden && r.a.filas.slice().sort().join() === r.m.filas.slice().sort().join()) pista = 'Las filas son las correctas, pero el <b>orden</b> no. Revisa tu ORDER BY (ASC de menor a mayor, DESC de mayor a menor).';
+    else pista = 'Devuelves el número correcto de filas y columnas, pero algunos valores no coinciden. Revisa los cálculos y las condiciones.';
+    fb.innerHTML = mal('<b>Casi.</b> '+pista+' '+(reto.pista||'')+ver());
+  }).catch(function(err){ sqlFalla(id, err); });
+};
+MI.sqlVer = function(id, idx){
+  var reto = MI.reg[id].retos[idx];
+  $i('mi-'+id+'-ed').value = reto.solucion;
+  $i('mi-'+id+'-fb').innerHTML = bien('Esta es una forma de resolverlo: <code>'+e(reto.solucion)+'</code>. Léela con calma, toca <b>Revisar</b> y luego intenta escribirla tú sin mirar.');
+};
+
 /* ---- clave (lo que te llevas) ---- */
 P.clave = function(b, id){
   var its = b.items || [], h = '<div class="bloque mi-clave"><div class="mi-clave-tit">'+e(b.titulo||'Lo que te llevas de esta lección')+'</div><ul>';
@@ -814,7 +1000,7 @@ MI.minutos = function(lec){
     var b = lec.bloques[i]; cuenta(b);
     if(MI.esInteractivo(b.tipo)){
       var n = (b.preguntas||b.items||b.pares||b.tarjetas||b.frases||b.retos||[]).length;
-      if(b.tipo === 'excel') n = n * 2;
+      if(b.tipo === 'excel' || b.tipo === 'sql') n = n * 2;
       ejercicios += Math.max(1, n);
     }
     if(b.tipo === 'escuchar' || b.tipo === 'dialogo') ejercicios += 2;
@@ -972,6 +1158,22 @@ var css = ''+
 '.mi-xl-reto>span:last-child{min-width:0;overflow-wrap:anywhere}.mi-xl-reto{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:10px;border:1.5px solid var(--linea);cursor:pointer;font-size:.92rem;line-height:1.5}'+
 '.mi-xl-reto.activo{border-color:#107C41;background:#F0FDF4}'+
 '.mi-xl-reto.ok{opacity:.6;text-decoration:line-through}'+
+/* sql */
+'.mi-sql-ed{width:100%;min-height:110px;border:1.5px solid var(--lila);border-radius:11px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.55;resize:vertical;outline:none;background:#0F172A;color:#E2E8F0;margin-top:12px}'+
+'.mi-sql-ed:focus{border-color:var(--turquesa)}'+
+'.mi-sql-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}'+
+'.mi-sql-run{background:var(--turquesa)}.mi-sql-run:hover{background:var(--turquesa-osc)}'+
+'.mi-sql-res{margin-top:10px}'+
+'.mi-sql-scroll{overflow:auto;max-height:340px;border:1px solid #D1D5DB;border-radius:8px}'+
+'.mi-sql-t{border-collapse:collapse;font-size:.84rem;width:auto;min-width:100%}'+
+'.mi-sql-t th{position:sticky;top:0;background:#E0F2FE;color:#0C4A6E;font-weight:700;padding:6px 10px;border:1px solid #E5E7EB;text-align:left;white-space:nowrap;text-transform:none;letter-spacing:0}'+
+'.mi-sql-t td{padding:6px 10px;border:1px solid #E5E7EB;white-space:nowrap;background:#fff}.mi-sql-t td.num{text-align:right}.mi-sql-t td.nulo{color:#9CA3AF;font-style:italic}'+
+'.mi-sql-t tbody tr:hover{background:transparent}'+
+'.mi-sql-msg{font-size:.85rem;color:var(--gris);margin-top:6px}'+
+'.mi-sql-tablas{background:var(--nube);border-radius:10px;padding:8px 12px;font-size:.88rem}.mi-sql-tablas summary{cursor:pointer;font-weight:700;color:var(--morado)}'+
+'.mi-sql-tabla{padding:8px 0;border-top:1px solid var(--linea)}.mi-sql-tabla:first-child{border-top:0}.mi-sql-tabla div{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}'+
+'.mi-sql-tabla span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;background:#fff;border:1px solid var(--linea);border-radius:6px;padding:2px 7px}.mi-sql-tabla span.pk{text-decoration:underline;font-weight:700}'+
+'.mi-sql code,.mi-fb code{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px;font-size:.88em;word-break:break-word}'+
 /* cabecera de lección */
 '.lec-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--gris);margin:-16px 0 24px;font-weight:500}'+
 '.lec-meta span{display:inline-flex;gap:6px;align-items:center}'+

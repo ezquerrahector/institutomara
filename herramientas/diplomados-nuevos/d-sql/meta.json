@@ -1,0 +1,40 @@
+{
+  "id": "d-sql",
+  "pref": "sql",
+  "nombre": "Diplomado en SQL desde Cero: Consulta y Analiza Bases de Datos",
+  "color": "#0369A1",
+  "familia": "Tecnología",
+  "area": "Tecnología e IA",
+  "tema": "Bases de datos y SQL",
+  "dificultad": "desde_cero",
+  "precio": 949,
+  "base": "recursos/d-sql/papeleria.sql",
+  "desc": "Aprende SQL aunque nunca hayas visto una base de datos. Escribes consultas reales desde el celular sobre la base de una papelería ficticia: buscar y filtrar datos, ordenarlos, calcular totales, unir tablas con JOIN, armar reportes con subconsultas, y crear y corregir datos sin romper nada. Con más de 150 retos con SQL real que se revisan al instante, 8 laboratorios, un proyecto final y un cuaderno PDF. Para quien trabaja con datos en Excel y quiere dar el siguiente paso.",
+  "aprender": [
+    "Explicar con tus palabras qué es una base de datos relacional, qué son tablas, filas, columnas y llaves, y para qué sirve SQL en el trabajo",
+    "Consultar datos con SELECT, elegir columnas, filtrar con WHERE, combinar condiciones y manejar correctamente los valores vacíos (NULL)",
+    "Ordenar, limitar y transformar resultados con ORDER BY, LIMIT, DISTINCT, cálculos, funciones de texto y fecha y CASE",
+    "Resumir información con COUNT, SUM, AVG, MIN y MAX, agrupar con GROUP BY y filtrar totales con HAVING",
+    "Unir tablas con INNER JOIN y LEFT JOIN para responder preguntas que cruzan clientes, pedidos y productos, y encontrar lo que falta",
+    "Construir reportes con subconsultas, WITH y UNION a partir de una pregunta de negocio, verificando que el resultado tenga sentido",
+    "Crear tablas e insertar, actualizar y borrar datos con seguridad: WHERE siempre, transacciones, respaldos y cuidado de datos personales",
+    "Pasar de la práctica al trabajo real: instalar una herramienta gratuita, importar tus datos de Excel, apoyarte en la IA sin creerle a ciegas y armar tu portafolio"
+  ],
+  "aviso": "Este diplomado te enseña SQL desde cero con una base de datos ficticia de práctica; no es una certificación oficial de Oracle, Microsoft ni de ningún otro proveedor. Los ejercicios corren en SQLite dentro de tu navegador y, donde MySQL, PostgreSQL o SQL Server escriben distinto, te lo señalamos. Practica las instrucciones que modifican o borran datos solo en bases de prueba, o en bases reales con autorización y respaldo.",
+  "referencias": [
+    "Beaulieu, A. (2020). <i>Learning SQL: Generate, manipulate, and retrieve data</i> (3.ª ed.). O'Reilly Media.",
+    "Chamberlin, D. D. y Boyce, R. F. (1974). SEQUEL: A structured English query language. En <i>Proceedings of the 1974 ACM SIGFIDET Workshop on Data Description, Access and Control</i> (pp. 249-264). ACM. https://doi.org/10.1145/800296.811515",
+    "Codd, E. F. (1970). A relational model of data for large shared data banks. <i>Communications of the ACM, 13</i>(6), 377-387. https://doi.org/10.1145/362384.362685",
+    "Date, C. J. (2001). <i>Introducción a los sistemas de bases de datos</i> (7.ª ed.). Pearson Educación.",
+    "Elmasri, R. y Navathe, S. B. (2007). <i>Fundamentos de sistemas de bases de datos</i> (5.ª ed.). Pearson Addison Wesley.",
+    "International Organization for Standardization. (2023). <i>ISO/IEC 9075-1:2023 Information technology — Database languages SQL — Part 1: Framework (SQL/Framework)</i>. ISO.",
+    "Karwin, B. (2010). <i>SQL antipatterns: Avoiding the pitfalls of database programming</i>. Pragmatic Bookshelf.",
+    "Ley Federal de Protección de Datos Personales en Posesión de los Particulares. (2025, 20 de marzo). <i>Diario Oficial de la Federación</i>. https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+    "Molinaro, A. y de Graaf, R. (2020). <i>SQL cookbook</i> (2.ª ed.). O'Reilly Media.",
+    "OWASP Foundation. (s. f.). <i>SQL injection prevention cheat sheet</i>. https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "PostgreSQL Global Development Group. (s. f.). <i>PostgreSQL documentation</i>. https://www.postgresql.org/docs/",
+    "Silberschatz, A., Korth, H. F. y Sudarshan, S. (2014). <i>Fundamentos de bases de datos</i> (6.ª ed.). McGraw-Hill.",
+    "SQLite Consortium. (s. f.). <i>SQL as understood by SQLite</i>. https://www.sqlite.org/lang.html"
+  ],
+  "giros": ["Agencia de marketing digital"]
+}
