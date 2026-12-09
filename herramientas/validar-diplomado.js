@@ -10,7 +10,7 @@ const c = window.CURSOS_MARA.find(x => x.id === id); if (!c) { console.error('No
 const R = {}; const fallo = (v, m) => (R[v] = R[v] || []).push(m);
 const L = c.modulos.flatMap(m => m.lecciones), B = L.flatMap(l => l.bloques.map(b => ({ l, b })));
 const Q = []; B.forEach(({ l, b }) => (b.preguntas || []).forEach(q => Q.push({ l: l.id, q }))); c.modulos.forEach(m => m.quiz.preguntas.forEach(q => Q.push({ l: m.id + '-quiz', q })));
-const limpio = t => String(t).replace(/<\/?(b|i|strong|em|u)>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const limpio = t => String(t).replace(/<\/?(b|i|strong|em|u|code)>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 // V3 estructura
 const ids = [c.id, ...c.modulos.map(m => m.id), ...L.map(l => l.id)]; if (new Set(ids).size !== ids.length) fallo('V3', 'ids repetidos');
 if (window.CURSOS_MARA.filter(x => x.id === id).length !== 1) fallo('V3', 'curso duplicado en el catálogo');

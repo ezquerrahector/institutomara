@@ -1,0 +1,373 @@
+{ "modulos": [
+{
+  "t": "Qué es una base de datos y tu primera consulta",
+  "r": "Entiendes qué es una base de datos, qué son tablas, filas y columnas, qué es SQL y dónde se usa, y escribes tus primeras consultas con SELECT.",
+  "lecciones": [
+    {
+      "t": "De la libreta a la tabla: qué es una base de datos",
+      "obj": "Explicar qué es una base de datos relacional y reconocer tablas, filas, columnas y registros en un negocio real.",
+      "texto": [
+        "Piensa en la libreta donde la dueña de una papelería anota a sus clientes frecuentes: nombre, ciudad, celular y la fecha en que empezaron a comprarle. Cada renglón es una persona y cada columna de la libreta es un dato que se repite para todas. Eso, ordenado y guardado en una computadora, es la idea básica de una <b>base de datos</b>: un conjunto organizado de información que se puede consultar, actualizar y cuidar sin perderse entre papeles.",
+        "Las bases de datos más usadas en las empresas son <b>relacionales</b>: guardan la información en <b>tablas</b>. Cada tabla trata de una sola cosa (clientes, productos, pedidos). Cada <b>columna</b> es una característica con un nombre fijo y un tipo de dato (texto, número, fecha). Cada <b>fila</b>, también llamada <b>registro</b>, es un caso concreto: un cliente, un producto, un pedido. La palabra «relacional» viene de que las tablas se conectan entre sí; por ejemplo, cada pedido dice qué cliente lo hizo.",
+        "Quizá te preguntes en qué se distingue esto de una hoja de cálculo. Una hoja de Excel es excelente para analizar y presentar, pero se complica cuando muchas personas escriben al mismo tiempo, cuando hay cientos de miles de filas o cuando un error de dedo borra una columna completa. Una base de datos impone reglas: un precio debe ser número, cada cliente tiene un identificador único y nadie puede registrar un pedido de un cliente que no existe. Por eso las tiendas en línea, los bancos, los hospitales y los sistemas de nómina guardan su información en bases de datos.",
+        "En este diplomado vas a practicar con la base de <b>Papelería Colibrí</b>, un negocio ficticio que vende en tienda, en línea y por WhatsApp. Tiene cinco tablas: <code>clientes</code>, <code>productos</code>, <code>pedidos</code>, <code>detalle_pedido</code> y <code>empleados</code>. Abre «Ver tablas y columnas» en el ejercicio de abajo: verás sus nombres, cuántas filas tiene cada una y sus columnas. No tienes que memorizarlas; las vas a conocer usándolas."
+      ],
+      "sql": { "rotulo": "Asómate a la base de Papelería Colibrí", "inicial": "SELECT * FROM clientes;", "retos": [
+        { "texto": "Toca <b>Ejecutar</b> para ver la tabla <code>clientes</code> completa y después toca <b>Revisar</b>.", "solucion": "SELECT * FROM clientes;", "pista": "La consulta ya está escrita: solo ejecútala y revísala.", "explica": "<code>SELECT *</code> significa «trae todas las columnas» y <code>FROM clientes</code> dice de qué tabla." },
+        { "texto": "Cambia el nombre de la tabla para ver todos los <b>productos</b>.", "solucion": "SELECT * FROM productos;", "pista": "Escribe la misma consulta, pero con productos en lugar de clientes.", "explica": "Con la misma estructura puedes ver cualquier tabla: solo cambia lo que va después de FROM." },
+        { "texto": "Ahora muestra todas las filas de la tabla <b>empleados</b>.", "solucion": "SELECT * FROM empleados;", "pista": "SELECT * FROM y el nombre de la tabla, sin acentos.", "explica": "Ya sabes leer cualquier tabla completa. Fíjate en la columna jefe_id: la usarás más adelante." }
+      ]},
+      "comparar": [
+        "«Así no: Guardar los pedidos en una hoja donde cada vendedor escribe el nombre del cliente como quiere: Ana Torres, A. Torres, ana torres.»",
+        "«Así sí: Guardar a cada cliente una sola vez con un identificador único y que cada pedido apunte a ese identificador.»"
+      ],
+      "caso": "Caso ficticio: Rocío, de 34 años, lleva el control de una tienda de regalos en Morelia en tres hojas de cálculo que comparte con dos vendedoras. Cada fin de mes tarda una tarde entera en cuadrar ventas porque los nombres de los clientes están escritos de formas distintas y alguien borró por accidente la columna de precios de marzo. Su contador le sugiere pasar la información a una base de datos, pero ella duda si vale la pena para un negocio pequeño.",
+      "p": [
+        ["¿Qué problema de Rocío resuelve mejor una base de datos?", "Que cada cliente exista una sola vez y los pedidos lo referencien", "Que las gráficas de fin de mes salgan con colores más atractivos", "Que ya no necesite registrar las ventas en ningún momento del día", "Una base de datos relacional guarda cada cliente una vez, con un identificador, y obliga a que los pedidos apunten a ese registro; así desaparecen los nombres escritos de tres formas. Las gráficas y el registro de ventas siguen dependiendo de ella: la base no los hace sola."],
+        ["En una tabla de productos, ¿qué representa una fila?", "Un producto concreto con todos sus datos", "Una característica como el precio o la categoría", "El total de productos que hay en la tienda", "Cada fila (registro) es un caso concreto, aquí un producto. Las características como el precio son columnas, y un total es un cálculo que se obtiene con una consulta, no una fila guardada."],
+        ["¿Por qué se llaman «relacionales» estas bases de datos?", "Porque sus tablas se conectan mediante datos en común", "Porque relacionan a las personas que las usan a diario", "Porque guardan toda la información en una sola tabla", "El nombre viene del modelo relacional: los datos viven en varias tablas que se conectan, por ejemplo un pedido que guarda el identificador del cliente. No tiene que ver con los usuarios, y justamente evita meter todo en una sola tabla."]
+      ],
+      "completar": ["Cada renglón de una tabla, también llamado ___, es un caso concreto como un cliente o un pedido.", "registro"],
+      "relacionar": [
+        ["Tabla", "Todos los clientes de la papelería"],
+        ["Columna", "La ciudad de cada cliente"],
+        ["Fila", "Los datos de Ana Torres"],
+        ["Base de datos", "Clientes, productos, pedidos y empleados juntos"],
+        ["Tipo de dato", "Que el precio sea siempre un número"]
+      ],
+      "refl": "Diseña en papel tu primera base de datos. 1) Elige un negocio o área que conozcas (tu trabajo, una tienda, un consultorio). 2) Escribe de dos a cuatro tablas que necesitaría, cada una sobre una sola cosa. 3) Para una de ellas, anota cinco columnas con su tipo de dato (texto, número o fecha). 4) Escribe tres filas de ejemplo inventadas. 5) Explica en dos líneas qué problema de hoy se resolvería si esos datos estuvieran en una base de datos.",
+      "modelo": "Modelo: «Negocio: taller mecánico de mi tío. Tablas: clientes, vehículos, servicios. Tabla vehículos: placas (texto), marca (texto), año (número), kilometraje (número), id del cliente (número). Filas: ABC-123-D, sedán, 2018, 85 000, cliente 4; XYZ-987-A, camioneta, 2021, 40 000, cliente 7; JKL-456-B, compacto, 2015, 132 000, cliente 4. Problema que resuelve: hoy los servicios se anotan en una libreta y no se sabe cuándo le toca afinación a cada auto; con la base se podría consultar en segundos.» Es bueno porque cada tabla trata de una sola cosa y los vehículos apuntan a su cliente.",
+      "plantilla": ["Mi primera tabla en papel", "Negocio o área: [ ]\nTablas que necesito (una cosa por tabla): [ ], [ ], [ ]\n\nTabla: [nombre]\nColumna 1: [nombre] — tipo: [texto/número/fecha]\nColumna 2: [ ] — tipo: [ ]\nColumna 3: [ ] — tipo: [ ]\nColumna 4: [ ] — tipo: [ ]\nColumna 5: [ ] — tipo: [ ]\n\nFila de ejemplo 1: [ ]\nFila de ejemplo 2: [ ]\nProblema que resolvería: [ ]"],
+      "clave": ["Una base de datos relacional guarda la información en tablas que se conectan entre sí.", "Cada tabla trata de una sola cosa: las columnas son características y las filas son casos concretos.", "Las reglas de una base de datos (tipos, identificadores únicos) evitan errores que en una hoja de cálculo pasan desapercibidos."]
+    },
+    {
+      "t": "Qué es SQL y por qué lo piden tantos empleos",
+      "obj": "Describir qué es SQL, qué sistemas lo usan y qué tipo de trabajo resuelve, distinguiendo el lenguaje de los programas que lo ejecutan.",
+      "texto": [
+        "<b>SQL</b> (se lee «ese-cu-ele» o, en inglés, «síquel») significa <i>Structured Query Language</i>, lenguaje estructurado de consultas. Es la forma estándar de pedirle cosas a una base de datos relacional: «muéstrame los clientes de Puebla», «¿cuánto vendimos en mayo?», «sube 5 % el precio de los cuadernos». Nació en IBM en los años setenta, a partir del modelo relacional que propuso Edgar F. Codd en 1970, y hoy es un estándar internacional (ISO/IEC 9075) que se sigue actualizando.",
+        "Lo más importante para quien empieza: SQL es un lenguaje <b>declarativo</b>. Tú dices <i>qué</i> quieres, no <i>cómo</i> buscarlo. No le explicas a la computadora que recorra fila por fila; le dices «trae los productos con precio mayor a 100» y el sistema decide la manera más rápida. Por eso SQL se parece más a escribir una petición ordenada que a programar, y muchas personas sin formación técnica lo aprenden en pocas semanas.",
+        "Hay que distinguir el lenguaje de los programas que lo ejecutan, llamados <b>sistemas gestores de bases de datos</b>. Los más conocidos son MySQL, PostgreSQL, SQL Server de Microsoft, Oracle y SQLite. Todos hablan SQL, pero cada uno tiene su <b>dialecto</b>, con diferencias pequeñas: por ejemplo, para pedir solo las primeras diez filas, SQLite, MySQL y PostgreSQL usan <code>LIMIT 10</code> y SQL Server usa <code>TOP 10</code>. Lo que aprendas aquí, en SQLite, te sirve en todos; cuando haya diferencias importantes te las vamos a señalar.",
+        "¿Para qué lo usan en el trabajo? Una auxiliar administrativa saca reportes del sistema de ventas sin esperar a sistemas; un analista de marketing cruza campañas con compras; alguien de recursos humanos revisa la plantilla por antigüedad; un emprendedor consulta su tienda en línea. SQL aparece con frecuencia en vacantes de analista de datos, inteligencia de negocios, finanzas, logística y soporte. Y aunque hoy la inteligencia artificial puede escribir consultas, alguien tiene que saber leerlas y comprobar que responden lo que se preguntó."
+      ],
+      "sql": { "rotulo": "Lee una consulta como si fuera una frase", "inicial": "SELECT nombre, precio FROM productos;", "retos": [
+        { "texto": "Ejecuta la consulta: muestra el <b>nombre</b> y el <b>precio</b> de cada producto. Luego toca Revisar.", "solucion": "SELECT nombre, precio FROM productos;", "pista": "Ya está escrita; ejecútala y revisa.", "explica": "Se lee casi como una frase: selecciona nombre y precio de productos." },
+        { "texto": "Muestra el <b>nombre</b> y la <b>ciudad</b> de cada cliente.", "solucion": "SELECT nombre, ciudad FROM clientes;", "pista": "SELECT nombre, ciudad FROM … y la tabla de clientes.", "explica": "Las columnas van separadas por coma y en el orden en que quieres verlas." }
+      ]},
+      "comparar": [
+        "«Así no: Pensar que SQL es un programa que se instala, o que para usarlo hay que ser ingeniero en sistemas.»",
+        "«Así sí: Entender que SQL es un lenguaje para pedir datos y que MySQL, PostgreSQL o SQL Server son programas que lo entienden.»"
+      ],
+      "caso": "Caso ficticio: Arturo, de 45 años, es jefe de almacén en una distribuidora de Torreón. Cada lunes le pide a sistemas un reporte de existencias y se lo entregan el miércoles. Ve una vacante interna de analista de inventarios que pide «SQL básico» y piensa que eso es solo para programadores jóvenes. Su compañera le dice que el sistema de la empresa usa SQL Server y que podría aprender a consultarlo él mismo.",
+      "p": [
+        ["¿Qué significa que SQL sea declarativo?", "Que dices qué datos quieres y el sistema decide cómo obtenerlos", "Que debes explicar paso a paso cómo recorrer cada fila", "Que solo sirve para declarar impuestos y registros contables", "En SQL describes el resultado que buscas y el gestor elige el camino. Explicar el recorrido paso a paso es propio de otros lenguajes de programación, y SQL no tiene relación con declaraciones fiscales."],
+        ["La empresa de Arturo usa SQL Server. ¿Le sirve aprender SQL con SQLite?", "Sí: el lenguaje es el mismo, con pequeñas diferencias de dialecto", "No: cada sistema usa un lenguaje distinto y no se parecen", "Solo si después compra una licencia de SQLite para su empresa", "SELECT, WHERE, GROUP BY o JOIN funcionan igual en todos; cambian detalles como TOP frente a LIMIT. Los sistemas no usan lenguajes ajenos entre sí, y SQLite es gratuito: no requiere licencia."],
+        ["¿Qué es MySQL?", "Un sistema gestor de bases de datos que entiende SQL", "Una versión más moderna del lenguaje SQL que la reemplaza", "Una hoja de cálculo en línea para compartir tablas", "MySQL es uno de los programas que guardan datos y ejecutan SQL, como PostgreSQL o SQL Server. No sustituye al lenguaje, y no es una hoja de cálculo."]
+      ],
+      "completar": ["Cada sistema gestor tiene su propio ___, con diferencias pequeñas en la forma de escribir algunas instrucciones.", "dialecto"],
+      "refl": "Haz tu mapa de uso de SQL. 1) Escribe tres preguntas que en tu trabajo (o en uno que quieras tener) hoy contestas a mano, pides a alguien más o no puedes contestar. 2) Para cada una, anota de qué tablas saldría la respuesta. 3) Busca dos vacantes que pidan SQL en el área que te interesa y copia qué tareas mencionan. 4) Cierra con una frase: qué cambiaría en tu semana si pudieras consultar los datos tú mismo.",
+      "modelo": "Modelo: «Preguntas: 1) ¿Qué productos se agotaron este mes? Sale de productos y movimientos de inventario. 2) ¿Qué clientes no han comprado en 90 días? Sale de clientes y pedidos. 3) ¿Qué vendedor tuvo más devoluciones? Sale de ventas y devoluciones. Vacantes: analista de inventarios (reportes semanales de existencias, conciliar con el sistema) y auxiliar de compras (consultar el historial de proveedores). Lo que cambiaría: dejaría de esperar dos días el reporte del lunes y podría responder al gerente en la misma junta.» Es bueno porque conecta cada pregunta con tablas concretas.",
+      "plantilla": ["Mapa de uso de SQL en mi trabajo", "Pregunta 1: [ ] — tablas de donde saldría: [ ]\nPregunta 2: [ ] — tablas: [ ]\nPregunta 3: [ ] — tablas: [ ]\n\nVacante 1 (puesto y tareas con SQL): [ ]\nVacante 2: [ ]\n\nSistema que usa mi empresa (si lo sé): [MySQL / PostgreSQL / SQL Server / Oracle / otro / no sé]\nLo que cambiaría si consultara yo los datos: [ ]"],
+      "clave": ["SQL es el lenguaje estándar para consultar y modificar bases de datos relacionales.", "Es declarativo: describes qué quieres y el sistema decide cómo obtenerlo.", "MySQL, PostgreSQL, SQL Server, Oracle y SQLite hablan SQL con pequeñas diferencias de dialecto."]
+    },
+    {
+      "t": "Tu primera consulta: SELECT y FROM",
+      "obj": "Escribir consultas con SELECT y FROM para traer todas las columnas o solo las que necesitas, entendiendo cómo responde la base de datos.",
+      "texto": [
+        "Toda consulta para leer datos empieza con dos palabras: <b>SELECT</b> (selecciona) y <b>FROM</b> (de dónde). <code>SELECT * FROM productos;</code> significa «trae todas las columnas de la tabla productos». El asterisco <code>*</code> es un comodín que quiere decir «todas las columnas». El punto y coma marca el final de la instrucción; muchos programas lo toleran si falta, pero conviene acostumbrarse a ponerlo.",
+        "El asterisco es cómodo para explorar una tabla que no conoces, pero en el trabajo real casi siempre conviene pedir solo las columnas que necesitas: <code>SELECT nombre, categoria, precio FROM productos;</code>. Así el resultado es más claro, la consulta viaja más rápido por la red y, si alguien agrega columnas a la tabla, tu reporte no cambia sin aviso. Las columnas se separan con comas y aparecen en el orden en que las escribes, no en el que están guardadas.",
+        "Fíjate en algo que sorprende al principio: la consulta <b>no modifica nada</b>. SELECT solo lee y te devuelve una tabla de resultados, nueva y temporal, que existe mientras la miras. Puedes ejecutar cien consultas sobre la tabla de clientes y la tabla seguirá exactamente igual. Por eso explorar con SELECT es seguro, incluso en la base de datos de una empresa, siempre que tengas permiso de lectura.",
+        "Tres errores típicos de la primera semana: escribir mal el nombre de una columna (<code>nombres</code> en lugar de <code>nombre</code>), poner una coma después de la última columna (<code>SELECT nombre, precio, FROM</code>) y usar acentos o espacios en los nombres de las tablas. Cuando te equivoques, la plataforma te dirá en español qué pasó. Lee el mensaje con calma: casi siempre señala la palabra exacta del problema."
+      ],
+      "sql": { "inicial": "SELECT * FROM productos;", "retos": [
+        { "texto": "Muestra todas las columnas de la tabla <b>pedidos</b>.", "solucion": "SELECT * FROM pedidos;", "pista": "Usa el asterisco después de SELECT.", "explica": "Cada pedido tiene un número, el cliente que lo hizo, la fecha, el canal y su estatus." },
+        { "texto": "Muestra solo el <b>nombre</b>, la <b>categoria</b> y el <b>precio</b> de los productos, en ese orden.", "solucion": "SELECT nombre, categoria, precio FROM productos;", "pista": "Escribe las tres columnas separadas por comas, sin coma después de la última.", "explica": "Pedir solo lo que necesitas hace el resultado más claro." },
+        { "texto": "Muestra la <b>fecha</b> y el <b>estatus</b> de cada pedido.", "solucion": "SELECT fecha, estatus FROM pedidos;", "pista": "Las columnas se llaman fecha y estatus; la tabla, pedidos.", "explica": "Ya puedes elegir columnas de cualquier tabla." },
+        { "texto": "Muestra el <b>nombre</b>, el <b>puesto</b> y la <b>sucursal</b> de los empleados.", "solucion": "SELECT nombre, puesto, sucursal FROM empleados;", "pista": "Revisa los nombres exactos en «Ver tablas y columnas».", "explica": "El orden de las columnas en el resultado es el que tú escribes." }
+      ]},
+      "comparar": [
+        "«Así no: SELECT nombre, precio, FROM productos (coma de más antes de FROM).»",
+        "«Así sí: SELECT nombre, precio FROM productos; (comas solo entre columnas y punto y coma al final).»"
+      ],
+      "caso": "Caso ficticio: Brenda, de 23 años, entró como auxiliar en una cadena de farmacias de Culiacán. Su jefa le pide la lista de medicamentos con su precio para revisar etiquetas. Brenda abre la herramienta de consultas, escribe SELECT * FROM medicamentos y recibe 42 columnas, entre ellas el costo de compra y el proveedor, que no debería mandar a las sucursales.",
+      "p": [
+        ["¿Qué debió escribir Brenda?", "SELECT nombre, precio FROM medicamentos;", "SELECT * FROM medicamentos WHERE todo;", "SELECT medicamentos FROM nombre, precio;", "Pedir solo nombre y precio devuelve lo necesario y no expone el costo ni el proveedor. La segunda opción no es SQL válido, y la tercera invierte el orden: después de SELECT van las columnas y después de FROM la tabla."],
+        ["Brenda teme haber cambiado algo al ejecutar su consulta. ¿Qué le dirías?", "SELECT solo lee: la tabla quedó exactamente igual", "Debe avisar a sistemas porque SELECT pudo borrar columnas", "Solo cambió las columnas que aparecieron en pantalla", "SELECT nunca modifica la tabla; produce un resultado temporal. Para cambiar datos existen otras instrucciones (UPDATE, DELETE) que verás más adelante."],
+        ["¿Cuándo tiene sentido usar SELECT *?", "Para explorar una tabla que todavía no conoces", "Para cualquier reporte que se envía a otras áreas", "Siempre, porque es más rápido que escribir columnas", "El asterisco sirve para mirar qué hay. En reportes conviene elegir columnas: es más claro, más ligero y evita compartir datos de más."]
+      ],
+      "completar": ["El asterisco después de SELECT es un ___ que significa «todas las columnas».", "comodín"],
+      "relacionar": [
+        ["SELECT", "Qué columnas quieres ver"],
+        ["FROM", "De qué tabla salen los datos"],
+        ["*", "Todas las columnas de la tabla"],
+        [";", "Fin de la instrucción"]
+      ],
+      "refl": "Escribe tus primeras consultas para tu propio caso. 1) Retoma la tabla que diseñaste en la lección 1 (o inventa una). 2) Escribe la consulta que muestre todas sus columnas. 3) Escribe otra que muestre solo dos o tres columnas que le servirían a tu jefe o cliente. 4) Explica qué columna nunca incluirías en un reporte para otras áreas y por qué. 5) Escribe a mano el resultado que esperarías con tus filas de ejemplo.",
+      "modelo": "Modelo: «Tabla: vehiculos. Consulta 1: SELECT * FROM vehiculos; Consulta 2: SELECT placas, marca, kilometraje FROM vehiculos; para que el mecánico sepa qué servicio toca. No incluiría el id del cliente ni su celular en una lista que se pega en el taller, porque son datos personales que no hacen falta para trabajar. Resultado esperado: tres filas con placas, marca y kilometraje.» Es bueno porque distingue explorar de reportar y cuida los datos personales.",
+      "plantilla": ["Mis primeras consultas", "-- Ver todo (para explorar)\nSELECT * FROM [tabla];\n\n-- Solo lo necesario (para reportar)\nSELECT [columna1], [columna2], [columna3]\nFROM [tabla];\n\n-- Columna que no comparto y por qué: [ ]"],
+      "clave": ["SELECT dice qué columnas quieres y FROM de qué tabla.", "El asterisco sirve para explorar; en reportes elige columnas.", "SELECT solo lee: nunca modifica la tabla."]
+    },
+    {
+      "t": "Escribe SQL claro: alias, comentarios y reglas básicas",
+      "obj": "Escribir consultas legibles con alias, mayúsculas, sangrías y comentarios, y respetar las reglas de comillas y nombres.",
+      "texto": [
+        "SQL no distingue entre mayúsculas y minúsculas en sus palabras clave: <code>select</code> y <code>SELECT</code> funcionan igual. Aun así, la costumbre profesional es escribir las palabras clave en MAYÚSCULAS y los nombres de tablas y columnas en minúsculas. También ayuda poner cada parte en su propio renglón. No es cuestión de estética: dentro de tres meses, tú o tu compañero tendrán que entender esa consulta, y una consulta ordenada se revisa en segundos.",
+        "Un <b>alias</b> es un nombre temporal para una columna del resultado. Se escribe con <code>AS</code>: <code>SELECT nombre AS producto, precio AS precio_venta FROM productos;</code>. El alias no cambia la tabla; solo cambia el encabezado que ves. Sirve para que un reporte se lea mejor y, más adelante, para nombrar cálculos. Si el alias lleva espacios o acentos, muchos sistemas exigen ponerlo entre comillas, así que es más práctico usar guion bajo: <code>precio_venta</code>.",
+        "Las <b>comillas simples</b> se usan para los textos y las fechas que escribes dentro de la consulta: <code>'Puebla'</code>, <code>'2026-03-15'</code>. Los nombres de columnas y tablas van sin comillas. Confundirlas es el error más común: <code>WHERE ciudad = Puebla</code> hace que el sistema busque una columna llamada Puebla. Los números van sin comillas: <code>precio = 45</code>.",
+        "Por último, los <b>comentarios</b>: todo lo que va después de dos guiones <code>--</code> en un renglón es una nota para personas y la base de datos lo ignora. Úsalos para explicar para qué sirve una consulta, quién la pidió o qué supuesto hiciste. Un buen hábito es empezar cada consulta que guardes con un comentario de una línea que diga qué pregunta responde."
+      ],
+      "sql": { "inicial": "-- Lista de precios para la tienda\nSELECT nombre AS producto,\n       precio AS precio_venta\nFROM productos;", "retos": [
+        { "texto": "Ejecuta la consulta de ejemplo y revísala. Fíjate en los encabezados del resultado.", "solucion": "SELECT nombre AS producto, precio AS precio_venta FROM productos;", "pista": "Ya está escrita: ejecútala tal cual.", "explica": "Los alias cambian los encabezados, no la tabla. El comentario no afecta el resultado." },
+        { "texto": "Muestra el <b>nombre</b> de cada cliente con el alias <b>cliente</b> y su <b>correo</b> con el alias <b>email</b>.", "solucion": "SELECT nombre AS cliente, correo AS email FROM clientes;", "pista": "SELECT nombre AS cliente, correo AS … FROM clientes;", "explica": "Con alias claros, un reporte se entiende sin explicaciones." },
+        { "texto": "Escribe en minúsculas una consulta que muestre el <b>nombre</b> y las <b>existencias</b> de los productos. Comprueba que funciona igual.", "solucion": "select nombre, existencias from productos;", "pista": "select nombre, existencias from productos;", "explica": "Las palabras clave no distinguen mayúsculas; en MAYÚSCULAS solo se leen mejor." }
+      ]},
+      "comparar": [
+        "«Así no: select nombre as Nombre del producto, precio from productos where categoria = Arte»",
+        "«Así sí: SELECT nombre AS producto, precio FROM productos WHERE categoria = 'Arte'; (alias sin espacios y texto entre comillas simples)»"
+      ],
+      "caso": "Caso ficticio: Joaquín, de 38 años, es contador en un despacho de Aguascalientes y heredó una carpeta con 40 consultas que hizo una compañera que ya se fue. Todas están escritas en un solo renglón, sin comentarios y con columnas llamadas c1, c2 y c3. Tarda una mañana en descubrir cuál consulta genera el reporte de facturas pendientes que le pide su jefe.",
+      "p": [
+        ["¿Qué hábito habría ahorrado la mañana de Joaquín?", "Empezar cada consulta con un comentario que diga qué responde", "Escribir todas las consultas en minúsculas y sin espacios", "Guardar las consultas en una sola consulta muy larga", "Un comentario de una línea al inicio dice para qué sirve la consulta. Las minúsculas no aportan claridad, y juntar todo en una sola consulta lo haría más difícil de entender."],
+        ["¿Qué hace un alias como AS cliente?", "Cambia el encabezado de la columna solo en el resultado", "Cambia para siempre el nombre de la columna en la tabla", "Crea una tabla nueva llamada cliente con esos datos", "El alias es temporal y solo afecta lo que ves en esa consulta. Cambiar el nombre real de una columna requiere otra instrucción, y un alias no crea tablas."],
+        ["¿Cuál condición está bien escrita?", "WHERE ciudad = 'Puebla'", "WHERE 'ciudad' = Puebla", "WHERE ciudad = Puebla", "Los textos van entre comillas simples y los nombres de columnas sin comillas. En la segunda se invierten, y en la tercera el sistema buscaría una columna llamada Puebla."]
+      ],
+      "completar": ["Todo lo que escribes después de dos guiones es un ___ y la base de datos lo ignora.", "comentario"],
+      "relacionar": [
+        ["AS", "Pone un encabezado temporal a una columna"],
+        ["'Puebla'", "Un texto escrito dentro de la consulta"],
+        ["--", "Inicia una nota para personas"],
+        ["MAYÚSCULAS en palabras clave", "Costumbre para leer más rápido"],
+        ["precio_venta", "Alias sin espacios ni acentos"]
+      ],
+      "refl": "Reescribe una consulta desordenada. 1) Toma esta consulta: select nombre,ciudad,correo,celular from clientes. 2) Reescríbela con palabras clave en mayúsculas, una parte por renglón y alias claros para un reporte de cobranza. 3) Agrega un comentario inicial que diga qué pregunta responde y para quién es. 4) Anota qué columna quitarías si el reporte fuera para una persona externa a la empresa. 5) Escribe una regla personal de estilo que vas a seguir desde hoy.",
+      "modelo": "Modelo: «-- Contactos de clientes para cobranza (pedido de Lucía, administración)\nSELECT nombre AS cliente,\n       ciudad,\n       correo AS email,\n       celular AS whatsapp\nFROM clientes;\nSi fuera para alguien externo quitaría el celular y el correo, porque son datos personales y no hacen falta para su trabajo. Mi regla: toda consulta que guardo empieza con un comentario de para qué y para quién.» Es bueno porque se lee de un vistazo y cuida datos personales.",
+      "plantilla": ["Formato de consulta limpia", "-- Pregunta que responde: [ ]\n-- Pedida por / para: [ ]  · Fecha: [ ]\nSELECT [columna] AS [alias],\n       [columna] AS [alias]\nFROM [tabla];"],
+      "clave": ["Palabras clave en MAYÚSCULAS y una parte por renglón: tu consulta se revisa en segundos.", "Comillas simples para textos y fechas; nombres de columnas y tablas sin comillas.", "Un comentario al inicio dice qué pregunta responde la consulta."]
+    }
+  ],
+  "reto": {
+    "texto": "Imagina que entras como auxiliar de datos a Papelería Colibrí. En los primeros 20 minutos explora las cinco tablas con SELECT * y anota, para cada una, de qué trata, cuántas filas tiene y qué columna identifica cada fila. En los siguientes 40 minutos escribe cinco consultas limpias (con comentario, mayúsculas y alias) que la dueña podría pedirte: lista de precios, directorio de clientes, lista de pedidos con fecha y estatus, plantilla de empleados y existencias. En 20 minutos ejecútalas en los ejercicios y corrige errores. En los últimos 10 minutos escribe una nota de media página para la dueña explicando qué contiene su base de datos.",
+    "entregable": "Una ficha con la descripción de las cinco tablas, cinco consultas limpias y comentadas que funcionan, y una nota de media página en lenguaje sencillo para la dueña.",
+    "criterios": "Revisa: cada tabla está descrita en una frase con su número de filas y su identificador; las cinco consultas se ejecutan sin error; cada consulta tiene comentario, palabras clave en mayúsculas y alias donde ayudan; y la nota se entiende sin saber SQL."
+  },
+  "lab": {
+    "t": "Primer día en Papelería Colibrí",
+    "obj": "Usar SELECT, FROM, alias y comentarios para responder las primeras peticiones de un negocio real.",
+    "esc": "<b>Leticia,</b> de 52 años, es dueña de Papelería Colibrí, con tienda física, venta en línea y pedidos por WhatsApp. Acaba de contratarte porque nadie en el equipo sabe sacar información del sistema y cada pregunta se resuelve contando a mano. Hoy te hace cuatro peticiones.",
+    "sql": { "rotulo": "Resuelve las peticiones de Leticia", "inicial": "-- Escribe aquí tu consulta\n", "retos": [
+      { "texto": "Leticia quiere la lista de productos con el <b>nombre</b> (alias <b>producto</b>) y el <b>precio</b>.", "solucion": "SELECT nombre AS producto, precio FROM productos;", "pista": "Dos columnas, la primera con alias.", "explica": "Primera petición resuelta en una línea." },
+      { "texto": "Ahora pide el <b>nombre</b>, la <b>ciudad</b> y el <b>estado</b> de cada cliente.", "solucion": "SELECT nombre, ciudad, estado FROM clientes;", "pista": "Tres columnas de la tabla clientes.", "explica": "Sin datos de contacto: solo lo que pidió." },
+      { "texto": "Quiere ver de cada pedido su <b>id</b>, su <b>fecha</b> y su <b>canal</b> de venta.", "solucion": "SELECT id, fecha, canal FROM pedidos;", "pista": "Columnas id, fecha y canal de la tabla pedidos.", "explica": "Ya ves por dónde llegan los pedidos." }
+    ]},
+    "e": [
+      ["Escena 1: Leticia te dice: «Quiero saber qué tengo en el sistema, pero no me hables en términos técnicos».", "Consigna: explícale en cinco líneas, sin tecnicismos, qué es una tabla, una fila y una columna usando ejemplos de su propia papelería."],
+      ["Escena 2: Te pide la lista de precios para imprimirla y pegarla en el mostrador. En la tabla de productos también están el costo y las existencias.", "Consigna: escribe la consulta que usarías, con comentario y alias, y explica por qué no incluyes el costo."],
+      ["Escena 3: Un vendedor te pregunta si al ejecutar SELECT * FROM clientes «se pueden borrar los clientes».", "Consigna: respóndele en tres líneas qué hace SELECT y qué no hace, y qué cuidado sí debe tener con la información que ve."],
+      ["Escena 4: Leticia quiere que el próximo auxiliar entienda tu trabajo si tú no estás.", "Consigna: escribe una guía breve con tus tres reglas de estilo para escribir consultas y un ejemplo de consulta comentada."]
+    ],
+    "p": [
+      ["¿Por qué no incluir el costo en la lista del mostrador?", "Porque es información interna que el cliente no necesita", "Porque la columna costo no se puede consultar con SELECT", "Porque los números no se pueden imprimir desde SQL", "El costo revela el margen del negocio y no sirve al cliente. SELECT puede leer cualquier columna, y el resultado se puede exportar e imprimir sin problema."],
+      ["El vendedor teme borrar clientes con SELECT. ¿Qué es correcto?", "SELECT solo lee; borrar requiere otra instrucción", "SELECT borra las filas si no se escribe punto y coma", "SELECT borra solo las columnas que no se muestran", "SELECT nunca modifica datos. Para borrar existe DELETE, que verás en el módulo 7 junto con sus cuidados."],
+      ["¿Qué guía le sirve más al próximo auxiliar?", "Consultas comentadas, con alias y una parte por renglón", "Consultas en un solo renglón para que ocupen menos", "Una lista de contraseñas para entrar al sistema", "Una consulta comentada y ordenada se entiende sin preguntar a nadie. Comprimirla dificulta leerla, y las contraseñas nunca se dejan escritas en una guía."]
+    ],
+    "pl": ["Ficha de exploración de una base de datos", "Base de datos: [ ]\n\nTabla: [ ] · Filas: [ ] · Identificador: [ ] · De qué trata: [ ]\nTabla: [ ] · Filas: [ ] · Identificador: [ ] · De qué trata: [ ]\nTabla: [ ] · Filas: [ ] · Identificador: [ ] · De qué trata: [ ]\n\nColumnas con datos personales (cuidarlas): [ ]\nColumnas internas (no compartir fuera): [ ]\nPrimeras preguntas que me hicieron: [ ]"]
+  },
+  "quiz": [
+    ["Una cafetería guarda en una tabla sus bebidas con nombre, tamaño y precio. ¿Qué es «tamaño»?", "Una columna", "Una fila", "Una base de datos", "Un registro"],
+    ["¿Qué hace la consulta SELECT * FROM empleados;?", "Muestra todas las columnas de la tabla empleados", "Borra la tabla empleados y la vuelve a crear vacía", "Cuenta cuántos empleados hay en la tabla", "Muestra solo la primera columna de empleados"],
+    ["Una gerente quiere en un reporte el nombre y el sueldo de su equipo. ¿Qué consulta es mejor?", "SELECT nombre, sueldo_mensual FROM empleados;", "SELECT * FROM empleados;", "SELECT empleados FROM nombre, sueldo_mensual;", "SELECT nombre, sueldo_mensual, FROM empleados;"],
+    ["¿Qué es PostgreSQL?", "Un sistema gestor de bases de datos que ejecuta SQL", "Un lenguaje distinto de SQL que lo reemplaza", "Una función de Excel para unir hojas", "Una norma mexicana para guardar datos personales"],
+    ["Escribiste WHERE ciudad = Monterrey y el sistema dice que no existe la columna Monterrey. ¿Qué falta?", "Poner Monterrey entre comillas simples", "Escribir ciudad en mayúsculas", "Agregar un asterisco antes de ciudad", "Quitar el signo igual y dejar solo WHERE ciudad Monterrey"],
+    ["¿Para qué sirve un alias como AS precio_venta?", "Para que el encabezado del resultado se lea mejor", "Para cambiar el nombre real de la columna en la tabla", "Para proteger la columna con contraseña", "Para que la consulta se ejecute más rápido"],
+    ["Un compañero dice que para pedir las diez primeras filas en SQL Server se escribe LIMIT 10. ¿Qué le respondes?", "En SQL Server se usa TOP 10; LIMIT es de otros sistemas", "Es igual en todos los sistemas, así que está bien", "En SQL Server no se pueden pedir solo diez filas", "Debe usar un comentario con el número 10"],
+    ["¿Qué ventaja tiene una base de datos frente a una hoja compartida cuando varias personas capturan ventas?", "Aplica reglas que evitan datos inconsistentes", "Hace las gráficas automáticamente sin consultas", "Permite que cualquiera borre columnas sin rastro", "No necesita que nadie capture la información"],
+    ["Ejecutaste muchas consultas SELECT sobre la tabla de pedidos. ¿Cómo quedó la tabla?", "Exactamente igual que antes", "Con los pedidos ordenados como en tu último resultado", "Con columnas nuevas para cada alias que usaste", "Vacía, porque los resultados se llevan los datos"],
+    ["¿Qué hace el texto que sigue a -- en una consulta?", "Nada: es una nota para personas", "Borra el renglón al ejecutar", "Marca la columna como obligatoria", "Convierte el renglón en un texto entre comillas"]
+  ]
+},
+{
+  "t": "Filtrar datos con WHERE",
+  "r": "Aprendes a quedarte solo con las filas que te interesan: comparaciones con números, textos y fechas, búsquedas con LIKE, varias condiciones juntas y los valores vacíos (NULL).",
+  "lecciones": [
+    {
+      "t": "WHERE: quedarte solo con las filas que te sirven",
+      "obj": "Filtrar filas con WHERE usando comparaciones numéricas (=, <>, >, <, >=, <=) y leer el resultado con sentido crítico.",
+      "texto": [
+        "Hasta ahora has visto tablas completas. En el trabajo casi nunca quieres todo: quieres los productos caros, los pedidos cancelados, los empleados de una sucursal. Para eso existe <b>WHERE</b>, que va después de FROM y deja pasar solo las filas que cumplen una condición: <code>SELECT nombre, precio FROM productos WHERE precio > 100;</code>. Se lee: «nombre y precio de los productos donde el precio es mayor que 100».",
+        "Los operadores de comparación son seis: <code>=</code> igual, <code>&lt;&gt;</code> distinto (muchos sistemas aceptan también <code>!=</code>), <code>&gt;</code> mayor que, <code>&lt;</code> menor que, <code>&gt;=</code> mayor o igual y <code>&lt;=</code> menor o igual. La diferencia entre <code>&gt;</code> y <code>&gt;=</code> parece mínima, pero cambia resultados: «productos de 100 pesos o más» es <code>&gt;= 100</code>, y con <code>&gt; 100</code> dejarías fuera los que cuestan exactamente 100.",
+        "WHERE también puede comparar una columna con otra de la misma fila. <code>WHERE costo &gt; precio</code> encontraría productos que se venden con pérdida, y <code>WHERE existencias = 0</code> los agotados. Esta es una de las ideas más útiles del curso: muchas preguntas de negocio son, en el fondo, un filtro bien escrito.",
+        "Una costumbre que separa a quien sabe de quien adivina: <b>revisa si el resultado tiene sentido</b>. Si pides los productos con precio mayor a 100 y aparece uno de 45, algo escribiste mal. Si no aparece ninguno y sabes que hay mochilas caras, también. Antes de mandar un resultado, mira tres o cuatro filas y pregúntate si cumplen la condición que pediste."
+      ],
+      "sql": { "inicial": "SELECT nombre, precio\nFROM productos\nWHERE precio > 100;", "retos": [
+        { "texto": "Muestra el <b>nombre</b> y el <b>precio</b> de los productos que cuestan <b>más de 100</b> pesos.", "solucion": "SELECT nombre, precio FROM productos WHERE precio > 100;", "pista": "WHERE precio > 100", "explica": "Mochila, lonchera, calculadora y otros pasan el filtro." },
+        { "texto": "Muestra el <b>nombre</b> y las <b>existencias</b> de los productos <b>agotados</b> (existencias igual a 0).", "solucion": "SELECT nombre, existencias FROM productos WHERE existencias = 0;", "pista": "Para igualdad se usa un solo signo =.", "explica": "Tres productos están agotados: es la lista que necesita compras." },
+        { "texto": "Muestra el <b>nombre</b> y el <b>sueldo_mensual</b> de los empleados que ganan <b>13 000 o más</b>.", "solucion": "SELECT nombre, sueldo_mensual FROM empleados WHERE sueldo_mensual >= 13000;", "pista": "Usa >= y escribe el número sin comas ni signo de pesos.", "explica": "Con >= entran también quienes ganan exactamente 13 000." },
+        { "texto": "Muestra todas las columnas de los productos cuyo <b>precio es menor que 50</b>.", "solucion": "SELECT * FROM productos WHERE precio < 50;", "pista": "SELECT * FROM productos WHERE precio < 50;", "explica": "Libreta, tarjeta, cuaderno y globo: los productos de impulso." }
+      ]},
+      "comparar": [
+        "«Así no: WHERE precio > '$1,000' (signo de pesos, comas y comillas en un número).»",
+        "«Así sí: WHERE precio > 1000 (los números van limpios: sin comillas, sin comas y sin signo).»"
+      ],
+      "caso": "Caso ficticio: Mauricio, de 31 años, es comprador en una ferretería de Celaya. Su jefe le pide «los productos que están por debajo de 10 piezas para resurtir». Mauricio escribe WHERE existencias < 10 y manda la lista. Al día siguiente el jefe le reclama que faltó el taladro, que tenía exactamente 10 piezas y ya se estaba acabando.",
+      "p": [
+        ["¿Qué condición habría incluido el taladro?", "WHERE existencias <= 10", "WHERE existencias < 10", "WHERE existencias <> 10", "Con <= entran los productos con 10 piezas o menos. El < deja fuera el 10 exacto, y <> traería todos los productos excepto los que tienen 10."],
+        ["¿Qué hábito habría evitado el reclamo?", "Confirmar si «por debajo de 10» incluye el 10 antes de filtrar", "Mandar siempre la tabla completa para que el jefe filtre", "Usar SELECT * para que no falte ninguna columna", "Las peticiones en lenguaje cotidiano son ambiguas en los bordes; una pregunta rápida evita el error. Mandar todo traslada el trabajo, y SELECT * agrega columnas pero no cambia qué filas pasan el filtro."],
+        ["¿Cómo encontrarías productos que se venden por debajo de su costo?", "WHERE precio < costo", "WHERE precio < 'costo'", "WHERE costo = precio", "Se pueden comparar dos columnas de la misma fila. Con comillas, 'costo' sería un texto y no la columna, y el signo igual solo encontraría los que se venden exactamente al costo."]
+      ],
+      "completar": ["Para encontrar las filas distintas de un valor se usa el operador ___.", "<>"],
+      "refl": "Traduce peticiones a filtros. 1) Escribe cuatro peticiones reales o inventadas de tu trabajo que contengan un número (por ejemplo, «facturas de más de 5 000»). 2) Para cada una, escribe la condición WHERE. 3) Marca en cuáles el borde es ambiguo («más de», «hasta», «menos de») y escribe la pregunta que harías para aclararlo. 4) Elige una y describe cómo comprobarías que el resultado tiene sentido.",
+      "modelo": "Modelo: «1) Clientes con saldo de más de 5 000: WHERE saldo > 5000. 2) Pedidos de hasta 3 piezas: WHERE cantidad <= 3. 3) Empleados con menos de un año: WHERE antiguedad_meses < 12. 4) Productos con descuento distinto de cero: WHERE descuento <> 0. Ambiguo: en la 1 preguntaría si un saldo de exactamente 5 000 entra. Comprobación: ordenaría el resultado y revisaría que el saldo más bajo sea mayor a 5 000 y que no falte un cliente que sé que debe mucho.» Es bueno porque anticipa el borde y verifica.",
+      "plantilla": ["Traductor de peticiones a WHERE", "Petición: «[ ]»\nColumna: [ ] · Operador: [= / <> / > / < / >= / <=] · Valor: [ ]\n¿El borde entra? [sí / no / preguntar]\nConsulta:\nSELECT [columnas]\nFROM [tabla]\nWHERE [columna] [operador] [valor];\nComprobación: revisé [3 filas / el valor más bajo y el más alto]"],
+      "clave": ["WHERE deja pasar solo las filas que cumplen la condición.", "La diferencia entre > y >= está en el borde: confirma si el valor exacto entra.", "Mira siempre unas filas del resultado y pregúntate si cumplen lo que pediste."]
+    },
+    {
+      "t": "Textos y fechas: comillas, formatos y búsquedas con LIKE",
+      "obj": "Filtrar por textos y fechas con el formato correcto y buscar coincidencias parciales con LIKE y sus comodines.",
+      "texto": [
+        "Para filtrar texto, el valor va entre comillas simples: <code>WHERE ciudad = 'Monterrey'</code>. El texto debe coincidir completo, letra por letra; un espacio de más o una tilde distinta hacen que no aparezca. En SQLite y PostgreSQL, <code>=</code> distingue mayúsculas: <code>'puebla'</code> no es igual a <code>'Puebla'</code>; en MySQL, con la configuración más común, no las distingue. Lo más seguro es escribir el texto tal como está guardado.",
+        "Las <b>fechas</b> en la base de práctica se guardan como texto con el formato <b>AAAA-MM-DD</b>: el 15 de marzo de 2026 es <code>'2026-03-15'</code>. Ese formato es el estándar internacional (ISO 8601) y tiene una ventaja enorme: ordenado como texto, también queda ordenado en el tiempo. Por eso <code>WHERE fecha &gt;= '2026-04-01'</code> trae los pedidos desde abril. Nunca escribas fechas como 15/03/2026 dentro de una consulta: en un sistema puede leerse como 3 de mayo de 2026 y en otro dar error.",
+        "Cuando no sabes el texto completo usas <b>LIKE</b> con comodines. El signo <code>%</code> significa «cualquier cantidad de caracteres» y el guion bajo <code>_</code> significa «exactamente un carácter». <code>WHERE nombre LIKE 'Cuaderno%'</code> trae lo que empieza con Cuaderno; <code>LIKE '%caja%'</code>, lo que contiene caja en cualquier parte; <code>LIKE '%@correo.mx'</code>, los correos de ese dominio.",
+        "Ojo con dos detalles. En SQLite y MySQL, LIKE normalmente no distingue mayúsculas en letras sin acento; en PostgreSQL sí las distingue y existe <code>ILIKE</code> para ignorarlas. Y LIKE con <code>%</code> al inicio obliga a revisar toda la tabla, lo que en tablas gigantes es lento. Para empezar no te preocupes por la velocidad, pero recuerda que buscar con <code>=</code> es más preciso cuando sabes el valor exacto."
+      ],
+      "sql": { "inicial": "SELECT nombre, ciudad\nFROM clientes\nWHERE ciudad = 'Monterrey';", "retos": [
+        { "texto": "Muestra el <b>nombre</b> y la <b>ciudad</b> de los clientes de <b>Guadalajara</b>.", "solucion": "SELECT nombre, ciudad FROM clientes WHERE ciudad = 'Guadalajara';", "pista": "El texto va entre comillas simples.", "explica": "Dos clientes son de Guadalajara." },
+        { "texto": "Muestra todas las columnas de los pedidos con <b>estatus</b> igual a <b>cancelado</b>.", "solucion": "SELECT * FROM pedidos WHERE estatus = 'cancelado';", "pista": "El estatus está guardado en minúsculas.", "explica": "Dos pedidos cancelados: vale la pena saber por qué." },
+        { "texto": "Muestra el <b>id</b> y la <b>fecha</b> de los pedidos hechos <b>desde el 1 de mayo de 2026</b> (incluido).", "solucion": "SELECT id, fecha FROM pedidos WHERE fecha >= '2026-05-01';", "pista": "Formato AAAA-MM-DD entre comillas: '2026-05-01'.", "explica": "Las fechas en formato AAAA-MM-DD se comparan como cualquier valor." },
+        { "texto": "Muestra el <b>nombre</b> de los productos cuyo nombre <b>empieza con Cuaderno</b>.", "solucion": "SELECT nombre FROM productos WHERE nombre LIKE 'Cuaderno%';", "pista": "LIKE 'Cuaderno%': el % va al final.", "explica": "El % al final significa «y luego lo que sea»." },
+        { "texto": "Muestra el <b>nombre</b> y el <b>correo</b> de los clientes cuyo nombre <b>contiene «Cr»</b> en cualquier parte, por ejemplo Cruz.", "solucion": "SELECT nombre, correo FROM clientes WHERE nombre LIKE '%Cr%';", "pista": "Pon % antes y después del texto.", "explica": "Con % de los dos lados buscas el texto en cualquier posición." }
+      ]},
+      "comparar": [
+        "«Así no: WHERE fecha >= '01/05/2026' (formato que cada sistema puede leer distinto).»",
+        "«Así sí: WHERE fecha >= '2026-05-01' (año, mes y día: el formato estándar que no se presta a confusión).»"
+      ],
+      "caso": "Caso ficticio: Diana, de 27 años, coordina el call center de una aseguradora en Hermosillo. Necesita la lista de clientes con correo del dominio de una empresa con la que firmaron convenio, pero en la base los correos están escritos completos, como juan.perez@empresa-convenio.mx. Escribe WHERE correo = 'empresa-convenio.mx' y no obtiene ninguna fila.",
+      "p": [
+        ["¿Qué condición le sirve a Diana?", "WHERE correo LIKE '%@empresa-convenio.mx'", "WHERE correo = '%@empresa-convenio.mx%' (con igual)", "WHERE correo LIKE 'empresa-convenio.mx'", "LIKE con % al inicio encuentra los correos que terminan en ese dominio. Con = el % se toma literal y no funciona como comodín, y LIKE sin % exige que el correo sea exactamente ese texto."],
+        ["¿Por qué no obtuvo filas con el signo igual?", "Porque = exige que el texto completo coincida", "Porque los correos no se pueden filtrar con WHERE", "Porque faltó escribir el dominio en mayúsculas", "El signo igual compara el valor completo; ningún correo es solo el dominio. Los textos sí se filtran con WHERE, y las mayúsculas no eran el problema."],
+        ["¿Qué hace el guion bajo en LIKE '_ana'?", "Representa exactamente un carácter, como en Jana o Dana", "Representa cualquier cantidad de caracteres, incluso ninguno", "Busca la palabra con un espacio en blanco antes", "El guion bajo vale por un solo carácter. El que vale por cualquier cantidad es %, y el espacio no tiene nada que ver con este comodín."]
+      ],
+      "completar": ["El comodín ___ en LIKE significa cualquier cantidad de caracteres.", "%"],
+      "relacionar": [
+        ["LIKE 'Mochila%'", "Empieza con Mochila"],
+        ["LIKE '%térmica'", "Termina con térmica"],
+        ["LIKE '%regalo%'", "Contiene regalo en cualquier parte"],
+        ["'2026-03-15'", "15 de marzo de 2026"],
+        ["LIKE '_ara'", "Sara, Lara o Tara"]
+      ],
+      "refl": "Diseña búsquedas de texto. 1) Escribe tres búsquedas que harías en una tabla de tu trabajo con nombres o descripciones (por ejemplo, todos los productos de una marca, los correos de un dominio, los folios que empiezan con una serie). 2) Escribe la condición con LIKE para cada una y explica dónde pusiste el % y por qué. 3) Escribe un filtro de fechas para «el mes pasado» con dos fechas en formato AAAA-MM-DD. 4) Anota un riesgo de cada búsqueda: qué podría colarse o quedarse fuera.",
+      "modelo": "Modelo: «1) Folios de la serie A: WHERE folio LIKE 'A-%' (empieza con A-). 2) Clientes de un dominio: WHERE correo LIKE '%@constructora.mx' (termina). 3) Productos con la palabra tornillo: WHERE descripcion LIKE '%tornillo%' (en cualquier parte). Fechas del mes pasado: WHERE fecha >= '2026-11-01' AND fecha <= '2026-11-30'. Riesgos: en la 3 se cuela «tornillería» si existe; en la 2 se queda fuera quien escribió el correo con mayúsculas en un sistema que las distingue.» Es bueno porque piensa en lo que se cuela y lo que se pierde.",
+      "plantilla": ["Búsquedas de texto y fechas", "Empieza con:   WHERE [columna] LIKE '[texto]%'\nTermina con:   WHERE [columna] LIKE '%[texto]'\nContiene:      WHERE [columna] LIKE '%[texto]%'\nUn carácter:   WHERE [columna] LIKE '_[texto]'\nDesde fecha:   WHERE fecha >= 'AAAA-MM-DD'\nRiesgo de esta búsqueda: [qué se cuela / qué se queda fuera]"],
+      "clave": ["Textos y fechas van entre comillas simples; los números, sin comillas.", "Escribe las fechas como AAAA-MM-DD: es el formato que no se confunde.", "LIKE con % y _ busca coincidencias parciales; = exige el texto completo."]
+    },
+    {
+      "t": "Varias condiciones: AND, OR, NOT, IN y BETWEEN",
+      "obj": "Combinar condiciones con AND, OR y NOT usando paréntesis, y simplificar filtros con IN y BETWEEN.",
+      "texto": [
+        "Las preguntas reales suelen tener más de una condición: «pedidos en línea que siguen pendientes», «productos de Arte o de Regalos». Con <b>AND</b> la fila debe cumplir <b>las dos</b> condiciones: <code>WHERE canal = 'en línea' AND estatus = 'pendiente'</code>. Con <b>OR</b> basta con que cumpla <b>una</b>: <code>WHERE categoria = 'Arte' OR categoria = 'Regalos'</code>. Una forma de recordarlo: AND achica el resultado y OR lo agranda.",
+        "Cuando mezclas AND y OR, el orden importa. SQL resuelve primero los AND y después los OR, igual que en matemáticas se multiplica antes de sumar. Por eso <code>WHERE categoria = 'Arte' OR categoria = 'Regalos' AND precio &gt; 100</code> no significa lo que parece: trae todo Arte, sin importar el precio, más los Regalos caros. Para decir «de Arte o Regalos, y además caros», usa paréntesis: <code>WHERE (categoria = 'Arte' OR categoria = 'Regalos') AND precio &gt; 100</code>. Regla práctica: si mezclas AND y OR, pon paréntesis siempre.",
+        "Dos atajos hacen los filtros más cortos y claros. <b>IN</b> reemplaza varios OR sobre la misma columna: <code>WHERE ciudad IN ('Puebla', 'Oaxaca', 'Mérida')</code>. <b>BETWEEN</b> define un rango que <b>incluye</b> los dos extremos: <code>WHERE precio BETWEEN 50 AND 100</code> equivale a <code>precio &gt;= 50 AND precio &lt;= 100</code>. Con fechas es muy útil: <code>WHERE fecha BETWEEN '2026-03-01' AND '2026-03-31'</code>.",
+        "<b>NOT</b> invierte una condición: <code>WHERE NOT estatus = 'cancelado'</code>, <code>WHERE ciudad NOT IN ('Monterrey', 'Saltillo')</code> o <code>WHERE nombre NOT LIKE '%caja%'</code>. Úsalo cuando sea más fácil describir lo que no quieres. Y una advertencia para fechas con hora: si una columna guarda fecha y hora, un BETWEEN que termina en '2026-03-31' puede dejar fuera lo ocurrido ese día después de las 00:00; en ese caso es más seguro usar <code>fecha &lt; '2026-04-01'</code>."
+      ],
+      "sql": { "inicial": "SELECT id, canal, estatus\nFROM pedidos\nWHERE canal = 'en línea' AND estatus = 'pendiente';", "retos": [
+        { "texto": "Muestra <b>id</b>, <b>canal</b> y <b>estatus</b> de los pedidos <b>en línea</b> que están <b>pendientes</b>.", "solucion": "SELECT id, canal, estatus FROM pedidos WHERE canal = 'en línea' AND estatus = 'pendiente';", "pista": "Dos condiciones unidas con AND. El canal se escribe 'en línea', con acento.", "explica": "AND exige que se cumplan las dos condiciones." },
+        { "texto": "Muestra <b>nombre</b> y <b>categoria</b> de los productos de las categorías <b>Arte</b> o <b>Regalos</b>, usando <b>IN</b>.", "solucion": "SELECT nombre, categoria FROM productos WHERE categoria IN ('Arte', 'Regalos');", "pista": "WHERE categoria IN ('Arte', 'Regalos')", "explica": "IN es un OR abreviado sobre la misma columna.", "requiere": "IN" },
+        { "texto": "Muestra <b>nombre</b>, <b>categoria</b> y <b>precio</b> de los productos de <b>Arte o Regalos</b> que además cuestan <b>más de 100</b>.", "solucion": "SELECT nombre, categoria, precio FROM productos WHERE (categoria = 'Arte' OR categoria = 'Regalos') AND precio > 100;", "pista": "Pon entre paréntesis la parte del OR y luego AND precio > 100.", "explica": "Sin paréntesis habrían salido todos los de Arte, aunque fueran baratos." },
+        { "texto": "Muestra <b>id</b> y <b>fecha</b> de los pedidos de <b>marzo de 2026</b> usando <b>BETWEEN</b>.", "solucion": "SELECT id, fecha FROM pedidos WHERE fecha BETWEEN '2026-03-01' AND '2026-03-31';", "pista": "BETWEEN '2026-03-01' AND '2026-03-31'", "explica": "BETWEEN incluye los dos extremos del rango.", "requiere": "BETWEEN" },
+        { "texto": "Muestra <b>nombre</b> y <b>ciudad</b> de los clientes que <b>no</b> son de Monterrey <b>ni</b> de Guadalajara.", "solucion": "SELECT nombre, ciudad FROM clientes WHERE ciudad NOT IN ('Monterrey', 'Guadalajara');", "pista": "NOT IN con las dos ciudades.", "explica": "NOT IN deja fuera todos los valores de la lista." }
+      ]},
+      "comparar": [
+        "«Así no: WHERE categoria = 'Arte' OR categoria = 'Regalos' AND precio > 100 (el AND se resuelve primero y el resultado engaña).»",
+        "«Así sí: WHERE (categoria = 'Arte' OR categoria = 'Regalos') AND precio > 100 (los paréntesis dicen exactamente lo que quieres).»"
+      ],
+      "caso": "Caso ficticio: Gerardo, de 42 años, es gerente de una cadena de ópticas en Querétaro. Pide a su analista los clientes de Querétaro o de San Juan del Río que compraron más de 3 000 pesos, para invitarlos a un evento. Recibe 400 nombres, muchos con compras de 200 pesos, y se le ocurre que la invitación costaría el triple de lo planeado.",
+      "p": [
+        ["¿Qué error probable cometió el analista?", "Mezcló OR y AND sin paréntesis", "Usó IN en lugar de escribir dos OR", "Escribió las ciudades entre comillas simples", "Sin paréntesis, el AND solo se aplicó a San Juan del Río y entraron todos los de Querétaro. IN habría sido incluso mejor, y las comillas en los textos son correctas."],
+        ["¿Cuál es la condición correcta para Gerardo?", "WHERE ciudad IN ('Querétaro', 'San Juan del Río') AND total > 3000", "WHERE ciudad = 'Querétaro' OR ciudad = 'San Juan del Río' AND total > 3000", "WHERE ciudad IN ('Querétaro', 'San Juan del Río') OR total > 3000", "IN agrupa las dos ciudades y el AND aplica el monto a ambas. La segunda repite el error, y la tercera traería a cualquier cliente con más de 3 000, de cualquier ciudad."],
+        ["¿Qué incluye BETWEEN 1000 AND 3000?", "Los valores de 1000 a 3000, con los dos extremos", "Los valores entre 1000 y 3000, sin los extremos", "Solo los valores 1000 y 3000 exactos, sin los intermedios", "BETWEEN es inclusivo: equivale a >= 1000 AND <= 3000. No excluye los extremos ni se limita a ellos."]
+      ],
+      "completar": ["Si mezclas AND y OR en una condición, usa siempre ___ para decir qué va junto.", "paréntesis"],
+      "refl": "Construye un filtro de varias condiciones paso a paso. 1) Escribe una petición real con al menos tres condiciones (por ejemplo, «clientes de dos ciudades, que compraron este año y que no estén dados de baja»). 2) Separa cada condición en un renglón. 3) Decide cuáles van con AND, cuáles con OR y dónde van los paréntesis. 4) Simplifica con IN, BETWEEN o NOT donde se pueda. 5) Explica con una fila de ejemplo por qué entra y con otra por qué no entra.",
+      "modelo": "Modelo: «Petición: pacientes de Celaya o Irapuato, con cita entre enero y marzo, que no hayan cancelado. Condiciones: ciudad en dos valores; fecha en un rango; estatus distinto de cancelada. WHERE ciudad IN ('Celaya', 'Irapuato') AND fecha BETWEEN '2026-01-01' AND '2026-03-31' AND estatus <> 'cancelada'. Entra: paciente de Irapuato con cita el 10 de febrero, asistida. No entra: paciente de Celaya con cita el 5 de abril, porque está fuera del rango.» Es bueno porque cada condición es visible y se prueba con ejemplos.",
+      "plantilla": ["Filtro de varias condiciones", "Petición: «[ ]»\nCondición A: [ ]\nCondición B: [ ]\nCondición C: [ ]\nSe combinan así: [A AND (B OR C) / …]\nWHERE [columna] IN ([valor], [valor])\n  AND [columna] BETWEEN [inicio] AND [fin]\n  AND [columna] <> [valor]\nFila que entra y por qué: [ ]\nFila que no entra y por qué: [ ]"],
+      "clave": ["AND exige todas las condiciones (achica el resultado); OR basta con una (lo agranda).", "Si mezclas AND y OR, usa paréntesis: SQL resuelve primero los AND.", "IN abrevia varios OR sobre la misma columna y BETWEEN incluye los dos extremos."]
+    },
+    {
+      "t": "Los datos que faltan: NULL, IS NULL e IS NOT NULL",
+      "obj": "Reconocer los valores vacíos (NULL), filtrarlos correctamente con IS NULL e IS NOT NULL y entender por qué = NULL no funciona.",
+      "texto": [
+        "En casi toda base de datos real hay datos que faltan: un cliente que no dio correo, un pedido sin fecha de entrega, un empleado sin jefe porque es la directora. SQL representa esa ausencia con <b>NULL</b>, que significa «desconocido» o «sin valor». NULL no es cero ni es un texto vacío: un producto con existencias 0 sí tiene un dato (no hay piezas); un cliente con celular NULL simplemente no tiene dato registrado.",
+        "Aquí está la trampa más famosa de SQL: <b>no puedes comparar con NULL usando el signo igual</b>. <code>WHERE correo = NULL</code> no devuelve nada, aunque haya clientes sin correo. La razón es que NULL es desconocido, y comparar algo con un desconocido da como resultado otro desconocido, no verdadero. Para preguntar por valores vacíos existe una forma especial: <code>WHERE correo IS NULL</code>, y su contraria, <code>WHERE correo IS NOT NULL</code>.",
+        "Los NULL también afectan otros filtros sin que lo notes. Si escribes <code>WHERE ciudad &lt;&gt; 'Puebla'</code>, los clientes sin ciudad registrada no aparecen, porque no se sabe si son o no de Puebla. Si necesitas incluirlos, dilo explícitamente: <code>WHERE ciudad &lt;&gt; 'Puebla' OR ciudad IS NULL</code>. Es un detalle que separa un reporte confiable de uno que «pierde» filas sin explicación.",
+        "Saber dónde hay NULL es información valiosa: te dice qué tan completa es tu base. Antes de una campaña de correo conviene saber cuántos clientes no tienen correo; antes de mandar mensajes por WhatsApp, cuántos no tienen celular. En la lección siguiente del curso aprenderás a contarlos; por ahora, aprende a encontrarlos. Y cuando captures datos, recuerda que un campo que se queda en blanco hoy es un NULL que alguien tendrá que resolver mañana."
+      ],
+      "sql": { "inicial": "SELECT nombre, correo\nFROM clientes\nWHERE correo = NULL;", "retos": [
+        { "texto": "Ejecuta la consulta de ejemplo y observa que no devuelve nada. Corrígela para que muestre <b>nombre</b> y <b>correo</b> de los clientes <b>sin correo</b>.", "solucion": "SELECT nombre, correo FROM clientes WHERE correo IS NULL;", "pista": "Cambia = NULL por IS NULL.", "explica": "Tres clientes no tienen correo: con = NULL nunca los habrías visto.", "requiere": "IS NULL" },
+        { "texto": "Muestra <b>nombre</b> y <b>celular</b> de los clientes que <b>sí tienen celular</b> registrado.", "solucion": "SELECT nombre, celular FROM clientes WHERE celular IS NOT NULL;", "pista": "IS NOT NULL", "explica": "Esta sería la lista para una campaña por WhatsApp (con su consentimiento)." },
+        { "texto": "Muestra <b>nombre</b> y <b>puesto</b> del empleado que <b>no tiene jefe</b> (jefe_id vacío).", "solucion": "SELECT nombre, puesto FROM empleados WHERE jefe_id IS NULL;", "pista": "La columna es jefe_id.", "explica": "La gerente general no reporta a nadie dentro de la tabla." },
+        { "texto": "Muestra <b>nombre</b>, <b>correo</b> y <b>celular</b> de los clientes a los que <b>les falta al menos uno</b> de los dos datos de contacto.", "solucion": "SELECT nombre, correo, celular FROM clientes WHERE correo IS NULL OR celular IS NULL;", "pista": "Dos condiciones IS NULL unidas con OR.", "explica": "Estos clientes necesitan que alguien actualice sus datos." }
+      ]},
+      "comparar": [
+        "«Así no: WHERE celular = NULL (nunca es verdadero: el resultado sale vacío y crees que todos tienen celular).»",
+        "«Así sí: WHERE celular IS NULL (la forma correcta de preguntar por un dato que falta).»"
+      ],
+      "caso": "Caso ficticio: Paulina, de 36 años, es responsable de mercadotecnia en un gimnasio de Mérida. Antes de lanzar una campaña por correo, consulta WHERE correo = NULL para ver cuántos socios no tienen correo; la consulta no devuelve nada y concluye que todos lo tienen. La campaña llega solo a dos tercios de los socios y su jefe le pregunta por qué.",
+      "p": [
+        ["¿Por qué la consulta de Paulina no devolvió filas?", "Porque comparar con NULL usando = nunca da verdadero", "Porque todos los socios sí tenían correo registrado", "Porque NULL solo existe en columnas de números y no en textos", "NULL significa desconocido y = NULL siempre resulta desconocido, así que ninguna fila pasa. El resultado de la campaña muestra que sí faltaban correos, y NULL puede estar en columnas de cualquier tipo."],
+        ["¿Qué consulta habría dado la respuesta correcta?", "SELECT nombre FROM socios WHERE correo IS NULL;", "SELECT nombre FROM socios WHERE correo = '';", "SELECT nombre FROM socios WHERE correo = 0;", "IS NULL encuentra los valores ausentes. Comparar con un texto vacío solo encuentra correos capturados como cadena vacía, que es otra cosa, y comparar con 0 no tiene sentido en un texto."],
+        ["Un producto tiene existencias 0 y otro tiene existencias NULL. ¿Qué significa?", "El primero se agotó; del segundo no se sabe cuántas piezas hay", "Los dos están agotados y deben resurtirse por igual", "El segundo tiene más piezas que el primero", "Cero es un dato (no hay piezas); NULL es la falta de dato. Tratarlos igual lleva a decisiones equivocadas, y NULL no es mayor ni menor que nada."]
+      ],
+      "completar": ["Para encontrar las filas a las que les falta un dato se escribe WHERE columna IS ___.", "NULL"],
+      "relacionar": [
+        ["NULL", "Dato desconocido o no registrado"],
+        ["0", "Un número conocido: cero"],
+        ["IS NULL", "Encuentra los datos que faltan"],
+        ["IS NOT NULL", "Encuentra los datos que sí están"],
+        ["= NULL", "Nunca devuelve filas"]
+      ],
+      "refl": "Haz un diagnóstico de datos faltantes. 1) Elige una tabla de tu trabajo o la de clientes de Papelería Colibrí. 2) Enumera las columnas donde un dato faltante causaría un problema y describe ese problema (no se puede cobrar, no se puede contactar, etc.). 3) Escribe la consulta con IS NULL que encontraría cada caso. 4) Propón una regla de captura para que no vuelva a pasar. 5) Escribe qué harías con los registros que ya tienen datos faltantes.",
+      "modelo": "Modelo: «Tabla: proveedores. Columnas críticas: RFC (sin él no se puede facturar), correo (no llegan órdenes de compra), cuenta bancaria (no se puede pagar). Consultas: WHERE rfc IS NULL; WHERE correo IS NULL; WHERE cuenta_clabe IS NULL. Regla: el sistema no deja guardar un proveedor sin RFC ni correo. Con los existentes: lista semanal para que compras los complete, empezando por los proveedores con pagos próximos.» Es bueno porque conecta cada NULL con su consecuencia y propone prevenir.",
+      "plantilla": ["Diagnóstico de datos faltantes", "Tabla: [ ]\nColumna crítica: [ ] — problema si falta: [ ]\nConsulta: SELECT [id], [nombre] FROM [tabla] WHERE [columna] IS NULL;\nColumna crítica: [ ] — problema si falta: [ ]\nConsulta: SELECT [id], [nombre] FROM [tabla] WHERE [columna] IS NULL;\nRegla de captura para prevenir: [ ]\nPlan para los registros existentes: [quién, cuándo, en qué orden]"],
+      "clave": ["NULL es un dato desconocido: no es cero ni texto vacío.", "Pregunta por datos faltantes con IS NULL o IS NOT NULL; = NULL nunca funciona.", "Las condiciones con <> dejan fuera los NULL: si los necesitas, inclúyelos con OR … IS NULL."]
+    }
+  ],
+  "reto": {
+    "texto": "Papelería Colibrí prepara su temporada de regreso a clases y te pide cinco listas. En 15 minutos escribe en papel cada petición como condición: productos de las categorías Cuadernos, Escritura y Mochilas con menos de 30 piezas; productos agotados; pedidos pendientes de cualquier canal; clientes sin correo o sin celular; y pedidos de febrero a abril que no fueron cancelados. En 45 minutos escribe y prueba cada consulta en el ejercicio libre del laboratorio, revisando tres filas de cada resultado. En 20 minutos anota en cada una qué borde o qué NULL podría engañarte. En 10 minutos escribe un mensaje breve para la dueña con lo que encontraste.",
+    "entregable": "Cinco consultas con WHERE que funcionan, cada una con su comentario, una nota de riesgos (bordes y NULL) y un mensaje de cinco renglones para la dueña con los hallazgos.",
+    "criterios": "Revisa: cada consulta responde exactamente su petición; los filtros que mezclan AND y OR llevan paréntesis; las fechas están en formato AAAA-MM-DD y los textos entre comillas simples; los datos faltantes se buscan con IS NULL; y el mensaje dice qué hacer, no solo qué hay."
+  },
+  "lab": {
+    "t": "La temporada de regreso a clases",
+    "obj": "Combinar filtros de números, textos, fechas, varias condiciones y NULL para preparar una temporada de ventas.",
+    "esc": "<b>Leticia</b> quiere que Papelería Colibrí llegue preparada al regreso a clases. Te pide revisar qué productos hay que resurtir, qué pedidos siguen abiertos y a qué clientes se les puede avisar de las promociones.",
+    "sql": { "rotulo": "Prepara la temporada con filtros", "inicial": "SELECT nombre, categoria, existencias\nFROM productos\nWHERE ", "retos": [
+      { "texto": "Productos de <b>Cuadernos, Escritura o Mochilas</b> con <b>menos de 30</b> existencias: muestra <b>nombre</b>, <b>categoria</b> y <b>existencias</b>.", "solucion": "SELECT nombre, categoria, existencias FROM productos WHERE categoria IN ('Cuadernos', 'Escritura', 'Mochilas') AND existencias < 30;", "pista": "IN para las tres categorías y AND para las existencias.", "explica": "Esta es la lista para compras." },
+      { "texto": "Pedidos <b>pendientes</b>: muestra <b>id</b>, <b>fecha</b> y <b>canal</b>.", "solucion": "SELECT id, fecha, canal FROM pedidos WHERE estatus = 'pendiente';", "pista": "WHERE estatus = 'pendiente'", "explica": "Seis pedidos que alguien debe cerrar." },
+      { "texto": "Clientes con <b>correo registrado</b> que sean de <b>Querétaro o Puebla</b>: muestra <b>nombre</b>, <b>ciudad</b> y <b>correo</b>.", "solucion": "SELECT nombre, ciudad, correo FROM clientes WHERE ciudad IN ('Querétaro', 'Puebla') AND correo IS NOT NULL;", "pista": "IN para las ciudades y IS NOT NULL para el correo.", "explica": "Solo a ellos les puede llegar la promoción por correo." },
+      { "texto": "Pedidos de <b>febrero a abril de 2026</b> que <b>no</b> fueron cancelados: muestra <b>id</b>, <b>fecha</b> y <b>estatus</b>.", "solucion": "SELECT id, fecha, estatus FROM pedidos WHERE fecha BETWEEN '2026-02-01' AND '2026-04-30' AND estatus <> 'cancelado';", "pista": "BETWEEN para las fechas y <> para el estatus.", "explica": "Es la base para comparar la temporada pasada." }
+    ]},
+    "e": [
+      ["Escena 1: Leticia te dice: «Quiero saber qué cuadernos, plumas y mochilas se están acabando».", "Consigna: escribe la condición WHERE que usarías, explica qué número tomaste como «se están acabando» y la pregunta que le harías a Leticia para confirmarlo."],
+      ["Escena 2: Al revisar los pedidos, ves que hay pendientes de los tres canales y uno tiene más de una semana.", "Consigna: escribe la consulta para listar los pendientes del más antiguo al más reciente (puedes intuir cómo ordenar; lo verás a fondo en el módulo 3) y redacta un mensaje para el equipo de entregas."],
+      ["Escena 3: Leticia quiere mandar promociones por correo a sus clientes de Querétaro y Puebla, pero sospecha que no todos tienen correo.", "Consigna: escribe dos consultas: la de quienes sí pueden recibir el correo y la de quienes no tienen correo, y propone qué hacer con los segundos."],
+      ["Escena 4: Un vendedor escribe WHERE ciudad = 'Puebla' OR ciudad = 'Querétaro' AND correo IS NOT NULL y obtiene un cliente sin correo en la lista.", "Consigna: explícale en cuatro líneas qué pasó y escribe la versión corregida de dos maneras: con paréntesis y con IN."]
+    ],
+    "p": [
+      ["¿Por qué apareció un cliente sin correo en la consulta del vendedor?", "El AND solo se aplicó a Querétaro y entró todo Puebla", "Porque IS NOT NULL no funciona con textos", "Porque las ciudades estaban escritas con acento", "Sin paréntesis el AND se resuelve primero y la condición de correo queda pegada solo a Querétaro. IS NOT NULL funciona con cualquier tipo, y los acentos estaban bien escritos."],
+      ["Para la promoción por correo, ¿qué filtro de contacto es correcto?", "correo IS NOT NULL", "correo <> NULL", "correo = 'NULL'", "IS NOT NULL es la forma de pedir que el dato exista. <> NULL nunca es verdadero, y 'NULL' entre comillas buscaría el texto literal NULL."],
+      ["¿Qué incluye fecha BETWEEN '2026-02-01' AND '2026-04-30'?", "Todos los días de febrero, marzo y abril", "Febrero y marzo, pero no el 30 de abril", "Solo los pedidos del 1 de febrero y del 30 de abril", "BETWEEN incluye los dos extremos y todo lo que hay entre ellos. No deja fuera el último día ni se limita a los extremos."]
+    ],
+    "pl": ["Checklist de un filtro confiable", "Petición en palabras: [ ]\n☐ Números sin comillas ni comas\n☐ Textos y fechas entre comillas simples\n☐ Fechas en formato AAAA-MM-DD\n☐ Paréntesis si mezclo AND y OR\n☐ Datos faltantes con IS NULL / IS NOT NULL\n☐ ¿Los bordes entran? (>, >=, BETWEEN)\n☐ Revisé tres filas del resultado\nConsulta final: [ ]"]
+  },
+  "quiz": [
+    ["Una tienda quiere los productos que cuestan 200 pesos o más. ¿Qué condición es correcta?", "WHERE precio >= 200", "WHERE precio > 200", "WHERE precio => '200'", "WHERE precio = 200 OR MORE"],
+    ["¿Cuál es la forma correcta de escribir el 7 de agosto de 2026 en una condición?", "'2026-08-07'", "'07/08/2026'", "2026-08-07", "'7 de agosto de 2026'"],
+    ["Un analista busca clientes cuyo apellido termina en «ez». ¿Qué condición usa?", "WHERE apellido LIKE '%ez'", "WHERE apellido LIKE 'ez%'", "WHERE apellido = '%ez'", "WHERE apellido LIKE '_ez_'"],
+    ["¿Qué devuelve WHERE ciudad = 'Puebla' OR ciudad = 'Cholula' AND compras > 5?", "Todos los de Puebla y solo los de Cholula con más de 5 compras", "Solo clientes de Puebla y Cholula con más de 5 compras", "Clientes de cualquier ciudad con más de 5 compras", "Ningún cliente, porque la condición está mal escrita"],
+    ["¿Qué condición equivale a WHERE estado = 'Jalisco' OR estado = 'Colima' OR estado = 'Nayarit'?", "WHERE estado IN ('Jalisco', 'Colima', 'Nayarit')", "WHERE estado BETWEEN 'Jalisco' AND 'Nayarit'", "WHERE estado LIKE 'Jalisco%Colima%Nayarit'", "WHERE estado = ('Jalisco', 'Colima', 'Nayarit', 'Jalisco')"],
+    ["Una coordinadora quiere los empleados que no tienen fecha de baja registrada. ¿Qué escribe?", "WHERE fecha_baja IS NULL", "WHERE fecha_baja = NULL", "WHERE fecha_baja = 0", "WHERE fecha_baja <> '' AND fecha_baja <> 0"],
+    ["¿Por qué WHERE ciudad <> 'Puebla' no muestra a los clientes sin ciudad registrada?", "Porque con NULL la comparación no es verdadera ni falsa", "Porque <> solo funciona con números", "Porque los clientes sin ciudad se borran solos al consultar la tabla", "Porque Puebla está escrita con mayúscula"],
+    ["Un jefe pide «pedidos entre 500 y 1 000 pesos, incluidos». ¿Qué condición es correcta?", "WHERE total BETWEEN 500 AND 1000", "WHERE total > 500 AND total < 1000", "WHERE total BETWEEN '500' AND '1,000'", "WHERE total IN (500, 1000)"],
+    ["¿Qué hace AND frente a OR en el tamaño del resultado?", "AND lo achica porque exige todas las condiciones", "AND lo agranda porque suma las condiciones", "Los dos dan siempre el mismo número de filas", "AND solo sirve con números y OR con textos"],
+    ["En PostgreSQL, una búsqueda con LIKE 'mochila%' no encuentra «Mochila escolar». ¿Qué explica la diferencia?", "En PostgreSQL LIKE distingue mayúsculas; existe ILIKE", "En PostgreSQL el comodín % no existe", "PostgreSQL no permite buscar textos", "Faltó escribir la condición entre paréntesis"]
+  ]
+}
+] }

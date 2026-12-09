@@ -40,6 +40,8 @@ const P5 = (q, d, n) => { req(Array.isArray(q) && q.length === 5, d + ': pregunt
     req(Array.isArray(l.p) && l.p.length >= 3, e + ': 3+ preguntas'); (l.p || []).forEach((q, k) => { P5(q, e + 'P' + (k + 1), 3); req(q[4] && q[4].length > 20, e + ': explica en pregunta ' + (k + 1)); });
     req(Array.isArray(l.completar) && /___/.test(l.completar[0]) && l.completar[1], e + ': completar [frase con ___, respuesta]');
     if (l.relacionar) { req(l.relacionar.length >= 4 && new Set(l.relacionar.map(p => p[1])).size === l.relacionar.length, e + ': relacionar 4+ pares, derechas distintas'); }
+    if (l.sql) { req(S.base, e + ': sql requiere «base» en meta.json'); const R = Array.isArray(l.sql) ? l.sql : l.sql.retos; req(Array.isArray(R) && R.length >= 2, e + ': sql con 2+ retos');
+      (R || []).forEach((r, k) => req(r.texto && r.solucion && r.pista, e + ': sql reto ' + (k + 1) + ' {texto, solucion, pista}')); }
     req(l.refl && l.refl.length > 60, e + ': refl'); req(l.modelo && l.modelo.length > 120, e + ': modelo'); req(Array.isArray(l.plantilla) && l.plantilla.length === 2, e + ': plantilla'); req(Array.isArray(l.clave) && l.clave.length >= 2, e + ': clave');
   });
   req(m.lecciones && m.lecciones.filter(l => l.relacionar).length >= 1, d + ': al menos un relacionar por módulo');
@@ -72,6 +74,8 @@ const modulos = S.modulos.map((m, i) => {
     }
     if (j === 0) B.push({ tipo: 'imagen', url: recursos + '/visuales/' + mid + '.svg', pie: 'Mapa del módulo: ' + m.lecciones.map(x => x.t).join('; ') + '.' });
     B.push({ tipo: 'texto', texto: l.texto.map(p => '<p>' + p + '</p>').join('') });
+    if (l.sql) { const X = Array.isArray(l.sql) ? { retos: l.sql } : l.sql;
+      B.push({ tipo: 'sql', rotulo: X.rotulo || 'Pruébalo con SQL real', base: S.base, inicial: X.inicial || '', retos: X.retos }); }
     B.push({ tipo: 'comparar', titulo: 'Cómo se ve en la vida real', mal: l.comparar[0], bien: l.comparar[1] });
     B.push({ tipo: 'destacado', texto: l.caso });
     B.push({ tipo: 'practica', rotulo: 'Decide y contrasta', preguntas: l.p.map(q => ({ ...preg(q, 3), pista: 'Revisa el caso: ¿qué haría una persona informada y respetuosa en esa situación?' })) });
@@ -93,6 +97,7 @@ const modulos = S.modulos.map((m, i) => {
     return { id: mid + '-l' + (j + 1), titulo: l.t, objetivo: l.obj, bloques: B, minutosEstimados: j === 3 ? 150 : 45 };
   });
   const L = m.lab, lb = [{ tipo: 'destacado', texto: L.esc }];
+  if (L.sql) lb.push({ tipo: 'sql', rotulo: L.sql.rotulo || 'Resuélvelo en la base de datos', base: S.base, inicial: L.sql.inicial || '', retos: L.sql.retos });
   L.e.forEach(([esc, cons], k) => { lb.push({ tipo: 'texto', texto: '<p><b>' + (final ? 'Parte ' : 'Escena ') + (k + 1) + ' — </b>' + esc + '</p>' });
     lb.push({ tipo: 'reflexion', rotulo: (final ? 'Tu entrega — parte ' : 'Tu respuesta — escena ') + (k + 1), pregunta: cons,
       ayuda: final ? 'Hazlo sobre un caso real o que conozcas bien. Guarda tu texto: al final tendrás tu proyecto completo.' : 'Escribe como si estuvieras ahí. No hay una sola respuesta correcta.' }); });
@@ -115,9 +120,10 @@ const Bs = modulos.flatMap(m => m.lecciones).flatMap(l => l.bloques);
 const refl = Bs.filter(b => b.tipo === 'reflexion').length, npl = Bs.filter(b => b.tipo === 'plantilla').length;
 const np = Bs.reduce((a, b) => a + (b.preguntas || []).length, 0) + modulos.reduce((a, m) => a + m.quiz.preguntas.length, 0);
 const w = JSON.stringify(modulos).replace(/<[^>]+>/g, ' ').split(/\s+/).length / 1000;
-const est = -0.028 * w + 0.291 * refl + 0.074 * np - 0.06 * npl;
+const nx = Bs.reduce((a, b) => a + (b.retos || []).length, 0);
+const est = -0.028 * w + 0.291 * refl + 0.074 * np - 0.06 * npl + 0.115 * nx;
 const pos = [0, 0, 0, 0]; modulos.forEach(m => { m.lecciones.forEach(l => l.bloques.forEach(b => (b.preguntas || []).forEach(q => pos[q.correcta]++))); m.quiz.preguntas.forEach(q => pos[q.correcta]++); });
-console.log(`${S.id}: ${modulos.length} módulos, ${modulos.reduce((a, m) => a + m.lecciones.length, 0)} lecciones, ${refl} reflexiones, ${np} preguntas, ${Math.round(w * 1000)} palabras · estimado ${est.toFixed(1)} h (declaradas ${HORAS}) · posiciones correctas ${pos.join('/')}`);
+console.log(`${S.id}: ${modulos.length} módulos, ${modulos.reduce((a, m) => a + m.lecciones.length, 0)} lecciones, ${refl} reflexiones, ${np} preguntas, ${Math.round(w * 1000)} palabras, ${nx} retos prácticos · estimado ${est.toFixed(1)} h (declaradas ${HORAS}) · posiciones correctas ${pos.join('/')}`);
 if (est < HORAS) { console.error('ERROR: el estimado (' + est.toFixed(1) + ' h) no alcanza las ' + HORAS + ' h declaradas'); process.exit(1); }
 if (simular) process.exit(0);
 
@@ -165,10 +171,10 @@ upsert('OFERTA', { id: S.id, n: S.nombre, f: 'Diplomados', h: HORAS, p: PRECIO, 
 upsert('DESTACADOS', { id: S.id, n: S.nombre, tipo: 'Diplomado', h: HORAS, p: PRECIO, color: S.color, d: recorta(S.desc, 128), a: S.aprender.slice(0, 3), nuevo: true });
 fs.writeFileSync(sPath, html);
 const tPath = path.join(RAIZ, 'sitio-web/temarios.json'), T = JSON.parse(fs.readFileSync(tPath, 'utf8'));
-const INTER = ['practica', 'completar', 'relacionar', 'tarjetas', 'reflexion'];
+const INTER = ['practica', 'completar', 'relacionar', 'tarjetas', 'reflexion', 'sql'];
 T[S.id] = { n: S.nombre, tipo: 'Diplomado', f: 'Diplomados', h: HORAS, p: PRECIO, d: S.desc, a: S.aprender,
   m: modulos.map(m => ({ t: m.titulo, r: m.resumen, l: m.lecciones.map(l => l.titulo) })),
-  s: { mod: modulos.length, lec: modulos.reduce((a, m) => a + m.lecciones.length, 0), ej: Bs.filter(b => INTER.includes(b.tipo)).length, xl: 0 } };
+  s: { mod: modulos.length, lec: modulos.reduce((a, m) => a + m.lecciones.length, 0), ej: Bs.filter(b => INTER.includes(b.tipo)).length, xl: 0, sq: Bs.filter(b => b.tipo === 'sql').reduce((a, b) => a + b.retos.length, 0) || undefined } };
 fs.writeFileSync(tPath, JSON.stringify(T));
 // 5) SQL acumulado (se regenera con todos los diplomados del archivo)
 global.window = {}; eval(fs.readFileSync(cPath, 'utf8'));
