@@ -239,7 +239,7 @@ function llDatosGuion(p){
   };
 }
 /* Texto con las variables resaltadas: {clave} se cambia por su valor. */
-function llTxt(t, d){ return esc(t).replace(/\{(\w+)\}/g, function(m, k){ return '<b style="background:#F3E8FF;border-radius:4px;padding:0 3px">'+esc(d[k] != null ? d[k] : m)+'</b>'; }); }
+function llTxt(t, d){ return esc(t).replace(/\{(\w+)\}/g, function(m, k){ return '<b style="background:#FBE9DA;border-radius:4px;padding:0 3px">'+esc(d[k] != null ? d[k] : m)+'</b>'; }); }
 
 /* Guiones con el enfoque «somos su área de capacitación», aprobados por Héctor el 26 oct 2026. */
 var LL_GUIONES = [
@@ -329,7 +329,7 @@ function llPintarRegistro(p){
 function llCambioResultado(id){
   var v = (document.querySelector('input[name=lr-res]:checked')||{}).value, r = LL_RES.filter(function(x){ return x[0] === v; })[0];
   $('lr-ayuda').textContent = r ? r[2] : '';
-  document.querySelectorAll('#lr-res label').forEach(function(l){ var on = l.querySelector('input').checked; l.style.borderColor = on ? 'var(--morado)' : 'var(--linea)'; l.style.background = on ? '#F5F3FF' : ''; });
+  document.querySelectorAll('#lr-res label').forEach(function(l){ var on = l.querySelector('input').checked; l.style.borderColor = on ? 'var(--morado)' : 'var(--linea)'; l.style.background = on ? '#EEF2F8' : ''; });
   if(v === 'piloto' || v === 'info_correo'){ var c = $('lr-cor'); if(c && !c.value) c.focus(); }
   if(v === 'otro_dia' || v === 'demo'){ var w = $('lr-cuando'); if(w && !w.value) w.focus(); }
 }
