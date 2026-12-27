@@ -97,7 +97,7 @@ async function oferta(): Promise<Oferta | null> {
 }
 
 // ---------------------------------------------------------------- plantillas
-const MOR = "#6D28D9", TINTA = "#2E1065", GRIS = "#6B7280";
+const MOR = "#1F3560", TINTA = "#0B1220", GRIS = "#6B7280";
 const ligaAula = (q: string, n: number, o: Oferta | null) => `${AULA}?${q}${o && o.codigo ? `&cupon=${o.codigo}` : ""}&utm_source=correo&utm_medium=email&utm_campaign=kit-clinico&utm_content=c${n}`;
 // Desde el 2 nov 2026 las ligas de compra van a la página del kit (#inscribete): paga sin crear cuenta.
 const ligaCompra = (id: string, n: number) => `${KIT}?comprar=${encodeURIComponent(id)}&utm_source=correo&utm_medium=email&utm_campaign=kit-clinico&utm_content=c${n}#inscribete`;
@@ -106,9 +106,9 @@ const boton = (texto: string, url: string) => `<p style="margin:22px 0"><a href=
 const lista = (items: string[]) => `<ul style="font-size:15.5px;line-height:1.6;padding-left:20px;margin:0 0 14px">${items.map((i) => `<li style="margin-bottom:8px">${i}</li>`).join("")}</ul>`;
 
 function marco(cuerpo: string, bajaUrl: string) {
-  return `<!doctype html><html lang="es"><body style="margin:0;background:#F8F7FE"><div style="font-family:Arial,Helvetica,sans-serif;max-width:580px;margin:auto;padding:18px 10px;color:#1F2937">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${MOR};border-radius:14px 14px 0 0"><tr><td style="padding:20px 26px;color:#fff;font-size:18px;font-weight:bold">Instituto Mara</td></tr></table>
-  <div style="background:#fff;border:1px solid #E9E6F7;border-top:0;padding:26px;border-radius:0 0 14px 14px">${cuerpo}
+  return `<!doctype html><html lang="es"><body style="margin:0;background:#F5F6F8"><div style="font-family:Arial,Helvetica,sans-serif;max-width:580px;margin:auto;padding:18px 10px;color:#1F2937">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0B1220;border-radius:14px 14px 0 0"><tr><td style="padding:20px 26px;color:#fff;font-size:18px;font-weight:bold"><img src="https://institutomara.com/marca/logo-correo.png" alt="Instituto Mara" width="132" height="40" style="display:block;border:0;color:#F1ECE2;font-size:18px;font-weight:bold"></td></tr></table>
+  <div style="background:#fff;border:1px solid #E1E5EC;border-top:0;padding:26px;border-radius:0 0 14px 14px">${cuerpo}
   <p style="font-size:15.5px;line-height:1.6;margin:22px 0 0">Saludos,<br><b>Equipo académico de Instituto Mara</b></p></div>
   <p style="color:${GRIS};font-size:12px;line-height:1.5;text-align:center;margin:16px 10px">Recibes este correo porque descargaste el Kit de formatos clínicos en institutomara.com.<br>
   ¿Ya no quieres recibirlos? <a href="${bajaUrl}" style="color:${GRIS}">Darme de baja</a> · Instituto Mara · Educación en línea</p></div></body></html>`;
@@ -116,16 +116,16 @@ function marco(cuerpo: string, bajaUrl: string) {
 
 function tablaProgramas(o: Oferta, n: number) {
   return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:6px 0 16px">${o.programas.map((x) => `
-    <tr><td style="padding:11px 0;border-bottom:1px solid #E9E6F7"><a href="${ligaCompra(x.id, n)}" style="color:${TINTA};font-weight:bold;text-decoration:none;font-size:15px">${e(x.nombre)}</a>
+    <tr><td style="padding:11px 0;border-bottom:1px solid #E1E5EC"><a href="${ligaCompra(x.id, n)}" style="color:${TINTA};font-weight:bold;text-decoration:none;font-size:15px">${e(x.nombre)}</a>
     <div style="color:${GRIS};font-size:13px">${x.horas} h · ${e(DESCRIPCION[x.id] || "")}</div></td>
-    <td style="padding:11px 0 11px 10px;border-bottom:1px solid #E9E6F7;text-align:right;white-space:nowrap">${o.pct ? `<s style="color:${GRIS};font-size:13px">${dinero(x.precio)}</s><br>` : ""}<b style="color:${MOR};font-size:18px">${dinero(x.final)}</b><br><a href="${ligaCompra(x.id, n)}" style="color:${MOR};font-size:13px;font-weight:bold">Inscribirme</a></td></tr>`).join("")}</table>`;
+    <td style="padding:11px 0 11px 10px;border-bottom:1px solid #E1E5EC;text-align:right;white-space:nowrap">${o.pct ? `<s style="color:${GRIS};font-size:13px">${dinero(x.precio)}</s><br>` : ""}<b style="color:${MOR};font-size:18px">${dinero(x.final)}</b><br><a href="${ligaCompra(x.id, n)}" style="color:${MOR};font-size:13px;font-weight:bold">Inscribirme</a></td></tr>`).join("")}</table>`;
 }
 function cajaOferta(o: Oferta | null) {
   if (!o || !o.codigo) return "";
   const txt = o.especial
     ? `Por descargar el kit tienes <b>${o.pct} % de descuento</b> en los programas clínicos con el cupón <b>${o.codigo}</b>${o.vence ? `, válido hasta el ${fechaLarga(o.vence)}` : ""}. Ya va aplicado en las ligas de este correo y <b>pagas sin crear cuenta</b>.`
     : `Tienes <b>${o.pct} % de descuento</b> en tu primer programa con el cupón <b>${o.codigo}</b>${o.vence ? `, válido hasta el ${fechaLarga(o.vence)}` : ""}. Ya va aplicado en las ligas de este correo.`;
-  return `<div style="background:#EDE9FE;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;margin:18px 0">${txt}</div>`;
+  return `<div style="background:#E9EDF4;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.55;margin:18px 0">${txt}</div>`;
 }
 
 export function armarCorreo(n: number, nombre: string, o: Oferta | null, bajaUrl: string): { asunto: string; html: string } {
@@ -283,9 +283,9 @@ function paginaBaja(ok: boolean, promos = false) {
   const t = ok ? (promos ? "Listo, ya no te enviaremos promociones." : "Listo, ya no te enviaremos estos correos.") : "No encontramos tu registro.";
   const s = ok ? (promos ? "Los correos de tu cuenta (accesos, recibos y constancias) te seguirán llegando. Si cambias de opinión, escríbenos a contacto@institutomara.com." : "Si algún día quieres volver a recibirlos, solo descarga de nuevo el kit en institutomara.com.") : "Es posible que la liga esté incompleta. Si quieres darte de baja, escríbenos a contacto@institutomara.com.";
   return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instituto Mara</title></head>
-  <body style="margin:0;font-family:Arial,Helvetica,sans-serif;background:#F8F7FE;color:#1F2937"><div style="max-width:520px;margin:60px auto;padding:30px 24px;background:#fff;border:1px solid #E9E6F7;border-radius:18px;text-align:center">
-  <p style="color:#6D28D9;font-weight:bold;margin:0 0 10px">Instituto Mara</p><h1 style="font-size:22px;color:#2E1065">${t}</h1><p style="line-height:1.6;color:#6B7280">${s}</p>
-  <p><a href="${SITIO}" style="color:#6D28D9;font-weight:bold">Ir a institutomara.com</a></p></div></body></html>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+  <body style="margin:0;font-family:Arial,Helvetica,sans-serif;background:#F5F6F8;color:#1F2937"><div style="max-width:520px;margin:60px auto;padding:30px 24px;background:#fff;border:1px solid #E1E5EC;border-radius:18px;text-align:center">
+  <p style="color:#1F3560;font-weight:bold;margin:0 0 10px">Instituto Mara</p><h1 style="font-size:22px;color:#0B1220">${t}</h1><p style="line-height:1.6;color:#6B7280">${s}</p>
+  <p><a href="${SITIO}" style="color:#1F3560;font-weight:bold">Ir a institutomara.com</a></p></div></body></html>`, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 
 serve(async (req) => {

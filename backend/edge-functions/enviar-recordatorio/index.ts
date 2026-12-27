@@ -40,19 +40,19 @@ async function esAdmin(req: Request) {
 function html(d: { nombre: string; curso: string; avance: number; siguiente?: string; cursoId: string }) {
   const url = `${AULA}?curso=${encodeURIComponent(d.cursoId)}`;
   const primer = String(d.nombre || "").split(" ")[0];
-  return `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#2E1065">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td bgcolor="#4C1D95" style="background-color:#4C1D95;background-image:linear-gradient(135deg,#2E1065,#6D28D9);color:#ffffff;padding:26px;border-radius:16px 16px 0 0">
-    <div style="font-size:13px;letter-spacing:2px;color:#E9D5FF">INSTITUTO MARA</div>
+  return `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#0B1220">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td bgcolor="#0B1220" style="background-color:#0B1220;background-image:linear-gradient(135deg,#0B1220,#1F3560);color:#ffffff;padding:26px;border-radius:16px 16px 0 0">
+    <img src="https://institutomara.com/marca/logo-correo.png" alt="Instituto Mara" width="132" height="40" style="display:block;border:0;color:#F1ECE2;font-size:18px;font-weight:bold">
     <h1 style="margin:8px 0 0;font-size:24px;color:#ffffff">${e(primer)}, tu curso te está esperando</h1></td></tr></table>
-  <div style="border:1px solid #E9E5F5;border-top:0;padding:24px;border-radius:0 0 16px 16px">
+  <div style="border:1px solid #E1E5EC;border-top:0;padding:24px;border-radius:0 0 16px 16px">
     <p style="font-size:16px;line-height:1.6">${d.avance > 0
       ? `Llevas <b>${d.avance}%</b> de <b>${e(d.curso)}</b>. ¡Vas muy bien! Con unos minutos hoy avanzas otra lección y te acercas a tu constancia.`
       : `Ya tienes tu lugar en <b>${e(d.curso)}</b> y tu primera lección te está esperando. Empieza hoy con solo 10 minutos.`}</p>
-    <div style="background:#EEF0FF;border-radius:10px;height:12px;overflow:hidden;margin:14px 0">
-      <div style="width:${Math.max(4, Math.min(100, d.avance))}%;background:#6D28D9;height:12px"></div></div>
+    <div style="background:#E9EDF4;border-radius:10px;height:12px;overflow:hidden;margin:14px 0">
+      <div style="width:${Math.max(4, Math.min(100, d.avance))}%;background:#1F3560;height:12px"></div></div>
     ${d.siguiente ? `<p style="font-size:15px">Tu siguiente lección: <b>${e(d.siguiente)}</b></p>` : ""}
-    <p style="text-align:center;margin:26px 0"><a href="${url}" style="background:#6D28D9;color:#fff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:bold;font-size:16px">Continuar donde me quedé</a></p>
-    <p style="font-size:13px;color:#6B6880">Tu avance se guarda solo: entra desde el celular o la computadora.
+    <p style="text-align:center;margin:26px 0"><a href="${url}" style="background:#1F3560;color:#fff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:bold;font-size:16px">Continuar donde me quedé</a></p>
+    <p style="font-size:13px;color:#5B6472">Tu avance se guarda solo: entra desde el celular o la computadora.
     ¿Tienes dudas? Pregúntale al instructor desde la lección.</p></div></div>`;
 }
 

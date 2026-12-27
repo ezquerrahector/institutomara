@@ -108,11 +108,11 @@ async function correo(para: string, nombrePara: string, asunto: string, html: st
   return r.ok;
 }
 function plantilla(titulo: string, cuerpo: string, boton?: { texto: string; url: string }) {
-  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1f1640">
-  <div style="background:#6D28D9;color:#fff;padding:22px 26px;border-radius:14px 14px 0 0"><b style="font-size:18px">Instituto Mara</b></div>
-  <div style="border:1px solid #e6e1f5;border-top:0;padding:26px;border-radius:0 0 14px 14px">
+  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0B1220">
+  <div style="background:#0B1220;color:#fff;padding:20px 26px;border-radius:14px 14px 0 0"><img src="https://institutomara.com/marca/logo-correo.png" alt="Instituto Mara" width="132" height="40" style="display:block;border:0;color:#F1ECE2;font-size:18px;font-weight:bold"></div>
+  <div style="border:1px solid #E1E5EC;border-top:0;padding:26px;border-radius:0 0 14px 14px">
   <h2 style="margin:0 0 14px;font-size:22px">${titulo}</h2>${cuerpo}
-  ${boton ? `<p style="margin:26px 0"><a href="${boton.url}" style="background:#6D28D9;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${e(boton.texto)}</a></p>` : ""}
+  ${boton ? `<p style="margin:26px 0"><a href="${boton.url}" style="background:#1F3560;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${e(boton.texto)}</a></p>` : ""}
   <p style="color:#6b6585;font-size:12px;margin-top:26px">Instituto Mara · Cursos y diplomados 100 % en línea · Constancia con folio verificable.</p></div></div>`;
 }
 
@@ -351,7 +351,7 @@ async function entregarRegalo(r: any) {
         `<p style="font-size:16px;line-height:1.6">Tu pago de <b>${pesos(Number(r.monto || 0))}</b> por <b>${e(pr.nombre)}</b> quedó confirmado. Gracias por tu confianza.</p>` +
         `<p style="font-size:15px;line-height:1.6"><b>Para empezar:</b> abre el botón, crea tu cuenta con este mismo correo (<b>${e(r.para_correo)}</b>) o entra si ya tienes una, y tu programa se activa solo.</p>` +
         `<p style="font-size:15px">Tu código de acceso: <b style="font-size:18px;letter-spacing:1px">${e(r.codigo)}</b><br><small>Guárdalo por si te lo pide la plataforma. Es de un solo uso y vale 12 meses.</small></p>` +
-        `<p style="font-size:14px;line-height:1.6;color:#4b4366">Estudias 100 % en línea y a tu ritmo, y al terminar obtienes tu constancia con folio y código QR. ¿Dudas? Responde este correo.</p>`,
+        `<p style="font-size:14px;line-height:1.6;color:#3B4557">Estudias 100 % en línea y a tu ritmo, y al terminar obtienes tu constancia con folio y código QR. ¿Dudas? Responde este correo.</p>`,
         { texto: "Activar mi programa", url: enlace }));
     await db(`regalos?id=eq.${r.id}`, { metodo: "PATCH", prefer: "return=minimal", cuerpo: { estado: "enviado", enviado_en: new Date().toISOString() } });
     return ok;
@@ -362,9 +362,9 @@ async function entregarRegalo(r: any) {
         (pr.abierto
           ? `<p style="font-size:16px;line-height:1.6"><b>${e(r.de_nombre || "Alguien que te aprecia")}</b> te regaló <b>${pesos(val)}</b> para el curso o diplomado que tú elijas en Instituto Mara: 100 % en línea, a tu ritmo y con constancia al terminar.</p>`
           : `<p style="font-size:16px;line-height:1.6"><b>${e(r.de_nombre || "Alguien que te aprecia")}</b> te regaló <b>${e(pr.nombre)}</b>, 100 % en línea, a tu ritmo y con constancia al terminar.</p>`) +
-        (r.mensaje ? `<blockquote style="border-left:4px solid #C4B5FD;margin:18px 0;padding:6px 14px;color:#4b4366;font-style:italic">${e(r.mensaje)}</blockquote>` : "") +
+        (r.mensaje ? `<blockquote style="border-left:4px solid #A9B2C4;margin:18px 0;padding:6px 14px;color:#3B4557;font-style:italic">${e(r.mensaje)}</blockquote>` : "") +
         `<p style="font-size:15px">Tu código de regalo: <b style="font-size:18px;letter-spacing:1px">${e(r.codigo)}</b> · vale <b>${pesos(val)}</b><br><small>Válido por 12 meses. Al abrir el enlace, crea tu cuenta o entra y el regalo se aplica solo.</small></p>` +
-        (val > 0 ? `<p style="font-size:14px;line-height:1.6;color:#4b4366">${pr.abierto ? "Elige" : "¿Te late más otro programa? Puedes cambiarlo antes de empezar: elige"} cualquier curso o diplomado del catálogo. Si cuesta más, pagas solo la diferencia; si cuesta menos, lo que sobra te queda como saldo para otro.</p>` : ""),
+        (val > 0 ? `<p style="font-size:14px;line-height:1.6;color:#3B4557">${pr.abierto ? "Elige" : "¿Te late más otro programa? Puedes cambiarlo antes de empezar: elige"} cualquier curso o diplomado del catálogo. Si cuesta más, pagas solo la diferencia; si cuesta menos, lo que sobra te queda como saldo para otro.</p>` : ""),
         { texto: "Activar mi regalo", url: enlace }));
   }
   await db(`regalos?id=eq.${r.id}`, { metodo: "PATCH", prefer: "return=minimal", cuerpo: { estado: "enviado", enviado_en: new Date().toISOString() } });
@@ -985,12 +985,12 @@ async function comisionAviso(u: any, b: any) {
   } else if (ev === "duda" && esSuyo && k.estado === "en_revision") {
     await avisarAdmins(`❓ ${o.nombre} tiene una duda con su recibo`,
       plantilla("Duda sobre un recibo", `<p style="font-size:15px;line-height:1.6"><b>${e(o.nombre)}</b> pidió revisar su ${e(folio)} (${dinero(k.total)}):</p>` +
-        `<blockquote style="border-left:4px solid #6D28D9;margin:0;padding:8px 14px;font-size:15px;background:#f6f3ff">${e(k.duda)}</blockquote>`,
+        `<blockquote style="border-left:4px solid #1F3560;margin:0;padding:8px 14px;font-size:15px;background:#F5F6F8">${e(k.duda)}</blockquote>`,
         { texto: "Responder", url: urlPlanes }));
   } else if (ev === "respuesta" && esAdmin && k.estado === "enviado" && o.correo) {
     await correo(o.correo, o.nombre, `Revisamos tu recibo ${k.folio}: ${dinero(k.total)}`,
       plantilla(`Hola, ${e(String(o.nombre).split(" ")[0])}`, `<p style="font-size:15px;line-height:1.6">Revisamos tu ${e(folio)}. Ahora es de <b>${dinero(k.total)}</b>.</p>` +
-        (k.respuesta ? `<blockquote style="border-left:4px solid #6D28D9;margin:0;padding:8px 14px;font-size:15px;background:#f6f3ff">${e(k.respuesta)}</blockquote>` : "") +
+        (k.respuesta ? `<blockquote style="border-left:4px solid #1F3560;margin:0;padding:8px 14px;font-size:15px;background:#F5F6F8">${e(k.respuesta)}</blockquote>` : "") +
         `<p style="font-size:15px;line-height:1.6">Revísalo y, si estás de acuerdo, acéptalo para que te podamos transferir.</p>`, { texto: "Ver mi recibo", url: urlComisiones }));
   } else if (ev === "pagado" && esAdmin && k.estado === "pagado" && o.correo) {
     await correo(o.correo, o.nombre, `✅ Te transferimos ${dinero(k.total)} de tus comisiones`,
@@ -1077,7 +1077,7 @@ async function supervision() {
     const res = Object.entries(m.resultados_hoy || {}).sort((a: any, b: any) => b[1] - a[1]).map(([k, v]) => `${e(k)}: ${v}`).join(" · ");
     const atr = (m.atrasadas_lista || []).slice(0, 8).map((a: any) =>
       `<li>${e(a.nombre)} <span style="color:#6b6585">(tocaba el ${new Date(a.proxima).toLocaleDateString("es-MX", { day: "numeric", month: "short", timeZone: "America/Mexico_City" })})</span>${a.comentario ? ` — «${e(String(a.comentario).slice(0, 90))}»` : ""}</li>`).join("");
-    return `<div style="border:1px solid #e6e1f5;border-radius:12px;padding:14px 16px;margin:0 0 14px">` +
+    return `<div style="border:1px solid #E1E5EC;border-radius:12px;padding:14px 16px;margin:0 0 14px">` +
       `<b style="font-size:16px">${e(m.nombre)}</b>` +
       `<p style="font-size:14px;line-height:1.7;margin:6px 0">Llamadas hoy: <b>${m.llamadas_hoy}</b> · en la semana: ${m.llamadas_semana} · en el mes: ${m.llamadas_mes}<br>` +
       (res ? `Resultados de hoy: ${res}<br>` : "") +
@@ -1154,7 +1154,7 @@ async function avisosRenovacion() {
       const que = `${dinero(monto)} ${p.periodo === "anual" ? "por 12 meses" : "por el siguiente mes"}, IVA incluido`;
       const plan = `<b>${e(emp.nombre)}</b> (${e(p.rango_texto)}, ${e(p.periodo)})`;
       const pie = `<p style="font-size:15px;line-height:1.6">Si prefieren pagar por transferencia bancaria, respondan este correo y les enviamos los datos.</p>`;
-      const boton = `<p style="margin:22px 0"><a href="${liga}" style="background:#6D28D9;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Renovar el plan</a></p>`;
+      const boton = `<p style="margin:22px 0"><a href="${liga}" style="background:#1F3560;color:#fff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Renovar el plan</a></p>`;
       let asunto = "", cuerpo = "";
       if (toca7) {
         asunto = `${emp.nombre}: su plan de Instituto Mara vence el ${fin.toLocaleDateString("es-MX", { day: "numeric", month: "long", timeZone: "America/Mexico_City" })}`;

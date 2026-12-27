@@ -602,7 +602,7 @@ details.modelo[open] summary{margin-bottom:8px}
 <!-- Ejercicios interactivos y contenido de los cursos (un archivo por curso) -->
 <script src="taxonomia.js?v=20261209a"></script>
 <script src="nube.js?v=20261110p"></script>
-<script src="interactivo.js?v=20261209a"></script>
+<script src="interactivo.js?v=20261227a"></script>
 <script src="cursos/indice.js?v=3ed525877e"></script>
 <script src="cursos/rutas.js?v=20261116"></script>
 <script>
@@ -1987,7 +1987,7 @@ function vistaMisCursos(){
   }
   if(ultimo){
     var sig = siguienteLeccion(sesion.id, ultimo), pu = porcentaje(sesion.id, ultimo);
-    h += '<div class="tarjeta continuar" style="background:linear-gradient(135deg,var(--tinta),'+ultimo.color+');">'+
+    h += '<div class="tarjeta continuar" style="background:linear-gradient(135deg,var(--tinta),#1F3560);">'+
       '<div class="continuar-txt"><span>Continúa donde te quedaste</span><h3>'+esc(ultimo.nombre)+'</h3>'+
       (sig ? '<p>Sigue: '+esc(sig.l.titulo)+'</p>' : '<p>Solo te falta la evaluación.</p>')+
       '<div class="avance" style="background:rgba(255,255,255,.25)"><i style="width:'+pu+'%;background:#fff"></i></div>'+
@@ -5495,17 +5495,17 @@ avisoEnlaceCorreo();
 <script src="planes.js?v=20261206a"></script>
 <script src="llamadas.js?v=20261206b"></script>
 <script src="operador.js?v=20261020r"></script>
-<script src="comisiones.js?v=20261206a"></script>
+<script src="comisiones.js?v=20261227a"></script>
 <script src="prueba.js?v=20261020r"></script>
 <script src="supervision.js?v=20261206a"></script>
 <script src="empresas-plan.js?v=20261206a"></script>
 <script src="renovaciones.js?v=20261019b"></script>
 <script src="cambio-rango.js?v=20261206a"></script>
 <script src="acceso-intencion.js?v=20261206b"></script>
-<script src="constancia-logo.js?v=20261020a"></script>
+<script src="constancia-logo.js?v=20261227a"></script>
 <script src="prospectos-alumnos.js?v=20261206c"></script>
 <script src="embajadores.js?v=20261206a"></script>
-<script src="callcenter.js?v=20261206c"></script>
+<script src="callcenter.js?v=20261227a"></script>
 <script src="callcenter-alumnos.js?v=20261116c"></script>
 <script src="pendiente.js?v=20261206a"></script>
 <script src="reparto.js?v=20261116a"></script>

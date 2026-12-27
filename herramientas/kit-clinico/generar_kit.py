@@ -4,12 +4,12 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 
-MORADO = HexColor("#6D28D9")
-MORADO_CLARO = HexColor("#EDE9FE")
+MORADO = HexColor("#1F3560")
+MORADO_CLARO = HexColor("#E9EDF4")
 GRIS = HexColor("#5F6170")
-TINTA = HexColor("#1F1D2B")
-CAMPO = HexColor("#FBFAFE")
-BORDE = HexColor("#C9BEDF")
+TINTA = HexColor("#0B1220")
+CAMPO = HexColor("#F9FAFC")
+BORDE = HexColor("#C9D2E1")
 
 TITULO_KIT = "Kit de formatos clínicos para tu consulta"
 PIE = "Instituto Mara · institutomara.com · Elaborado por el equipo académico de Instituto Mara · Uso profesional"
@@ -105,11 +105,11 @@ def parrafo(texto, x, y, w, estilo=st_txt):
 # ---------------- Portada ----------------
 W, H = letter
 pagina[0] += 1
-c.setFillColor(MORADO)
+c.setFillColor(HexColor("#0B1220"))
 c.rect(0, 0, W, H, stroke=0, fill=1)
-c.setFillColor(HexColor("#7C3AED"))
+c.setFillColor(HexColor("#1B2740"))
 c.circle(W - 60, H - 40, 170, stroke=0, fill=1)
-c.setFillColor(HexColor("#5B21B6"))
+c.setFillColor(HexColor("#111A2B"))
 c.circle(70, 120, 120, stroke=0, fill=1)
 c.setFillColor(white)
 c.setFont("Helvetica-Bold", 13)
@@ -142,7 +142,7 @@ for n, t, d in items:
     c.drawString(96, y - 10, d)
     y -= 46
 
-c.setFillColor(HexColor("#2E1065"))
+c.setFillColor(HexColor("#1D2840"))
 c.roundRect(56, 70, W - 112, 100, 8, stroke=0, fill=1)
 c.setFillColor(white)
 c.setFont("Helvetica-Bold", 10)

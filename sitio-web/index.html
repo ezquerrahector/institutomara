@@ -1846,7 +1846,7 @@ menu.querySelectorAll('a').forEach(function(a){
   /* La tarjeta de regalo se carga solo cuando se necesita (regreso del pago). */
   function cargarTarjeta(){
     function js(src){ return new Promise(function(ok, mal){ var e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = mal; document.head.appendChild(e); }); }
-    return window.TarjetaRegalo ? Promise.resolve() : js('vendor/qrcode.js?v=1.4.4').then(function(){ return js('tarjeta-regalo.js?v=20261102b'); });
+    return window.TarjetaRegalo ? Promise.resolve() : js('vendor/qrcode.js?v=1.4.4').then(function(){ return js('tarjeta-regalo.js?v=20261227a'); });
   }
   /* Regreso desde Mercado Pago */
   var q = new URLSearchParams(location.search), est = q.get('regalo'), t = q.get('t');

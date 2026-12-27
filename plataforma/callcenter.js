@@ -30,7 +30,7 @@ function ccHoyIni(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
 function ccPctBarra(v, meta){
   if(!meta) return '';
   var p = Math.min(100, Math.round(100 * v / meta));
-  return '<div style="height:6px;background:var(--linea);border-radius:4px;margin-top:4px;overflow:hidden"><div style="height:100%;width:'+p+'%;background:'+(p >= 100 ? '#059669' : '#6D28D9')+'"></div></div>';
+  return '<div style="height:6px;background:var(--linea);border-radius:4px;margin-top:4px;overflow:hidden"><div style="height:100%;width:'+p+'%;background:'+(p >= 100 ? '#059669' : '#1F3560')+'"></div></div>';
 }
 function ccAsegurarOp(){
   if(!esOperador() || ccOp()) return Promise.resolve(ccOp());

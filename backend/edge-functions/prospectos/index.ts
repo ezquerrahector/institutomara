@@ -260,8 +260,8 @@ function totalProgramas(cat: Record<string, Curso>) {
 
 function aHtml(t: string) {
   const ST = "font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#1F2937;margin:0 0 12px";
-  let h = e(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#6D28D9">$1</a>')
-    .replace("institutomara.com ·", '<a href="https://institutomara.com" style="color:#6D28D9">institutomara.com</a> ·');
+  let h = e(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#1F3560">$1</a>')
+    .replace("institutomara.com ·", '<a href="https://institutomara.com" style="color:#1F3560">institutomara.com</a> ·');
   h = h.split("\n\n").map((p) => `<div style="${ST}">${p.replace(/\n/g, "<br>")}</div>`).join("");
   h = h.replace("Héctor Ezquerra<br>", "<b>Héctor Ezquerra</b><br>");
   // El pie de baja, más pequeño.
@@ -389,9 +389,9 @@ async function solicitud(b: any) {
   const op = r.operador_id ? (await db(`operadores?id=eq.${r.operador_id}&select=nombre,correo`))[0] : null;
   const datos = `<p style="font-size:15px;line-height:1.7"><b>${e(p.nombre)}</b><br>${e(p.contacto_nombre)}${p.contacto_puesto ? " · " + e(p.contacto_puesto) : ""}<br>` +
     `${e(p.contacto_correo)} · ${e(p.telefono)}${p.extra && p.extra.personas ? "<br>" + e(p.extra.personas) + " personas" : ""}</p>` +
-    (p.extra && p.extra.mensaje ? `<blockquote style="border-left:4px solid #6D28D9;margin:0;padding:8px 14px;background:#f6f3ff">${e(p.extra.mensaje)}</blockquote>` : "");
-  const caja = (t: string, cuerpo: string) => `<div style="font-family:Arial,sans-serif;max-width:560px;color:#1f1640"><h2 style="margin:0 0 12px">${t}</h2>${cuerpo}` +
-    `<p style="margin:22px 0"><a href="${AULA}?ir=llamadas" style="background:#6D28D9;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir la consola</a></p></div>`;
+    (p.extra && p.extra.mensaje ? `<blockquote style="border-left:4px solid #1F3560;margin:0;padding:8px 14px;background:#F5F6F8">${e(p.extra.mensaje)}</blockquote>` : "");
+  const caja = (t: string, cuerpo: string) => `<div style="font-family:Arial,sans-serif;max-width:560px;color:#0B1220"><h2 style="margin:0 0 12px">${t}</h2>${cuerpo}` +
+    `<p style="margin:22px 0"><a href="${AULA}?ir=llamadas" style="background:#1F3560;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:bold">Abrir la consola</a></p></div>`;
   const correo = async (para: string, nom: string, asunto: string, html: string) => {
     if (!BREVO || !REMITENTE || !para) return;
     await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": BREVO, "Content-Type": "application/json", accept: "application/json" },
@@ -409,9 +409,9 @@ function paginaBaja(nombre: string | null) {
     ? `Listo. <b>${e(nombre)}</b> ya no recibirá más correos de Instituto Mara.`
     : "Ese enlace ya no es válido, pero no te preocupes: no volverás a recibir correos de esta campaña.";
   return new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instituto Mara</title></head>
-<body style="font-family:Arial,sans-serif;background:#F8F7FE;color:#1F2937;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:16px">
-<div style="background:#fff;border:1px solid #E9E6F7;border-radius:14px;padding:28px;max-width:460px;text-align:center">
-<div style="color:#6D28D9;font-weight:800;letter-spacing:2px;font-size:13px">INSTITUTO MARA</div>
+<body style="font-family:Arial,sans-serif;background:#F5F6F8;color:#1F2937;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:16px">
+<div style="background:#fff;border:1px solid #E1E5EC;border-radius:14px;padding:28px;max-width:460px;text-align:center">
+<div style="color:#1F3560;font-weight:800;letter-spacing:2px;font-size:13px">INSTITUTO MARA</div>
 <p style="font-size:17px;line-height:1.5">${msg}</p>
 <p style="font-size:14px;color:#6B7280">Si fue un error, escríbenos a contacto@institutomara.com.</p></div></body></html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8" } });

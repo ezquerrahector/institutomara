@@ -98,7 +98,7 @@ function marcaVistaPrevia(id){
       '<div class="sello-firma"><div class="firma-espacio" style="height:26px"></div><div class="linea-firma"></div>'+(firmaNombre?'<b class="firma-quien">'+esc(firmaNombre)+'</b><br>':'')+esc(firmaPuesto)+'<br>Instituto Mara</div>'+
       (conLogo ? '<div class="sello-emp"><img class="logo-emp" src="'+esc(logo)+'" alt="Logo de la empresa"><span>Capacitación<br>de su personal</span></div>' : '')+
       '<div class="sello-oficial"><div class="sello-anillo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><span>FOLIO<br>VERIFICABLE</span></div>'+
-      '<div class="sello-qr" style="min-width:90px"><div style="width:72px;height:72px;background:repeating-linear-gradient(45deg,#2E1065 0 3px,#fff 3px 6px);opacity:.25"></div><span>Escanea para verificar</span></div>'+
+      '<div class="sello-qr" style="min-width:90px"><div style="width:72px;height:72px;background:repeating-linear-gradient(45deg,#0B1220 0 3px,#fff 3px 6px);opacity:.25"></div><span>Escanea para verificar</span></div>'+
     '</div></div>';
 }
 function subirLogoEmpresa(id, input){
