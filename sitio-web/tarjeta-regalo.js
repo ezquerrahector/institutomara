@@ -9,7 +9,7 @@
     { id:'cumple', n:'Cumpleaños', e:'🎂' }, { id:'navidad', n:'Navidad', e:'🎄' }, { id:'grad', n:'Graduación', e:'🎓' },
     { id:'gracias', n:'Gracias', e:'💐' }, { id:'maestro', n:'Día del Maestro', e:'🍎' }, { id:'aprender', n:'Para aprender', e:'✨' }
   ];
-  var ISO = 'M25 95 L25 35 C25 26 34 23 39 30 L60 56 L81 30 C86 23 95 26 95 35 L95 95';
+  var ISO = 'M10 104V16L56 62V88L30 62V104Z M110 104V16L64 62V88L90 62V104Z';
 
   /* ---------- utilidades de dibujo ---------- */
   function azar(sem){ return function(){ sem |= 0; sem = sem + 0x6D2B79F5 | 0; var t = Math.imul(sem ^ sem >>> 15, 1 | sem); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -194,10 +194,10 @@
       fondo:function(c){ fondo(c, '#FDE047', '#FACC15'); lapiz(c, -60, 50, 280, .2, '#2563EB'); lapiz(c, 1140, 40, 280, Math.PI - .22, '#DC2626');
         lapiz(c, -40, 480, 230, -.12, '#16A34A'); lapiz(c, 1120, 485, 230, Math.PI + .15, '#7C3AED'); } , tw:760 },
 
-    { id:'aprender-mara', oc:'aprender', n:'Mara', t:'Te regalo aprendizaje', f:'serif', tc:'#fff', lc:'#fff', ac:'#6D28D9',
-      fondo:function(c){ fondo(c, '#2E1065', '#6D28D9'); c.save(); c.translate(600, -60); c.scale(8, 8); c.globalAlpha = .09;
-        c.strokeStyle = '#fff'; c.lineWidth = 17; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(new Path2D(ISO)); c.restore(); c.globalAlpha = 1;
-        var r = azar(41); for(var i = 0; i < 14; i++) chispa(c, r() * W, r() * 540, 6 + r() * 14, '#C4B5FD'); } },
+    { id:'aprender-mara', oc:'aprender', n:'Mara', t:'Te regalo aprendizaje', f:'serif', tc:'#fff', lc:'#fff', ac:'#B84E14',
+      fondo:function(c){ fondo(c, '#0B1220', '#1F3052'); c.save(); c.translate(600, -60); c.scale(8, 8); c.globalAlpha = .09;
+        c.fillStyle = '#fff'; c.fill(new Path2D(ISO)); c.restore(); c.globalAlpha = 1;
+        var r = azar(41); for(var i = 0; i < 14; i++) chispa(c, r() * W, r() * 540, 6 + r() * 14, '#E8833A'); } },
     { id:'aprender-geometrico', oc:'aprender', n:'Geométrico', t:'Un regalo para crecer', f:'serif', tc:'#2E1065', lc:'#6D28D9', ac:'#6D28D9',
       fondo:function(c){ fondo(c, '#F5F3FF', '#EDE9FE');
         c.fillStyle = '#C4B5FD'; c.beginPath(); c.arc(80, 90, 150, 0, Math.PI * 2); c.fill();
@@ -250,7 +250,7 @@
     c.textBaseline = 'alphabetic';
     // Logo arriba al centro
     c.save(); c.font = '800 34px Inter, Arial, sans-serif'; var tl = c.measureText('Instituto Mara').width, lx = (W - (48 + 14 + tl)) / 2;
-    c.translate(lx, 42); c.scale(.4, .4); c.strokeStyle = d.lc; c.lineWidth = 17; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(new Path2D(ISO)); c.restore();
+    c.translate(lx, 42); c.scale(.4, .4); c.fillStyle = d.lc; c.fill(new Path2D(ISO)); c.restore();
     c.fillStyle = d.lc; c.font = '800 34px Inter, Arial, sans-serif'; c.textAlign = 'left'; c.fillText('Instituto Mara', lx + 62, 82);
     // Título (hasta 2 renglones, centrado sobre el panel)
     c.textAlign = 'center'; c.fillStyle = d.tc;
@@ -319,18 +319,18 @@
 
   var CSS = '.tr{display:grid;gap:14px;text-align:left}' +
     '.tr-oc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tr-oc::-webkit-scrollbar{display:none}' +
-    '.tr-oc button{flex:none;border:1.5px solid #E9E6F7;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:#2E1065;cursor:pointer;white-space:nowrap}' +
-    '.tr-oc button[aria-selected=true]{background:#6D28D9;border-color:#6D28D9;color:#fff}' +
+    '.tr-oc button{flex:none;border:1.5px solid #2C3852;background:#141D2F;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;color:#F1ECE2;cursor:pointer;white-space:nowrap}' +
+    '.tr-oc button[aria-selected=true]{background:#E8833A;border-color:#E8833A;color:#0B1220}' +
     '.tr-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}' +
     '.tr-mini button{border:2.5px solid transparent;border-radius:14px;padding:0;background:none;cursor:pointer;overflow:hidden;line-height:0;position:relative}' +
-    '.tr-mini button[aria-pressed=true]{border-color:#6D28D9;box-shadow:0 0 0 3px #EDE9FE}' +
+    '.tr-mini button[aria-pressed=true]{border-color:#E8833A;box-shadow:0 0 0 3px #1D2840}' +
     '.tr-mini canvas{width:100%;height:auto;display:block}' +
     '.tr-mini span{position:absolute;left:0;right:0;bottom:0;background:rgba(17,12,40,.62);color:#fff;font-size:11.5px;font-weight:600;line-height:1.3;padding:4px 2px;text-align:center}' +
-    '.tr-vista{width:100%;max-width:380px;height:auto;margin:0 auto;display:block;border-radius:18px;box-shadow:0 10px 30px rgba(46,16,101,.18)}' +
+    '.tr-vista{width:100%;max-width:380px;height:auto;margin:0 auto;display:block;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}' +
     '.tr-btns{display:grid;gap:10px}' +
     '.tr-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:15.5px;padding:13px 20px;cursor:pointer;text-decoration:none}' +
-    '.tr-wa{background:#25D366;color:#fff}.tr-pri{background:#6D28D9;color:#fff}.tr-sec{background:#fff;color:#6D28D9;box-shadow:inset 0 0 0 2px #D9D6F7}' +
-    '.tr-ayuda{color:#6B7280;font-size:13px;line-height:1.5;margin:0;text-align:center}' +
+    '.tr-wa{background:#25D366;color:#fff}.tr-pri{background:#E8833A;color:#0B1220}.tr-sec{background:#141D2F;color:#E8833A;box-shadow:inset 0 0 0 2px #3A4866}' +
+    '.tr-ayuda{color:#A9B2C4;font-size:13px;line-height:1.5;margin:0;text-align:center}' +
     '.tr-copiado{color:#059669;font-weight:600}';
 
   function montar(el, datos){

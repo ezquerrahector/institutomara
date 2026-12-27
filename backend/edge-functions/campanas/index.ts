@@ -68,7 +68,7 @@ async function admin(req: Request): Promise<string | null> {
 }
 function aHtml(t: string) {
   const ST = "font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#1F2937;margin:0 0 12px";
-  let h = e(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#6D28D9">$1</a>');
+  let h = e(t).replace(/(https:\/\/[^\s<]+)/g, '<a href="$1" style="color:#1F3560">$1</a>');
   h = h.split("\n\n").map((p) => `<div style="${ST}">${p.replace(/\n/g, "<br>")}</div>`).join("");
   h = h.replace("Héctor Ezquerra<br>", "<b>Héctor Ezquerra</b><br>");
   h = h.replace(/<div style="([^"]*)">Si prefieren no recibir/, '<div style="$1;font-size:12px;color:#6B7280">Si prefieren no recibir');

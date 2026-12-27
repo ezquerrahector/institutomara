@@ -1066,7 +1066,7 @@ var css = ''+
 '.mi-col{display:flex;flex-direction:column;gap:8px}'+
 '.mi-ficha{padding:12px 14px;border:1.5px solid var(--linea);border-radius:11px;background:#fff;cursor:pointer;text-align:left;font-size:.93rem;line-height:1.35;transition:.13s;min-height:48px}'+
 '.mi-ficha:hover:not(:disabled){border-color:var(--lila);background:var(--nube)}'+
-'.mi-ficha.sel{border-color:var(--morado);background:var(--lavanda);box-shadow:0 0 0 3px rgba(109,40,217,.15)}'+
+'.mi-ficha.sel{border-color:var(--morado);background:var(--lavanda);box-shadow:0 0 0 3px rgba(31,53,96,.15)}'+
 '.mi-ficha.ok{border-color:var(--ok);background:#ECFDF5;color:#065F46;opacity:.75}'+
 '.mi-ficha.no{border-color:var(--error);background:#FEF2F2;animation:mi-sacude .4s}'+
 /* ordenar */
@@ -1119,10 +1119,10 @@ var css = ''+
 '.mi-comp-lado.mal .mi-comp-et{color:#C2410C}.mi-comp-lado.bien .mi-comp-et{color:#047857}'+
 '.mi-comp-tx{font-size:.93rem;line-height:1.6;color:#374151}'+
 /* plantilla */
-'.mi-plantilla{border-radius:var(--r);overflow:hidden;border:1px solid #1E1B4B}'+
-'.mi-pl-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1E1B4B;color:#C4B5FD;padding:10px 14px;font-size:.85rem;font-weight:600}'+
+'.mi-plantilla{border-radius:var(--r);overflow:hidden;border:1px solid #141D2F}'+
+'.mi-pl-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141D2F;color:#A9B2C4;padding:10px 14px;font-size:.85rem;font-weight:600}'+
 '.mi-copiar{background:var(--turquesa);color:#fff;padding:6px 14px;font-size:.82rem}.mi-copiar.ok{background:var(--ok)}'+
-'.mi-pl-tx{background:#2E1065;color:#F5F3FF;padding:16px 18px;margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.65}'+
+'.mi-pl-tx{background:#0B1220;color:#F1ECE2;padding:16px 18px;margin:0;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.65}'+
 '.mi-pl-nota{background:var(--nube);padding:10px 16px;font-size:.85rem;color:var(--gris);line-height:1.55}'+
 /* pasos */
 '.mi-paso{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:11px;cursor:pointer;transition:.12s;line-height:1.55}'+

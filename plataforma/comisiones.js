@@ -50,7 +50,7 @@ function comDesglose(k, comis, ajus, op){
   return '<div class="tabla-caja"><div class="tabla-scroll"><table><thead><tr><th>Empresa</th><th>Pago</th><th>Cobrado (IVA incl.)</th>'+
     '<th title="Lo que depositó Mercado Pago menos el IVA">Base</th><th>%</th><th style="text-align:right">Comisión</th></tr></thead><tbody>'+
     (filas || '<tr><td colspan="6" style="color:var(--gris)">Sin comisiones.</td></tr>')+
-    (aj ? '<tr><td colspan="6" style="background:#FAF8FF"><b>Ajustes</b></td></tr>' + aj : '')+
+    (aj ? '<tr><td colspan="6" style="background:#F5F6F8"><b>Ajustes</b></td></tr>' + aj : '')+
     '<tr><td colspan="5" style="text-align:right"><b>Total</b></td><td style="text-align:right;font-size:1.1rem"><b>'+dinero(total)+'</b></td></tr>'+
     '</tbody></table></div></div>'+
     '<p style="color:var(--gris);font-size:.82rem;margin-top:8px">Base = lo que depositó Mercado Pago (ya sin su comisión) menos el IVA de la venta.</p>';
@@ -87,10 +87,10 @@ function comImprimir(id, nombreOp){
   comCargarDetalle(id).then(function(d){
     var k = d.k;
     w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Recibo '+esc(k.folio)+' · Instituto Mara</title>'+
-      '<style>body{font-family:Arial,sans-serif;color:#1f1640;margin:32px;max-width:860px}table{width:100%;border-collapse:collapse;font-size:13px}'+
-      'th,td{border-bottom:1px solid #e6e1f5;padding:7px 6px;text-align:left;vertical-align:top}th{background:#f6f3ff}small{color:#6b6585}'+
+      '<style>body{font-family:Arial,sans-serif;color:#0B1220;margin:32px;max-width:860px}table{width:100%;border-collapse:collapse;font-size:13px}'+
+      'th,td{border-bottom:1px solid #E1E5EC;padding:7px 6px;text-align:left;vertical-align:top}th{background:#F5F6F8}small{color:#6b6585}'+
       '.etiqueta{font-size:11px;font-weight:bold;text-transform:uppercase;background:#f3f4f6;padding:2px 8px;border-radius:99px}</style></head><body>'+
-      '<h2 style="color:#6D28D9;margin:0 0 4px">Instituto Mara</h2>'+comCabecera(k, { nombre:nombreOp })+comDesglose(k, d.comis, d.ajus)+comHistorial(k)+
+      '<h2 style="color:#1F3560;margin:0 0 4px">Instituto Mara</h2>'+comCabecera(k, { nombre:nombreOp })+comDesglose(k, d.comis, d.ajus)+comHistorial(k)+
       '<p style="margin-top:40px;font-size:12px;color:#6b6585">Recibo simple de comisiones por promoción y venta de planes de capacitación. '+
       'La aceptación se registró en institutomara.com con la cuenta del operador.</p>'+
       '<script>setTimeout(function(){ window.print(); }, 300);<\/script></body></html>');

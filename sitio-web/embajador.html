@@ -7,15 +7,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M25 95 L25 35 C25 26 34 23 39 30 L60 56 L81 30 C86 23 95 26 95 35 L95 95' fill='none' stroke='%236D28D9' stroke-width='17' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,600..800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='22' fill='%230B1220'/%3E%3Cg transform='translate(18 18) scale(.7)'%3E%3Cpath fill='%23F1ECE2' d='M10 104V16L56 62V88L30 62V104Z'/%3E%3Cpath fill='%23E8833A' d='M110 104V16L64 62V88L90 62V104Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{--morado:#6D28D9;--morado-osc:#5B21B6;--tinta:#2E1065;--lavanda:#EDE9FE;--lila:#D9D6F7;--nube:#F8F7FE;--texto:#1F2937;--gris:#6B7280;--linea:#E9E6F7;--rojo:#DC2626;--verde:#059669;--turquesa:#14B8A6}
+:root{--papel:#0B1220;--carta:#141D2F;--profundo:#070C16;--sobre:#0B1220;--hueso:#F1ECE2}
+
+:root{--morado:#E8833A;--morado-osc:#F29A57;--tinta:#F1ECE2;--lavanda:#1D2840;--lila:#3A4866;--nube:#101929;--texto:#DCDDE0;--gris:#A9B2C4;--linea:#2C3852;--rojo:#F27D72;--verde:#4CC79A;--turquesa:#2FB5A5}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--texto);background:#fff;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--texto);background:var(--carta);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--morado)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--linea);background:#fff;position:sticky;top:0;z-index:5}
+header{border-bottom:1px solid var(--linea);background:var(--carta);position:sticky;top:0;z-index:5}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}.marca svg{width:32px;height:32px}.marca b{font-size:19px;color:var(--tinta);letter-spacing:-.02em}
 h1,h2,h3{color:var(--tinta);letter-spacing:-.02em;line-height:1.2}
@@ -24,22 +26,22 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:10px}
 h3{font-size:18px;font-weight:700}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--morado)}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;font:inherit;font-weight:700;padding:13px 26px;cursor:pointer;text-decoration:none}
-.btn-mor{background:var(--morado);color:#fff}.btn-mor:hover{background:var(--morado-osc)}
+.btn-mor{background:var(--morado);color:var(--sobre)}.btn-mor:hover{background:var(--morado-osc)}
 .btn-linea{background:transparent;color:var(--morado);box-shadow:inset 0 0 0 2px var(--lila)}
 .btn-chico{padding:9px 16px;font-size:14px}
-input,textarea,select{font:inherit;font-size:15.5px;padding:11px 12px;border:1.5px solid var(--linea);border-radius:12px;width:100%;background:#fff}
+input,textarea,select{font:inherit;font-size:15.5px;padding:11px 12px;border:1.5px solid var(--linea);border-radius:12px;width:100%;background:var(--carta)}
 input:focus,textarea:focus{outline:none;border-color:var(--morado);box-shadow:0 0 0 3px var(--lavanda)}
 label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:600}
 .aviso{border-radius:12px;padding:12px 14px;font-size:14.5px}
-.aviso-ok{background:#ECFDF5;color:#065F46}.aviso-error{background:#FEF2F2;color:var(--rojo)}
+.aviso-ok{background:#12382F;color:#7FDDB8}.aviso-error{background:#3B1A1C;color:var(--rojo)}
 .ayuda{color:var(--gris);font-size:13.5px}
-footer{background:var(--tinta);color:#C4B5FD;font-size:14px;text-align:center;padding:26px 16px;margin-top:60px}
+footer{background:var(--profundo);color:#B9C1D0;font-size:14px;text-align:center;padding:26px 16px;margin-top:60px}
 footer a{color:#fff}
 </style>
 <style>
 body{background:var(--nube)}
 main{max-width:860px;margin:0 auto;padding:26px 16px 40px;display:grid;gap:18px}
-.caja{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:24px}
+.caja{background:var(--carta);border:1px solid var(--linea);border-radius:20px;padding:24px}
 .codigo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
 .codigo b{font-size:30px;letter-spacing:2px;color:var(--morado);background:var(--lavanda);padding:6px 16px;border-radius:12px}
 .liga{display:flex;gap:8px;margin-top:12px}
@@ -47,7 +49,7 @@ main{max-width:860px;margin:0 auto;padding:26px 16px 40px;display:grid;gap:18px}
 .compartir{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .wa{background:#25D366;color:#fff}
 .totales{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.totales div{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:14px}
+.totales div{background:var(--carta);border:1px solid var(--linea);border-radius:16px;padding:14px}
 .totales span{display:block;color:var(--gris);font-size:13px}
 .totales b{font-size:22px;color:var(--tinta)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -55,15 +57,21 @@ th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--linea)}
 th{color:var(--gris);font-weight:600;font-size:13px}
 td.n{text-align:right;white-space:nowrap}
 .est{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.est-en_espera{background:#FEF3C7;color:#92400E}.est-disponible{background:#DCFCE7;color:#166534}.est-pagada{background:var(--lavanda);color:var(--morado)}.est-cancelada{background:#F3F4F6;color:var(--gris)}
+.est-en_espera{background:#3A2C14;color:#F2C27A}.est-disponible{background:#12382F;color:#7FDDB8}.est-pagada{background:var(--lavanda);color:var(--morado)}.est-cancelada{background:#232B3A;color:var(--gris)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ideas li{margin:6px 0 6px 18px;color:var(--gris)}
 @media(max-width:700px){.totales{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}.caja{padding:18px}}
+
+/* --- marca 2026-12 --- */
+html{color-scheme:dark}
+h1,h2,h3{font-family:'Archivo','Inter',sans-serif;font-stretch:106%}
+.logo-mara,.marca svg.logo-mara,.foot-marca svg.logo-mara{width:auto;height:38px;display:block}
+input,select,textarea{color:var(--tinta);background:var(--carta)}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="marca" href="./" aria-label="Instituto Mara, inicio">
-<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M25 95 L25 35 C25 26 34 23 39 30 L60 56 L81 30 C86 23 95 26 95 35 L95 95" fill="none" stroke="#6D28D9" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Instituto Mara</b></a><span class="ayuda">Panel de embajador</span></div></header>
+<svg viewBox="0 0 396 120" class="logo-mara" aria-hidden="true"><path fill="#F1ECE2" d="M10 104V16L56 62V88L30 62V104Z"/><path fill="#E8833A" d="M110 104V16L64 62V88L90 62V104Z"/><path fill="#F1ECE2" d="M139.8 31.5V16.7H142.7V31.5ZM161.5 31.5V16.7H164.3L171.1 25.1Q171.3 25.3 171.5 25.6Q171.7 25.9 172 26.2Q172.2 26.4 172.3 26.6H172.4Q172.4 26.3 172.4 25.9Q172.4 25.5 172.4 25.1V16.7H175.2V31.5H172.5L165.6 23Q165.3 22.7 164.9 22.2Q164.6 21.7 164.4 21.5H164.3Q164.3 21.8 164.3 22.2Q164.3 22.6 164.3 23.1V31.5ZM200 31.8Q198.7 31.8 197.4 31.5Q196.2 31.3 195.3 30.7Q194.3 30.1 193.8 29.3Q193.3 28.4 193.3 27.1Q193.3 27 193.3 26.9Q193.3 26.8 193.3 26.7H196.2Q196.2 26.8 196.2 26.9Q196.2 27 196.2 27.1Q196.2 27.8 196.7 28.3Q197.1 28.8 198 29Q198.9 29.3 200.1 29.3Q200.7 29.3 201.3 29.2Q201.9 29.1 202.4 29Q202.8 28.9 203.1 28.6Q203.5 28.4 203.6 28.1Q203.8 27.9 203.8 27.5Q203.8 26.9 203.4 26.5Q202.9 26.1 202.2 25.9Q201.5 25.6 200.6 25.4Q199.7 25.2 198.7 25Q197.8 24.8 196.9 24.5Q195.9 24.1 195.2 23.6Q194.5 23.2 194.1 22.4Q193.7 21.7 193.7 20.6Q193.7 19.6 194.1 18.8Q194.6 18 195.4 17.5Q196.3 17 197.5 16.7Q198.7 16.5 200.1 16.5Q201.5 16.5 202.6 16.8Q203.8 17 204.6 17.6Q205.5 18.1 205.9 18.9Q206.3 19.7 206.3 20.8V21H203.4V20.8Q203.4 20.2 203 19.8Q202.6 19.4 201.9 19.2Q201.1 19 200.1 19Q199 19 198.2 19.1Q197.4 19.3 197 19.7Q196.7 20 196.7 20.5Q196.7 21 197.1 21.4Q197.5 21.7 198.2 22Q198.9 22.2 199.8 22.4Q200.8 22.6 201.7 22.8Q202.7 23 203.6 23.3Q204.5 23.7 205.2 24.2Q205.9 24.6 206.4 25.4Q206.8 26.1 206.8 27.1Q206.8 28.8 205.9 29.8Q205.1 30.8 203.5 31.3Q202 31.8 200 31.8ZM228.9 31.5V19.3H223.6V16.7H237.1V19.3H231.8V31.5ZM254.6 31.5V16.7H257.6V31.5ZM280.4 31.5V19.3H275.1V16.7H288.6V19.3H283.3V31.5ZM312.9 31.8Q310.7 31.8 309.1 31.1Q307.6 30.4 306.8 29Q306 27.6 306 25.6V16.7H309V25.5Q309 27.3 310 28.3Q311 29.3 312.9 29.3Q314.7 29.3 315.8 28.3Q316.8 27.3 316.8 25.5V16.7H319.7V25.6Q319.7 27.6 318.9 29Q318.1 30.4 316.6 31.1Q315.1 31.8 312.9 31.8ZM342.4 31.5V19.3H337.1V16.7H350.7V19.3H345.4V31.5ZM375.6 31.8Q373.1 31.8 371.3 30.9Q369.5 30.1 368.5 28.4Q367.5 26.7 367.5 24.1Q367.5 21.6 368.5 19.9Q369.5 18.2 371.3 17.3Q373.1 16.5 375.6 16.5Q378.2 16.5 380 17.3Q381.8 18.2 382.8 19.9Q383.7 21.6 383.7 24.1Q383.7 26.7 382.8 28.4Q381.8 30.1 380 30.9Q378.2 31.8 375.6 31.8ZM375.6 29.3Q376.8 29.3 377.8 29Q378.7 28.6 379.4 28Q380 27.4 380.4 26.5Q380.7 25.6 380.7 24.4V23.9Q380.7 22.7 380.4 21.7Q380 20.8 379.4 20.2Q378.7 19.6 377.8 19.3Q376.8 19 375.6 19Q374.4 19 373.5 19.3Q372.6 19.6 371.9 20.2Q371.3 20.8 370.9 21.7Q370.6 22.7 370.6 23.9V24.4Q370.6 25.6 370.9 26.5Q371.3 27.4 371.9 28Q372.6 28.6 373.5 29Q374.4 29.3 375.6 29.3ZM141.9 104V53.2H160.3L168.4 78.1Q168.8 79.4 169.4 81.4Q169.9 83.4 170.5 85.5Q171.1 87.5 171.5 89.1H172.1Q172.4 87.7 172.9 85.8Q173.4 83.9 174 81.9Q174.6 79.8 175.1 78.1L183.1 53.2H201.1V104H189.2V78.8Q189.2 76.1 189.3 73.3Q189.3 70.5 189.4 68.2Q189.5 65.9 189.5 65H188.9Q188.7 66 188.1 68Q187.5 70 186.9 72.2Q186.3 74.4 185.8 76L176.5 104H165.9L156.6 76.1Q156.1 74.5 155.5 72.4Q154.9 70.4 154.4 68.4Q153.9 66.4 153.5 65H152.9Q153 66.6 153.1 69Q153.1 71.4 153.2 74Q153.3 76.5 153.3 78.8V104ZM208.8 104 230.1 53.2H244.4L265.7 104H252.7L248.9 94.5H225L221.2 104ZM228.7 85.1H245.3L240.6 73.2Q240.3 72.4 239.8 71.1Q239.4 69.9 238.9 68.5Q238.4 67 237.9 65.7Q237.5 64.3 237.2 63.5H236.7Q236.3 64.9 235.6 66.8Q235 68.6 234.4 70.4Q233.7 72.1 233.3 73.2ZM273.4 104V53.2H305.8Q311.4 53.2 315.1 55.3Q318.8 57.4 320.6 61Q322.4 64.6 322.4 69.2Q322.4 74 320.2 77.9Q317.9 81.7 313.6 83.8L324 104H310.6L301.7 85.9H285.5V104ZM285.5 76.5H303.4Q306.6 76.5 308.3 74.6Q310.1 72.7 310.1 69.4Q310.1 67.3 309.3 65.8Q308.5 64.3 307 63.5Q305.5 62.7 303.4 62.7H285.5ZM328.2 104 349.5 53.2H363.8L385.1 104H372.1L368.3 94.5H344.4L340.6 104ZM348 85.1H364.6L360 73.2Q359.7 72.4 359.2 71.1Q358.7 69.9 358.3 68.5Q357.8 67 357.3 65.7Q356.9 64.3 356.6 63.5H356.1Q355.6 64.9 355 66.8Q354.3 68.6 353.7 70.4Q353.1 72.1 352.7 73.2Z"/></svg></a><span class="ayuda">Panel de embajador</span></div></header>
 <main id="m"><div class="caja">Cargando tu panel…</div></main>
 <script>
 (function(){
