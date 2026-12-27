@@ -17,7 +17,7 @@ const LLAVE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 const BREVO = Deno.env.get("BREVO_API_KEY") || "";
 const REMITENTE = Deno.env.get("CORREO_REMITENTE") || "";
 const NOMBRE = Deno.env.get("NOMBRE_REMITENTE") || "Instituto Mara";
-const AULA = Deno.env.get("URL_AULA") || "https://institutomara.com/plataforma/index.html";
+const AULA = Deno.env.get("URL_AULA") || "https://institutomara.com/plataforma/";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -64,43 +64,81 @@ function texto(d: { nombre: string; curso: string; avance: number; siguiente?: s
     `\n\nContinúa aquí: ${AULA}?curso=${encodeURIComponent(d.cursoId)}\n\nInstituto Mara`;
 }
 
+type Reactivacion = { usuarioId: string; nombre: string; correo: string; tipo: string; cursoId: null };
+function textoReactivacion(d: Reactivacion) {
+  return `Hola ${String(d.nombre || "").split(" ")[0]} 👋 Gracias por registrarte en Instituto Mara. Aún no has elegido tu primer curso.\n\nExplora nuestros cursos y rutas, estudia a tu ritmo y encuentra algo para tus objetivos: ${AULA}\n\n¿Necesitas ayuda para elegir? Responde este mensaje y con gusto te orientamos.`;
+}
+function htmlReactivacion(d: Reactivacion) {
+  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0B1220">
+    <h1 style="background:#0B1220;color:#F1ECE2;padding:24px;font-size:24px">Elige tu primer curso en Instituto Mara</h1>
+    <p style="white-space:pre-line;line-height:1.7">${e(textoReactivacion(d))}</p>
+    <p style="margin:28px 0"><a href="${e(AULA)}" style="background:#1F3560;color:#fff;padding:14px 24px;border-radius:24px;text-decoration:none">Explorar cursos y rutas</a></p></div>`;
+}
+async function alumnoSinCursos(usuarioId: string): Promise<Reactivacion> {
+  if(!/^[0-9a-f-]{36}$/i.test(usuarioId || "")) throw new Error("Alumno no válido.");
+  const [perfil, inscripciones] = await Promise.all([
+    fetch(`${URL_SB}/rest/v1/perfiles?id=eq.${encodeURIComponent(usuarioId)}&select=nombre,correo,rol`, {headers:srv}),
+    fetch(`${URL_SB}/rest/v1/inscripciones?usuario_id=eq.${encodeURIComponent(usuarioId)}&select=id&limit=1`, {headers:srv}),
+  ]);
+  if(!perfil.ok || !inscripciones.ok) throw new Error("No se pudo comprobar el registro del alumno.");
+  const usuarios = await perfil.json(), cursos = await inscripciones.json();
+  if(!Array.isArray(usuarios) || !usuarios[0] || usuarios[0].rol !== "alumno") throw new Error("No se encontró el alumno.");
+  if(!Array.isArray(cursos) || cursos.length) throw new Error("El alumno ya tiene una inscripción; no se envió la invitación.");
+  return {usuarioId, nombre:usuarios[0].nombre, correo:usuarios[0].correo, tipo:"reactivacion", cursoId:null};
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({error:"Método no permitido."}, 405);
   try {
     if (!(await esAdmin(req))) return json({ error: "Solo el administrador puede enviar recordatorios." }, 403);
+    const solicitud = await req.json();
+    if(solicitud.accion === "capacidades") return json({reactivacion:true, correoConfigurado:!!BREVO && !!REMITENTE});
     if (!BREVO || !REMITENTE) {
       return json({ error: "Falta configurar el envío de correos: agrega los secretos BREVO_API_KEY y CORREO_REMITENTE en Supabase." }, 500);
     }
-    const { lista } = await req.json();
+    const { lista } = solicitud;
     if (!Array.isArray(lista) || !lista.length) return json({ error: "No hay alumnos para recordar." }, 400);
     if (lista.length > 200) return json({ error: "Máximo 200 recordatorios por envío." }, 400);
 
-    let enviados = 0;
-    const fallas: string[] = [];
-    for (const d of lista) {
-      if (!d || !d.correo) continue;
-      const r = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: { "api-key": BREVO, "Content-Type": "application/json", accept: "application/json" },
-        body: JSON.stringify({
-          sender: { email: REMITENTE, name: NOMBRE },
-          to: [{ email: d.correo, name: d.nombre || "" }],
-          subject: `${String(d.nombre || "").split(" ")[0] || "Hola"}, continúa ${d.curso} donde te quedaste`,
-          htmlContent: html(d),
-          textContent: texto(d),
-        }),
-      });
-      if (r.ok) {
-        enviados++;
-        if (d.usuarioId) {
-          await fetch(`${URL_SB}/rest/v1/recordatorios`, {
+    const fallas: string[] = [], advertencias: string[] = [];
+    const confirmados: {usuarioId:string; cursoId:string|null}[] = [];
+    const procesados = new Set<string>();
+    for (const entrada of lista) {
+      let d = entrada;
+      try {
+        if(!d || !d.usuarioId) throw new Error("Falta el alumno.");
+        const clave = `${d.usuarioId}:${d.tipo === "reactivacion" ? "reactivacion" : d.cursoId}`;
+        if(procesados.has(clave)) continue;
+        procesados.add(clave);
+        if(d.tipo === "reactivacion") d = await alumnoSinCursos(d.usuarioId);
+        else if(!d.cursoId || !d.curso) throw new Error("Falta el curso del recordatorio.");
+        if(!d.correo) throw new Error("El alumno no tiene correo.");
+        const reactivar = d.tipo === "reactivacion";
+        const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: { "api-key": BREVO, "Content-Type": "application/json", accept: "application/json" },
+          body: JSON.stringify({
+            sender: { email: REMITENTE, name: NOMBRE },
+            to: [{ email: d.correo, name: d.nombre || "" }],
+            subject: reactivar ? "Elige tu primer curso en Instituto Mara" : `${String(d.nombre || "").split(" ")[0] || "Hola"}, continúa ${d.curso} donde te quedaste`,
+            htmlContent: reactivar ? htmlReactivacion(d) : html(d),
+            textContent: reactivar ? textoReactivacion(d) : texto(d),
+          }),
+        });
+        if(!r.ok) throw new Error(`El servicio de correo respondió ${r.status}.`);
+        confirmados.push({usuarioId:d.usuarioId, cursoId:d.cursoId || null});
+        // Un fallo del historial no convierte en fallido un correo ya enviado.
+        try {
+          const registro = await fetch(`${URL_SB}/rest/v1/recordatorios`, {
             method: "POST", headers: { ...srv, Prefer: "return=minimal" },
             body: JSON.stringify({ usuario_id: d.usuarioId, curso_id: d.cursoId || null, canal: "correo" }),
           });
-        }
-      } else fallas.push(`${d.correo}: ${r.status}`);
+          if(!registro.ok) throw new Error("registro");
+        } catch { advertencias.push("Se envió un correo, pero no se pudo guardar su historial. No lo reenvíes por este motivo."); }
+      } catch(err) { fallas.push(`${d?.correo || d?.usuarioId || "Alumno"}: ${err instanceof Error ? err.message : String(err)}`); }
     }
-    return json({ ok: true, enviados, fallas });
+    return json({ ok: true, enviados:confirmados.length, confirmados, fallas, advertencias });
   } catch (err) {
     return json({ error: String(err) }, 500);
   }
