@@ -147,8 +147,8 @@ function caAbrir(id){
 function caGuion(p){
   var yo = ccOp() ? ccOp().nombre.split(' ')[0] : '(tu nombre)', n = apPila(p) || '(nombre)';
   var prog = apProg(p.programa_interes) || '(el programa que le recomiendes)';
-  var b = function(t){ return '<b style="background:#F3E8FF;border-radius:4px;padding:0 3px">'+esc(t)+'</b>'; };
-  var paso = function(rot, txt){ return '<div style="border-left:3px solid var(--morado);background:#F6F4FD;border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0">'+
+  var b = function(t){ return '<b style="background:#FBE9DA;border-radius:4px;padding:0 3px">'+esc(t)+'</b>'; };
+  var paso = function(rot, txt){ return '<div style="border-left:3px solid var(--morado);background:#F5F6F8;border-radius:0 10px 10px 0;padding:8px 12px;margin:6px 0">'+
     '<div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--morado)">'+rot+'</div>'+txt+'</div>'; };
   var kit = apKit(p), primera = !(p.llamadas_intentos > 0);
   var pasos = kit ? [

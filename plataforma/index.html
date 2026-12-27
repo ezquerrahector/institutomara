@@ -5470,6 +5470,9 @@ avisoEnlaceCorreo();
         sesion = u; guardar();
         return (u.rol === 'admin') ? Nube.cargarAdmin(BD) : null;
       })
+      /* Los archivos de abajo completan entrarApp (menús del callcenter, planes…): si los
+         datos llegan antes que ellos, se espera a que terminen de cargar. */
+      .then(function(){ return document.readyState === 'loading' ? new Promise(function(ok){ document.addEventListener('DOMContentLoaded', ok); }) : null; })
       .then(function(){ entrarApp(); })
       .catch(function(){
         avisoCaja('errEntrar', 'No se pudo recuperar la sesión del servidor. Inicia sesión para consultar tus datos actualizados.');
@@ -5493,7 +5496,7 @@ avisoEnlaceCorreo();
 <script src="prospectos.js?v=20261206c"></script>
 <script src="campanas.js?v=20261116a"></script>
 <script src="planes.js?v=20261206a"></script>
-<script src="llamadas.js?v=20261206b"></script>
+<script src="llamadas.js?v=20261227b"></script>
 <script src="operador.js?v=20261020r"></script>
 <script src="comisiones.js?v=20261227a"></script>
 <script src="prueba.js?v=20261020r"></script>
@@ -5501,12 +5504,12 @@ avisoEnlaceCorreo();
 <script src="empresas-plan.js?v=20261206a"></script>
 <script src="renovaciones.js?v=20261019b"></script>
 <script src="cambio-rango.js?v=20261206a"></script>
-<script src="acceso-intencion.js?v=20261206b"></script>
+<script src="acceso-intencion.js?v=20261227b"></script>
 <script src="constancia-logo.js?v=20261227a"></script>
 <script src="prospectos-alumnos.js?v=20261206c"></script>
 <script src="embajadores.js?v=20261206a"></script>
 <script src="callcenter.js?v=20261227a"></script>
-<script src="callcenter-alumnos.js?v=20261116c"></script>
+<script src="callcenter-alumnos.js?v=20261227b"></script>
 <script src="pendiente.js?v=20261206a"></script>
 <script src="reparto.js?v=20261116a"></script>
 </body>
